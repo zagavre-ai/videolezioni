@@ -50,3 +50,6 @@ Difetto BLOCCANTE (controllo finale, P2 34:37): **compiti non nel video** → **
 - Giunzione audio coda/testa: riga AAC ricodificata dopo il silenzio, con possibile scarto di sincronia al massimo ~45 ms (priming AAC) solo nella parte finale, che non ha il docente.
 - Il resto del video è identico bit per bit al v2 (nessun'altra correzione). `.vtt` e dispensa non rifatti: i sottotitoli dei compiti (circa 70 s) vanno aggiunti sul finale se la master li vuole; per Parte 2 non c'era un `.vtt` nel v2.
 - Pagina e soste: le soste (VF a 2052 s) non cambiano; la durata del video è cambiata (2082,71 → 2138,57 s): la master deve aggiornare la durata nella pagina.
+
+### Compiti 29/12 · controllo rapido sul v3
+`controllo_rapido.py` sul v3: **ESITO OK**. ERRORI vuoto; −16,8 LUFS, picco −1,3 dBTP; 1920×1080 30 fps, 35,64 min, 150 MB; pause mute oltre 2,5 s: nessuna; nome del docente nel piè di pagina: nessuno; schede con fasce: nessuna; schermate ferme oltre 3 min: nessuna; titolo in copertina 2/2 parole. Foglio fotogrammi (`foglio_fotogrammi_…_v3.jpg`) guardato: l'ultimo fotogramma è la card del compito (blu scuro, bordo giallo). Sigla finale e schede dei compiti verificate a vista su un foglio a parte dei fotogrammi della coda (2054–2138 s).
