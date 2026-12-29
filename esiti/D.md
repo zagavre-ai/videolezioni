@@ -472,6 +472,69 @@ Difetti:
 - Difetti di ieri sui compiti (voce troncata, fuori sincrono, testo accavallato): chiusi.
 
 
+## G6 · Letteratura V · ricontrollo leggero (video Vimeo della pagina, 29/12)
+Metodo: fotogrammi a stop.t, +2, +5 di ogni sosta, 8 fotogrammi sparsi, ultimi 4 minuti ogni 10 s, fotogrammi extra sui punti del difetto, silencedetect (−45 dB, ≥2 s) sulle sole finestre del difetto. Video non scaricati interi: controllo_rapido.py NON lanciato (brief3). Durate: Vimeo = CFG.dur in tutte le Parti (vimeo74.json). Nessuna risposta svelata su nessuna scheda Quiz/Verifica campionata.
+
+### Letteratura V · Lez. 14 · Luigi Pirandello · 2 Parti · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (P2 mappa). P2 41:30–43:34: mappa ridisegnata, fondo bianco, riquadri pastello BES con bordo pieno, legenda grande in alto a destra, titolo-domanda «Che cosa sappiamo di Luigi Pirandello: la vita, le tematiche e le opere?», costruzione ramo per ramo con riquadro giallo (11 fotogrammi), mappa d'insieme ferma 4,4 s (silencedetect 2609,9–2614,3). Compiti P2: intro «I compiti della lezione», 4 compiti con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» (2822–2827); CT.ap=4 coerente; nessuna pausa muta oltre 4,4 s. Durata P1 2745 / P2 2827 = pagina. Soste P1 (Q1–Q4) e P2 (Q1–Q6 + VF) a stop.t sulla scheda Quiz/Verifica col titolo giusto. P1 Vimeo creato il 06/12: non toccato (ieri solo MIGLIORIE).
+Non verificato: tagli a metà frase, sincrono, voci Kore, timbro, spiegone di apertura P2 (0:20–1:30 non campionato), controllo_rapido, deformazione immagini (webcam 4:3 a occhio: 1,34, ok).
+Difetti:
+- [MIGLIORIA] P2 43:34 — mappa d'insieme parziale: non entra a 34 px, mostra centro, rami e riquadri di secondo livello (limite dichiarato dalla chat). Titolo-domanda scritto dalla chat: da confermare.
+- [MIGLIORIA] P2 45:17–45:27 — scheda «FINE» in serif non del kit; niente sigla finale con avviso dei diritti (dopo la Verifica c'è subito «I compiti»).
+- [MIGLIORIA] P2 45:26 (stop VF 45:26) — etichette «VERIFICA FINALE» e «10 domande · per continuare…» in carattere a spaziatura fissa; pausa muta 4,2 s sulla scheda VF (2723,4–2727,6).
+- [MIGLIORIA] P1 e P2 (parti vecchie) — «Prof. Giorgio Mazzotti» nel piè di pagina; a +2 s da ogni sosta quiz doppia scritta a fantasma (dissolvenza); P1 slide uguali per 4–6 min e titoli incoerenti (di ieri, non toccati).
+
+### Letteratura V · Lez. 16 · Umberto Saba · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (compiti senza voce, 94,6 s muti). Dopo la sigla finale con avviso dei diritti (53:26) c'è l'intro «Per la prossima volta · Compiti» (3209–3212), i 4 compiti con bordo giallo e la riga finale «Svolgi i compiti qui sotto…» (3300–3305). Audio presente: silencedetect 3195–3306 solo 3 pause da 2,3–2,5 s. CT.ap=7 in pagina (conteggio parole dello script): i 4 compiti mostrati; da riconfrontare con compiti.json della master. Durata 3306 = pagina. Soste Q1–Q4 + VF (53:21) su schede corrette. Mappa BES con legenda, glossario presente (3116).
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione (ritratto di Saba non campionato).
+Difetti:
+- [MIGLIORIA] P1 49:21–51:55 — mappa ancora spezzata in «Mappa · 1 di 2» e «2 di 2» (deve essere unica); titolo non è la domanda del docente.
+- [MIGLIORIA] P1 — pillole di ripasso su fondo bianco (14:55, 26:23; di ieri, non toccate).
+
+### Letteratura V · Lez. 18 · Eugenio Montale · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (compiti). Sigla finale con avviso diritti (49:42–49:46), intro «Per la prossima volta · Compiti», 4 compiti con bordo giallo, riga finale presente (3062–3069,5); audio senza pause oltre 2,4 s sulla finestra 2970–3070. Durata 3070 = pagina. Soste Q1–Q6 + VF su schede corrette.
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione.
+Difetti:
+- [MIGLIORIA] P1 45:36 — mappa ancora divisa in 3 schermate («MAPPA 1 DI 3»); titolo non è la domanda.
+- [MIGLIORIA] P1 49:36 (stop VF) — la scheda «Verifica finale» ha una fascia sottile giallo-blu in alto e in basso; a +2 s dai quiz doppia esposizione dei titoli (7:11, 13:33, 28:59, …).
+
+### Letteratura V · Lez. 19 · Dal secondo dopoguerra a oggi · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (compiti). Sigla finale con avviso (50:09–50:14), intro «Compiti», 4 compiti letti uno alla volta, riga finale (3088–3094). Pausa muta max 2,4 s (silencedetect 2990–3095). Durata 3095 = pagina. Soste Q1–Q3 + VF corrette; mappa BES con legenda costruita ramo per ramo.
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione.
+Difetti:
+- [MIGLIORIA] P1 47:59–48:04,5 — scheda bianca vuota (solo titolo e legenda) di circa 5,5 s dopo il quiz 3, all'inizio della mappa; l'audio c'è (nessun silenzio oltre 2 s). Difetto di ieri non toccato.
+- [MIGLIORIA] P1 48:40 — scritte della mappa piccole (~28–30 px a 1080p, stima); titolo non è la domanda.
+- [MIGLIORIA] P1 50:04–50:06 — la scheda «Fine della lezione · Grazie per l'attenzione» (kit-diversa) precede la sigla finale.
+
+### Letteratura V · Lez. 20 · Carlo Emilio Gadda · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (compiti). Sigla finale con avviso (47:30–47:33), intro «Per la prossima volta · Compiti», 4 compiti, riga finale (2910–2915,5). Nessuna pausa oltre 2,4 s sulla finestra 2840–2917. Durata 2916 = pagina. Soste Q1–Q6 + VF su schede corrette; mappa BES con legenda costruita ramo per ramo.
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione.
+Difetti:
+- [MIGLIORIA] P1 tutta la parte vecchia (fino a 47:26) — «Prof. Giorgio Mazzotti» nel piè di pagina, anche sulla scheda VF; coda nuova senza nome.
+- [MIGLIORIA] P1 10:28, 20:22, … — doppia esposizione dei titoli a +2 s dalle soste quiz, dissolvenza grigia (di ieri).
+
+### Letteratura V · Lez. 23 · Primo Levi · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO. Le 4 pause delle mappe ora 4,3 / 4,0 / 4,0 / 4,0 s (silencedetect 2740–2900: 2751,4; 2793,9; 2833,2; 2880,2) invece di 6,0/6,0/5,4/5,3. Coda rifatta: sigla finale con avviso (49:51), intro «Compiti», 4 compiti, riga finale (3001–3060,5). Durata 3061 = pagina; VF stop 2986,03 sulla scheda «Verifica finale». Soste Q1–Q4 + VF corrette.
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione.
+Difetti:
+- [MIGLIORIA] P1 49:46–49:51 — pausa muta 4,9 s sulla sigla finale (2986,4–2991,3), vicina al limite dei 5 s.
+- [MIGLIORIA] P1 45:08, 30:41… — quiz con fasce blu e carattere a spaziatura fissa (+2 s), doppia scritta; piè di pagina con «Prof. Giorgio Mazzotti» (di ieri, non toccati); mappe in fila dopo il quiz 4, senza mappa finale unica.
+
+### Letteratura V · Lez. 25 · Pier Paolo Pasolini · ESITO: MIGLIORIE
+Verificato: difetto di ieri CHIUSO (60,7 s muti sui compiti). Dopo la VF (38:30) sigla finale con avviso (38:32–38:37), intro «Per la prossima volta · Compiti», 4 compiti con bordo giallo, riga finale (2318–2376,5). silencedetect 2300–2378: solo 2 pause da 2,3 s. Durata 2378 = pagina. Soste Q1–Q6 + VF corrette.
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione.
+Difetti:
+- [MIGLIORIA] P1 35:30 — mappa con riquadri densi e scritte piccole (stima 22–26 px); titolo «MAPPA DEL PROFESSORE» non è la domanda.
+- [MIGLIORIA] P1 6:54, 10:41, 17:16, 24:21, 30:14, 34:31 — doppia scritta a fantasma dopo i quiz; a 34:31 la mappa si sovrappone al quiz 6.
+
+### Letteratura V · Lez. 5 · Giovanni Verga · ESITO: BLOCCANTE
+Verificato: durata 3560 = pagina. Difetto di ieri (pagine antologiche illeggibili) CHIUSO nel corpo del testo: T3, T8, T12, T10 hanno ora testo di pagina a passo di riga ~40–42 px, nella card, senza ultima riga tagliata (3 pagine guardate a 1280 px: 1582, 2752, 3164). Soste Q1–Q5 + VF (3543) su schede corrette; sigla finale con avviso (3548–3550).
+Non verificato: tagli a metà frase, sincrono, voci Kore, controllo_rapido, deformazione, le 61 scene una per una (guardate 10).
+Difetti:
+- [BLOCCANTE] P1 59:13–59:20 — i compiti non sono nel video: dopo la sigla c'è solo la scheda «Compiti — Svolgi gli esercizi della lezione e consegnali» fino alla fine (3553–3559,5); i 4 compiti della pagina (CT.ap=4) non sono mostrati né letti, manca la riga «Svolgi i compiti qui sotto e premi Consegna…». Difetto di ieri (classificato MIGLIORIA da A) NON corretto; per il §12 «compiti mancanti» è bloccante.
+- [MIGLIORIA, da decidere alla master] P1 19:58, 27:45, 41:04, 42:38, 44:21, 46:00, 48:41, 51:41 (tempi circa) — le intestazioni dell'editore («Temi principali», note e introduzioni) restano a corpo piccolo, stima 21–28 px a 1080p, sotto i 30 px (limite dichiarato dalla chat). Non misurate con precisione.
+- [MIGLIORIA] P1 28:25, 33:22, 55:37 — schede «Schema di ripasso» bianche e mappa compressa (di ieri, non toccate).
+
 ### Letteratura V · Lez. 7 · Il romanzo nell'Europa e nell'Italia del Decadentismo · ESITO: MIGLIORIE
 Verificato: video Vimeo 1258421782 (creato 28/12 22:27, dopo il controllo di ieri), durata 3073 s = CFG.dur 3073. Soste Q1 9:42, Q2 19:07, Q3 36:59, Q4 46:43, VF 49:57: a t tutte sulla scheda Quiz giusta (VF su «Verifica finale», 10 domande, 80%); a t+2 dissolvenza verso la scheda «Pausa del video · Quiz N» (titoli accavallati per ~2 s, solo estetico). Nessuna risposta svelata sulle schede. Coda: «Verifica finale» 49:57 → sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti 50:02 → intro «Compiti» 50:05 → Compiti del docente (1/2) con Compito 1 e 2 (50:12–50:22), (2/2) con Compito 3 e 4 (50:32–50:55), poi riga «Consegna: Svolgi i compiti qui sotto e premi Consegna…» (51:02–51:10); 4 compiti = CT.ap della pagina (4). silencedetect sugli ultimi 113 s (da 49:20): nessuna pausa oltre 2,5 s, quindi i compiti hanno la voce. Fotogrammi sparsi (0:30, 1:00, 7:29, 18:11, 28:53, 31:02, 35:19, 46:01): fondo bianco, piè «LETTERATURA ITALIANA V · Pagina N» senza Prof., nome docente solo nella fascia gialla, nessun riquadro docente a 0:30 (compare a 1:00).
 Difetto di ieri (BLOCCANTE: compiti muti 73 s, sigla e intro Compiti mancanti): CHIUSO.
