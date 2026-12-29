@@ -1,0 +1,1488 @@
+{
+ "W": 5150,
+ "H": 2700,
+ "titolo": "Che cos'è l'Art Nouveau?",
+ "pagina": 1,
+ "boxes": [
+  {
+   "id": "AN",
+   "x": 2150,
+   "y": 60,
+   "w": 600,
+   "cls": "c",
+   "html": "Art Nouveau<small>1890-1910</small>"
+  },
+  {
+   "id": "pres",
+   "x": 100,
+   "y": 60,
+   "w": 380,
+   "cls": "k",
+   "html": "<b>i presupposti</b>"
+  },
+  {
+   "id": "L1",
+   "x": 100,
+   "y": 210,
+   "w": 900,
+   "cls": "d",
+   "html": "l'industrializzazione mette in crisi l'artigianato"
+  },
+  {
+   "id": "L2",
+   "x": 100,
+   "y": 430,
+   "w": 900,
+   "cls": "d",
+   "html": "la massificazione della produzione industriale europea interessa numerosi settori produttivi"
+  },
+  {
+   "id": "k1",
+   "x": 1130,
+   "y": 300,
+   "w": 420,
+   "cls": "k",
+   "html": "<b>siderurgia leggera</b>"
+  },
+  {
+   "id": "k2",
+   "x": 1130,
+   "y": 410,
+   "w": 420,
+   "cls": "k",
+   "html": "<b>vetreria</b>"
+  },
+  {
+   "id": "k3",
+   "x": 1130,
+   "y": 520,
+   "w": 420,
+   "cls": "k",
+   "html": "<b>falegnameria</b>"
+  },
+  {
+   "id": "k4",
+   "x": 1130,
+   "y": 630,
+   "w": 420,
+   "cls": "k",
+   "html": "<b>ceramica</b>"
+  },
+  {
+   "id": "k5",
+   "x": 1130,
+   "y": 740,
+   "w": 420,
+   "cls": "k",
+   "html": "<b>cartellonistica</b>"
+  },
+  {
+   "id": "L3",
+   "x": 100,
+   "y": 700,
+   "w": 900,
+   "cls": "q",
+   "html": "<u>gli oggetti industriali sono tutti uguali</u> e perdono personalità"
+  },
+  {
+   "id": "L4",
+   "x": 100,
+   "y": 920,
+   "w": 900,
+   "cls": "q",
+   "html": "la quantità e la conseguente economicità <b>hanno sopraffatto la qualità</b>"
+  },
+  {
+   "id": "L5",
+   "x": 100,
+   "y": 1140,
+   "w": 900,
+   "cls": "d",
+   "html": "in risposta a tutto ciò nel 1888 <b>Morris</b> fondò la"
+  },
+  {
+   "id": "L6",
+   "x": 100,
+   "y": 1360,
+   "w": 900,
+   "cls": "k",
+   "html": "<b>Arts and Crafts Exhibition Society</b>"
+  },
+  {
+   "id": "L7",
+   "x": 100,
+   "y": 1580,
+   "w": 900,
+   "cls": "q",
+   "html": "un'associazione di arti e mestieri che si prefiggeva di <b>conciliare la produzione industriale con l'arte</b>"
+  },
+  {
+   "id": "L8",
+   "x": 100,
+   "y": 1850,
+   "w": 900,
+   "cls": "q",
+   "html": "ogni oggetto, pur se di serie e di basso costo, avesse un bel disegno e godesse di un certo pregio artistico"
+  },
+  {
+   "id": "seg",
+   "x": 2000,
+   "y": 380,
+   "w": 900,
+   "cls": "d",
+   "html": "i seguaci dell'Art Nouveau ritenevano che le opere d'arte dovessero essere sia belle che funzionali"
+  },
+  {
+   "id": "feat",
+   "x": 2000,
+   "y": 680,
+   "w": 900,
+   "cls": "k",
+   "html": "<ul><li>linea curva, dinamica, sinuosa</li><li>stesura colore uniforme</li><li>decorativismo</li><li>motivi floreali e animali</li><li>figure femminili - eleganza</li><li>nuove tecniche costruttive (cemento armato, ferro, ghisa)</li></ul>"
+  },
+  {
+   "id": "coinv",
+   "x": 2000,
+   "y": 1200,
+   "w": 900,
+   "cls": "k",
+   "html": "coinvolge <b>ogni settore della vita quotidiana</b>, non solo il mondo dell'arte"
+  },
+  {
+   "id": "s1",
+   "x": 1500,
+   "y": 1470,
+   "w": 260,
+   "cls": "k",
+   "html": "<b>vetreria</b>"
+  },
+  {
+   "id": "s2",
+   "x": 1800,
+   "y": 1470,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>arredamento d'interni</b>"
+  },
+  {
+   "id": "s3",
+   "x": 2140,
+   "y": 1470,
+   "w": 330,
+   "cls": "k",
+   "html": "<b>architettura</b>"
+  },
+  {
+   "id": "s4",
+   "x": 2510,
+   "y": 1470,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>pubblicità</b>"
+  },
+  {
+   "id": "s5",
+   "x": 2850,
+   "y": 1470,
+   "w": 250,
+   "cls": "k",
+   "html": "<b>pittura</b>"
+  },
+  {
+   "id": "s6",
+   "x": 3140,
+   "y": 1470,
+   "w": 250,
+   "cls": "k",
+   "html": "<b>tessile</b>"
+  },
+  {
+   "id": "ar",
+   "x": 2040,
+   "y": 1700,
+   "w": 450,
+   "cls": "e",
+   "html": "Horta in Belgio<br>Gaudí in Spagna"
+  },
+  {
+   "id": "im_ar",
+   "x": 2110,
+   "y": 1900,
+   "w": 310,
+   "cls": "e",
+   "html": "",
+   "img": "sagrada"
+  },
+  {
+   "id": "pb",
+   "x": 2540,
+   "y": 1700,
+   "w": 390,
+   "cls": "e",
+   "html": "Toulouse Lautrec"
+  },
+  {
+   "id": "im_pb",
+   "x": 2580,
+   "y": 1900,
+   "w": 300,
+   "cls": "e",
+   "html": "",
+   "img": "toulouse"
+  },
+  {
+   "id": "pt",
+   "x": 2960,
+   "y": 1700,
+   "w": 340,
+   "cls": "e",
+   "html": "Alphonse Mucha"
+  },
+  {
+   "id": "im_pt",
+   "x": 3000,
+   "y": 1900,
+   "w": 260,
+   "cls": "e",
+   "html": "",
+   "img": "mucha"
+  },
+  {
+   "id": "tx",
+   "x": 3330,
+   "y": 1700,
+   "w": 250,
+   "cls": "e",
+   "html": "Morris"
+  },
+  {
+   "id": "im_tx",
+   "x": 3330,
+   "y": 1900,
+   "w": 260,
+   "cls": "e",
+   "html": "",
+   "img": "morris"
+  },
+  {
+   "id": "mov",
+   "x": 3750,
+   "y": 60,
+   "w": 660,
+   "cls": "k",
+   "html": "movimento artistico-filosofico"
+  },
+  {
+   "id": "fr",
+   "x": 4560,
+   "y": 60,
+   "w": 460,
+   "cls": "k",
+   "html": "nasce in <b>Francia</b>"
+  },
+  {
+   "id": "paesi",
+   "x": 3900,
+   "y": 260,
+   "w": 1100,
+   "cls": "d",
+   "html": "<b>In ogni Paese d'Europa si sviluppa in modo diverso</b>, al fine di meglio interpretare quel desiderio di novità che è insito <u>nel suo stesso nome</u>."
+  },
+  {
+   "id": "pa1",
+   "x": 4040,
+   "y": 560,
+   "w": 250,
+   "cls": "d",
+   "html": "Germania"
+  },
+  {
+   "id": "pn1",
+   "x": 3650,
+   "y": 560,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>Jugendstil</b>"
+  },
+  {
+   "id": "pa2",
+   "x": 4040,
+   "y": 670,
+   "w": 250,
+   "cls": "d",
+   "html": "Belgio"
+  },
+  {
+   "id": "pn2",
+   "x": 3650,
+   "y": 670,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>Style Horta</b>"
+  },
+  {
+   "id": "pa3",
+   "x": 4040,
+   "y": 780,
+   "w": 250,
+   "cls": "d",
+   "html": "Italia"
+  },
+  {
+   "id": "pn3",
+   "x": 3650,
+   "y": 780,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>Stile Liberty</b>"
+  },
+  {
+   "id": "pa4",
+   "x": 4040,
+   "y": 890,
+   "w": 250,
+   "cls": "d",
+   "html": "Spagna"
+  },
+  {
+   "id": "pn4",
+   "x": 3650,
+   "y": 890,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>Arte Jóven</b>"
+  },
+  {
+   "id": "pa5",
+   "x": 4040,
+   "y": 1000,
+   "w": 250,
+   "cls": "d",
+   "html": "Inghilterra"
+  },
+  {
+   "id": "pn5",
+   "x": 3650,
+   "y": 1000,
+   "w": 300,
+   "cls": "k",
+   "html": "<b>Modern Style</b>"
+  },
+  {
+   "id": "pa6",
+   "x": 4550,
+   "y": 560,
+   "w": 440,
+   "cls": "d",
+   "html": "Austria e Ungheria"
+  },
+  {
+   "id": "pn6",
+   "x": 4550,
+   "y": 720,
+   "w": 440,
+   "cls": "k",
+   "html": "<b>Secessione viennese</b>"
+  },
+  {
+   "id": "culla",
+   "x": 4450,
+   "y": 900,
+   "w": 620,
+   "cls": "q",
+   "html": "vera e propria culla della cultura e del gusto Art Nouveau"
+  },
+  {
+   "id": "av",
+   "x": 4450,
+   "y": 1100,
+   "w": 620,
+   "cls": "d",
+   "html": "per 2 avvenimenti che rinnovano la vita culturale viennese"
+  },
+  {
+   "id": "kg",
+   "x": 3750,
+   "y": 1400,
+   "w": 560,
+   "cls": "k",
+   "html": "<b>Kunstgewerbeschule</b><br>la Scuola d'arte e mestieri"
+  },
+  {
+   "id": "kg2",
+   "x": 3750,
+   "y": 1700,
+   "w": 560,
+   "cls": "q",
+   "html": "che crea nuove figure professionali, con maggiore competenza in campo progettuale e creativo"
+  },
+  {
+   "id": "sc",
+   "x": 4500,
+   "y": 1400,
+   "w": 560,
+   "cls": "k",
+   "html": "<b>Secession</b><br>associazione di pittori e scultori"
+  },
+  {
+   "id": "sc2",
+   "x": 4500,
+   "y": 1700,
+   "w": 560,
+   "cls": "d",
+   "html": "un gruppo di artisti <u>guidati da Gustav Klimt</u> si distacca dall'ambiente intellettuale ancora vicino al gusto eclettico e accademico"
+  },
+  {
+   "id": "pal",
+   "x": 4500,
+   "y": 2110,
+   "w": 560,
+   "cls": "d",
+   "html": "viene costruito il <b>Palazzo della Secessione</b>"
+  },
+  {
+   "id": "pal2",
+   "x": 4500,
+   "y": 2380,
+   "w": 560,
+   "cls": "q",
+   "html": "uno spazio espositivo alternativo a quelli dell'accademia"
+  }
+ ],
+ "arrows": [
+  {
+   "f": "AN",
+   "t": "pres",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "pres",
+   "t": "L1",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L1",
+   "t": "L2",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L2",
+   "t": "k1",
+   "l": null,
+   "o": "rl"
+  },
+  {
+   "f": "L2",
+   "t": "k2",
+   "l": null,
+   "o": "rl"
+  },
+  {
+   "f": "L2",
+   "t": "k3",
+   "l": null,
+   "o": "rl"
+  },
+  {
+   "f": "L2",
+   "t": "k4",
+   "l": null,
+   "o": "rl"
+  },
+  {
+   "f": "L2",
+   "t": "k5",
+   "l": null,
+   "o": "rl"
+  },
+  {
+   "f": "L2",
+   "t": "L3",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L3",
+   "t": "L4",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L4",
+   "t": "L5",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L5",
+   "t": "L6",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L6",
+   "t": "L7",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "L7",
+   "t": "L8",
+   "l": "affinché",
+   "o": null
+  },
+  {
+   "f": "L6",
+   "t": "seg",
+   "l": "In linea con questo movimento",
+   "o": "rl"
+  },
+  {
+   "f": "AN",
+   "t": "seg",
+   "l": "caratteristiche",
+   "o": null
+  },
+  {
+   "f": "seg",
+   "t": "feat",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "feat",
+   "t": "coinv",
+   "l": "l'Art Nouveau",
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s1",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s2",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s3",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s4",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s5",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "coinv",
+   "t": "s6",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "s3",
+   "t": "ar",
+   "l": "maggiori architetti",
+   "o": null
+  },
+  {
+   "f": "ar",
+   "t": "im_ar",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "s4",
+   "t": "pb",
+   "l": "maggior cartellonista",
+   "o": null
+  },
+  {
+   "f": "pb",
+   "t": "im_pb",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "s5",
+   "t": "pt",
+   "l": "maggior pittore",
+   "o": null
+  },
+  {
+   "f": "pt",
+   "t": "im_pt",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "s6",
+   "t": "tx",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "tx",
+   "t": "im_tx",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "AN",
+   "t": "mov",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "mov",
+   "t": "fr",
+   "l": "che",
+   "o": null
+  },
+  {
+   "f": "fr",
+   "t": "paesi",
+   "l": "ma",
+   "o": null
+  },
+  {
+   "f": "paesi",
+   "t": "pa1",
+   "l": null,
+   "o": "br"
+  },
+  {
+   "f": "pa1",
+   "t": "pn1",
+   "l": null,
+   "o": "lr"
+  },
+  {
+   "f": "paesi",
+   "t": "pa2",
+   "l": null,
+   "o": "br"
+  },
+  {
+   "f": "pa2",
+   "t": "pn2",
+   "l": null,
+   "o": "lr"
+  },
+  {
+   "f": "paesi",
+   "t": "pa3",
+   "l": null,
+   "o": "br"
+  },
+  {
+   "f": "pa3",
+   "t": "pn3",
+   "l": null,
+   "o": "lr"
+  },
+  {
+   "f": "paesi",
+   "t": "pa4",
+   "l": null,
+   "o": "br"
+  },
+  {
+   "f": "pa4",
+   "t": "pn4",
+   "l": null,
+   "o": "lr"
+  },
+  {
+   "f": "paesi",
+   "t": "pa5",
+   "l": null,
+   "o": "br"
+  },
+  {
+   "f": "pa5",
+   "t": "pn5",
+   "l": null,
+   "o": "lr"
+  },
+  {
+   "f": "paesi",
+   "t": "pa6",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "pa6",
+   "t": "pn6",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "pn6",
+   "t": "culla",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "culla",
+   "t": "av",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "av",
+   "t": "kg",
+   "l": "la creazione della",
+   "o": null
+  },
+  {
+   "f": "kg",
+   "t": "kg2",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "av",
+   "t": "sc",
+   "l": "la nascita della",
+   "o": null
+  },
+  {
+   "f": "sc",
+   "t": "sc2",
+   "l": null,
+   "o": null
+  },
+  {
+   "f": "sc2",
+   "t": "pal",
+   "l": "Tra il 1898 e il 1899",
+   "o": null
+  },
+  {
+   "f": "pal",
+   "t": "pal2",
+   "l": null,
+   "o": null
+  }
+ ],
+ "steps": [
+  {
+   "t0": 3.22,
+   "t1": 8.29,
+   "boxes": [
+    "AN"
+   ],
+   "arrows": [],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 8.14,
+   "t1": 10.37,
+   "boxes": [
+    "mov"
+   ],
+   "arrows": [
+    [
+     "AN",
+     "mov"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 10.22,
+   "t1": 11.73,
+   "boxes": [
+    "fr"
+   ],
+   "arrows": [
+    [
+     "mov",
+     "fr"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 11.58,
+   "t1": 20.69,
+   "boxes": [
+    "paesi"
+   ],
+   "arrows": [
+    [
+     "fr",
+     "paesi"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 20.54,
+   "t1": 22.69,
+   "boxes": [
+    "pa1",
+    "pn1"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa1"
+    ],
+    [
+     "pa1",
+     "pn1"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 22.54,
+   "t1": 24.65,
+   "boxes": [
+    "pa2",
+    "pn2"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa2"
+    ],
+    [
+     "pa2",
+     "pn2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 24.5,
+   "t1": 27.01,
+   "boxes": [
+    "pa3",
+    "pn3"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa3"
+    ],
+    [
+     "pa3",
+     "pn3"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 26.86,
+   "t1": 28.69,
+   "boxes": [
+    "pa4",
+    "pn4"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa4"
+    ],
+    [
+     "pa4",
+     "pn4"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 28.54,
+   "t1": 31.19,
+   "boxes": [
+    "pa5",
+    "pn5"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa5"
+    ],
+    [
+     "pa5",
+     "pn5"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 31.04,
+   "t1": 34.01,
+   "boxes": [
+    "pa6",
+    "pn6"
+   ],
+   "arrows": [
+    [
+     "paesi",
+     "pa6"
+    ],
+    [
+     "pa6",
+     "pn6"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 33.86,
+   "t1": 37.29,
+   "boxes": [
+    "culla"
+   ],
+   "arrows": [
+    [
+     "pn6",
+     "culla"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 37.14,
+   "t1": 40.84,
+   "boxes": [
+    "av"
+   ],
+   "arrows": [
+    [
+     "culla",
+     "av"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 40.69,
+   "t1": 44.92,
+   "boxes": [
+    "kg"
+   ],
+   "arrows": [
+    [
+     "av",
+     "kg"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 44.77,
+   "t1": 50.41,
+   "boxes": [
+    "kg2"
+   ],
+   "arrows": [
+    [
+     "kg",
+     "kg2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 50.26,
+   "t1": 54.65,
+   "boxes": [
+    "sc"
+   ],
+   "arrows": [
+    [
+     "av",
+     "sc"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 54.5,
+   "t1": 63.24,
+   "boxes": [
+    "sc2"
+   ],
+   "arrows": [
+    [
+     "sc",
+     "sc2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 63.09,
+   "t1": 68.84,
+   "boxes": [
+    "pal"
+   ],
+   "arrows": [
+    [
+     "sc2",
+     "pal"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 68.69,
+   "t1": 72.42,
+   "boxes": [
+    "pal2"
+   ],
+   "arrows": [
+    [
+     "pal",
+     "pal2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 72.27,
+   "t1": 79.69,
+   "boxes": [
+    "seg"
+   ],
+   "arrows": [
+    [
+     "AN",
+     "seg"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 79.54,
+   "t1": 96.45,
+   "boxes": [
+    "feat"
+   ],
+   "arrows": [
+    [
+     "seg",
+     "feat"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 96.3,
+   "t1": 101.09,
+   "boxes": [
+    "coinv"
+   ],
+   "arrows": [
+    [
+     "feat",
+     "coinv"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 100.94,
+   "t1": 102.05,
+   "boxes": [
+    "s1"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s1"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 101.9,
+   "t1": 103.73,
+   "boxes": [
+    "s2"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 103.58,
+   "t1": 109.01,
+   "boxes": [
+    "s3",
+    "ar",
+    "im_ar"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s3"
+    ],
+    [
+     "s3",
+     "ar"
+    ],
+    [
+     "ar",
+     "im_ar"
+    ]
+   ],
+   "hl": [
+    "s3",
+    "ar"
+   ],
+   "cam": []
+  },
+  {
+   "t0": 108.86,
+   "t1": 113.45,
+   "boxes": [
+    "s4",
+    "pb",
+    "im_pb"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s4"
+    ],
+    [
+     "s4",
+     "pb"
+    ],
+    [
+     "pb",
+     "im_pb"
+    ]
+   ],
+   "hl": [
+    "s4",
+    "pb"
+   ],
+   "cam": []
+  },
+  {
+   "t0": 113.3,
+   "t1": 116.58000000000001,
+   "boxes": [
+    "s5",
+    "pt",
+    "im_pt"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s5"
+    ],
+    [
+     "s5",
+     "pt"
+    ],
+    [
+     "pt",
+     "im_pt"
+    ]
+   ],
+   "hl": [
+    "s5",
+    "pt"
+   ],
+   "cam": []
+  },
+  {
+   "t0": 116.18,
+   "t1": 121.03,
+   "boxes": [
+    "s6",
+    "tx",
+    "im_tx"
+   ],
+   "arrows": [
+    [
+     "coinv",
+     "s6"
+    ],
+    [
+     "s6",
+     "tx"
+    ],
+    [
+     "tx",
+     "im_tx"
+    ]
+   ],
+   "hl": [
+    "s6",
+    "tx"
+   ],
+   "cam": []
+  },
+  {
+   "t0": 120.8,
+   "t1": 125.54,
+   "boxes": [
+    "pres",
+    "L1"
+   ],
+   "arrows": [
+    [
+     "AN",
+     "pres"
+    ],
+    [
+     "pres",
+     "L1"
+    ]
+   ],
+   "hl": [
+    "L1"
+   ],
+   "cam": []
+  },
+  {
+   "t0": 125.39,
+   "t1": 131.17,
+   "boxes": [
+    "L2"
+   ],
+   "arrows": [
+    [
+     "L1",
+     "L2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 131.02,
+   "t1": 132.61,
+   "boxes": [
+    "k1"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "k1"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 132.46,
+   "t1": 133.49,
+   "boxes": [
+    "k2"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "k2"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 133.34,
+   "t1": 134.82,
+   "boxes": [
+    "k3"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "k3"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 134.67,
+   "t1": 135.7,
+   "boxes": [
+    "k4"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "k4"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 135.55,
+   "t1": 137.32,
+   "boxes": [
+    "k5"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "k5"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 137.17,
+   "t1": 141.61,
+   "boxes": [
+    "L3"
+   ],
+   "arrows": [
+    [
+     "L2",
+     "L3"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 141.46,
+   "t1": 146.98,
+   "boxes": [
+    "L4"
+   ],
+   "arrows": [
+    [
+     "L3",
+     "L4"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 146.83,
+   "t1": 151.57,
+   "boxes": [
+    "L5"
+   ],
+   "arrows": [
+    [
+     "L4",
+     "L5"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 151.42,
+   "t1": 154.57,
+   "boxes": [
+    "L6"
+   ],
+   "arrows": [
+    [
+     "L5",
+     "L6"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 154.42,
+   "t1": 161.13,
+   "boxes": [
+    "L7"
+   ],
+   "arrows": [
+    [
+     "L6",
+     "L7"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 160.98,
+   "t1": 170.21,
+   "boxes": [
+    "L8"
+   ],
+   "arrows": [
+    [
+     "L7",
+     "L8"
+    ]
+   ],
+   "hl": [],
+   "cam": []
+  },
+  {
+   "t0": 170.06,
+   "t1": 174.24,
+   "boxes": [],
+   "arrows": [
+    [
+     "L6",
+     "seg"
+    ]
+   ],
+   "hl": [
+    "seg"
+   ],
+   "cam": []
+  }
+ ],
+ "end": 176.64,
+ "zoomT": 171.64,
+ "zoomEnd": 172.64
+}
