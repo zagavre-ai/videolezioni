@@ -1,0 +1,18 @@
+{
+ "M5": {
+  "gain_db": -2.2,
+  "voice_dur": 49.73166666666667,
+  "scene_dur": 56.2,
+  "start_old": 861.7333,
+  "end_old": 899.8,
+  "voice_start": 0.6
+ },
+ "M6": {
+  "gain_db": -3.1,
+  "voice_dur": 22.861666666666668,
+  "scene_dur": 29.333333333333332,
+  "start_old": 1398.0,
+  "end_old": 1424.3,
+  "voice_start": 0.6
+ }
+}

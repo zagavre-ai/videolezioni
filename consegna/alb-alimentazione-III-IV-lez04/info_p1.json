@@ -1,0 +1,26 @@
+{
+ "M1": {
+  "gain_db": -1.6,
+  "voice_dur": 30.77166666666667,
+  "scene_dur": 37.233333333333334,
+  "start_old": 1127.9667,
+  "end_old": 1154.2667,
+  "voice_start": 0.6
+ },
+ "M2": {
+  "gain_db": -0.9,
+  "voice_dur": 54.66166666666667,
+  "scene_dur": 61.13333333333333,
+  "start_old": 2101.3,
+  "end_old": 2139.5667,
+  "voice_start": 0.6
+ },
+ "M3": {
+  "gain_db": -1.3,
+  "voice_dur": 53.98166666666667,
+  "scene_dur": 60.43333333333333,
+  "start_old": 2818.7,
+  "end_old": 2855.4,
+  "voice_start": 0.6
+ }
+}
