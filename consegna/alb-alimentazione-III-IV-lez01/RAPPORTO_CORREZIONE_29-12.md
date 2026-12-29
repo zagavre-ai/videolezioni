@@ -14,4 +14,4 @@ Ricodificati solo i tratti 65,13–113,07 s e 2068,00–2123,97 s (x264 veryfast
 - Dispensa A4 Parte 2 e VTT non rifatti (voce e tempi uguali; la dispensa ha ancora il ripasso finale con 7 righe tagliate: se serve, va rifatta).
 - Durata di flusso video nel contenitore 2290,533 s (ultimo fotogramma senza durata); durata del file 2290,602 s.
 - Timeline e scheda_pubblicazione invariate (scene e durate identiche).
-- Controllo rapido: vedi file `controllo_rapido_*.json` se presente.
+- Controllo rapido (copia con OCR leggero e timeout, macchina sotto carico): ESITO OK, LUFS -16,7, picco -3,6 dBTP, nessuna pausa muta, nessun nome docente nel piè di pagina, nessuna scheda con fasce. Titolo in copertina: OCR «2/3 parole» (copertina non toccata).
