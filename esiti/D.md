@@ -175,3 +175,367 @@ Video su Vimeo NON ricaricato dopo il 28/12 (data prima del 28/12: la correzione
 - storia-arte-V-lez07-p1: caricato 2026-12-18T12:28
 
 Nota: moda-laboratori-III-IV-lez05 nella pagina si chiama `moda-laboratori-III-IV-lez5-pN` (senza zero).
+
+
+Gruppo G2 · ricontrollo leggero (Blocco 2) · fotogrammi dal video Vimeo della pagina (720p, 1080p dove serve). Durata Vimeo = CFG.dur (±2 s) in tutte le Parti (vimeo74.json). Tutte le Parti ricaricate il 28 o 29/12, tranne Cucina 2 Parte 2 e Cucina 4 (caricate il 28/12 alle 11:3x: stesso video di ieri; le correzioni, se ci sono, sono nella pagina).
+Non fatto in tutto il gruppo: ascolto delle voci, trascrizione (niente whisper qui), sincronia, timbro. I tagli a metà frase del docente non sono verificabili senza trascrizione.
+
+### Chimica · Lez. 5 · Fibre vegetali · ESITO: MIGLIORIE
+Verificato: durata P1 2596,66 / P2 2935,68 = Vimeo. Soste: P1 Q1–Q3 (291,13 / 1471,8 / 2503,87) e P2 Q4–Q7 + VF (830,26 / 1422,67 / 2089,41 / 2571,62 / 2768,02) tutte su scheda blu (Quiz o Verifica). Risposte svelate: CHIUSO. Fotogrammi a +0, +2, +8, +20, +40, +60 s da ogni sosta e su tutte le domande della verifica: niente ✓, niente opzione verde, niente spiegazione. Compiti P2: 4 compiti (uguali a CT.ap), «Primo…Quarto compito» a bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» a 48:52; sigla finale con avviso diritti a 47:40; intro «Compiti» a 47:46. Spiegone in apertura P2 presente. Piè di pagina solo materia e «Pagina N».
+Non verificato: pause mute (6 finestre di ieri), tagli del docente, mappe ≥34 px, voci.
+Difetti (difetto di ieri: CHIUSO sì):
+- [MIGLIORIA] Parte 2, 1:01 — spiegone: ultima card ancora sul piè di pagina («scotolatura e la pettinatura»), come ieri.
+- [MIGLIORIA] Parte 2, 46:16, 46:28, 46:40, 46:48, 47:10, 47:38 — verifica: la quinta opzione tocca il piè di pagina (testo tagliato).
+- [MIGLIORIA] Parte 1, 7:05 — card «maturazioni Maturazioni» (ripetizione); 22:32 card finisce «…fanno riferimento alla.» (ancora presenti).
+
+### Chimica · Lez. 11 · Coloranti e stampe · ESITO: BLOCCANTE
+Verificato: durata 3438,53 = Vimeo 3438. Soste Q1–Q5 e VF (693,72 / 1234,98 / 1932,55 / 2572,79 / 3062,05 / 3363,99) su scheda blu Quiz/Verifica; nessuna risposta svelata. Compiti 5 (uguali a CT.ap), bordo giallo, riga finale «Svolgi i compiti…» a 57:17; intro «Compiti» presente. Mappa finale e ripasso finale presenti.
+Non verificato: voci, tagli, mappe in pixel.
+Difetti (difetto di ieri: NON chiuso):
+- [BLOCCANTE] Parte 1, 0:20–1:00+ — copertina: al posto dell'acquerello c'è ancora il segnaposto «acquerello in arrivo: IMG_COPERTINA» (visto a 0:30, 0:40, 1:00; a 0:20 compare l'immagine dei filati, poi torna il segnaposto).
+- [MIGLIORIA] Parte 1, 56:11–56:33 — sigla finale: scheda nera «GRAZIE PER L'ATTENZIONE» con avviso diritti piccolo (non la sigla del kit), come ieri.
+- [MIGLIORIA] Parte 1, 30:30 e 41:15 — immagini degli approfondimenti piccole (pianta, telaio), come ieri.
+- [MIGLIORIA] Parte 1, 55:48 — mappa finale in costruzione: non ho guardato i 4 s di tenuta.
+
+### Cucina · Lez. 1 · Le carni · ESITO: MIGLIORIE
+Verificato: durata P1 2699,78 / P2 2905,77 = Vimeo. Soste P1 Q1–Q4 (583,57 / 1258,07 / 2067,5 / 2697,97) e P2 Q5–Q8 + VF (820,2 / 1171,6 / 1921,23 / 2640,4 / 2824,2) su scheda blu «Mettiti alla prova» / «Verifica di sbarramento»; nessuna risposta svelata nei fotogrammi a +0…+90 s. Ripasso finale P2 (46:00–47:02): ora tutte e 8 le voci entrano e vengono evidenziate (CHIUSO). Compiti P2: 5 (uguali a CT.ap), uno alla volta, riga finale a 48:24. Titolo «Le carni» in copertina.
+Non verificato: taglio P1 4:28 («…tempistiche più lunghe. Infine.»: serve la trascrizione); sigla finale con diritti e intro «Compiti» di P2 (tra 47:12 e 47:24 non ho fotogrammi); voce V_VERIFICA («quindici domande»); schermo fermo oltre 90 s (22:35 / 26:05 di P2).
+Difetti:
+- [MIGLIORIA] Parte 1 e 2 — immagini degli approfondimenti piccolissime (miniatura), come ieri.
+- [MIGLIORIA] Parte 1, 0:15 — sigla con «LABORATORI…» al plurale, come ieri.
+- [MIGLIORIA] Parte 2, 47:18–48:25 — compiti senza «Pagina N» nel piè di pagina.
+
+### Cucina · Lez. 2 · Prodotti ittici · ESITO: BLOCCANTE
+Verificato: durata P1 2254,7 / P2 2796,1 = Vimeo. Soste P1 Q1–Q4 (576,22 / 1300,69 / 1756,32 / 2251,96) e P2 Q5–Q9 + VF (702,35 / 1040,68 / 1653,18 / 2215,37 / 2649,14 / 2715,67) su scheda blu; nessuna risposta svelata. Compiti P2: 5, uno alla volta, riga finale a 46:35. P1 è un video nuovo (29/12 06:13); P2 è lo stesso di ieri.
+Non verificato: voci, tagli, pausa muta finale (coda 0,2 s).
+Difetti (immagini non corrispondenti: 1 chiuso, 2 aperti):
+- [CHIUSO] Parte 1, 20:40–21:17 — AP2 ora mostra il tonno e gli azzurri (21:00) e poi il rombo (21:15) in sintonia con la voce.
+- [BLOCCANTE] Parte 1, 36:20–36:55 — AP4 «Come si procura il pesce…»: l'immagine è ancora l'acquacoltura (gabbie) anche mentre il testo parla di vendita diretta, grande distribuzione e mercati ittici (36:30). Come ieri; è il più dubbio dei due, decide la master.
+- [BLOCCANTE] Parte 2, 16:18–16:40 — AP6 «Un parassita che può annidarsi nelle carni del pesce…» (Anisakis): immagine di cassetta di sardine e sacchetto sottovuoto, non del parassita. Come ieri (stesso video).
+- [MIGLIORIA] Parte 1, 0:30 — sigla «LABORATORI…» plurale; tondo sfocato (sorgente piccola), come ieri.
+
+### Cucina · Lez. 3 · Pasticceria · ESITO: BLOCCANTE (1 punto dubbio)
+Verificato: durata P1 3226,93 / P2 2773,0 = Vimeo. Soste P1 Q1–Q5 (864,1 / 1368,09 / 1658,28 / 2197,84 / 3219,82) e P2 Q6–Q10 + VF su scheda blu «Quiz»/«Verifica finale»; nessuna risposta svelata. Compiti P2: 5 (uguali a CT.ap), riga finale «Svolgi i compiti…» a 46:11–46:13.
+Chiusi: copertina P1 ora con titolo e argomenti interi (0:20–0:52, CHIUSO); coda muta P2: audio 2773,06 s = video, ultima pausa 1,2 s (CHIUSO, ieri 7 s).
+Non verificato: voce/trascrizione, quindi il taglio qui sotto non è deciso.
+Difetti:
+- [BLOCCANTE?] Parte 2, 33:55–34:00 — il pezzo D9b chiude su silenzio (0,8 s a 2035,2–2036) subito dopo la card «Per i soggetti affetti da celiachia si utilizzano farine prive di glutine classificate per origine:»; la card seguente «Farine di cereali: come mais, riso, miglio e sorgo» non viene mai accesa. Sembra una frase non finita come ieri; serve l'ascolto (nessuna trascrizione disponibile qui).
+- [MIGLIORIA] Parte 1, 25:25 — l'approfondimento dell'argomento 3 non c'è (a 25:22 slide, a 25:25 dissolvenza a nero, a 25:35 slide successiva).
+- [MIGLIORIA] Parte 1, 33:00 — tondo vuoto (cerchio senza viso) per circa 1 s; anche in dissolvenza a 25:25.
+- [MIGLIORIA] Parte 1, 0:00 — sigla con parentesi quadre, come ieri.
+
+### Cucina · Lez. 4 · Gastronomia internazionale 1 · ESITO: MIGLIORIE
+Verificato: durata 3612,1 = Vimeo 3612. Soste corrette (CHIUSO): Q1–Q8 (493,9 / 733,2 / 1154,44 / 1611,8 / 2065,7 / 2607,7 / 2916,87 / 3282,2) e VF 3509,98 cadono tutte sulla scheda «Quiz» / «Verifica finale» a t e t+2 s (ieri erano sbagliate di ~10 s). Nessuna risposta svelata. Compiti: 5 (uguali a CT.ap), uno alla volta, a 58:57–1:00:00. Spiegazione siglata «BBQ ribs» non rivista.
+Non verificato: timeline_Parte1.json e scheda_pubblicazione (ramo consegna non scaricabile da qui; ieri non erano allineati); sigla finale con diritti (tra 58:50 e 58:57 non ho fotogrammi; c'è «Buono studio!» a 58:48–58:50); voci.
+Difetti:
+- [MIGLIORIA] Parte 1, 56:00 — glossario: testo ~30 px, l'evidenziazione taglia in basso «portate.» (misurato su 1080p), al limite.
+- [MIGLIORIA] Parte 1, 58:00 — ripasso finale con testo piccolo (visto a miniatura, non misurato).
+
+### Cucina · Lez. 8 · Menù · ESITO: MIGLIORIE
+Verificato: durata P1 2481,0 / P2 2467,0 = Vimeo. Soste P1 Q1/Q2 (1517,2 / 2386,2) e P2 Q3/Q4/VF (1124,1 / 2026,1 / 2252,5) su scheda blu. Risposte svelate: CHIUSO. Ho guardato P1 40:46–41:16 (ieri: ✓ verde a 41:00–41:21: ora solo le opzioni, ultimo fotogramma a 41:16,2) e P2 33:46–34:46, e tutta la verifica (domande 6 e 8 a 39:10 / 39:40: nessuna «La risposta giusta è…»). Compiti P2: 5 (uguali a CT.ap), riga finale a 40:52.
+Non verificato: «ehm» a P1 19:20; sigla finale con diritti e intro «Compiti» (tra 39:40 e 39:52 nessun fotogramma); pronuncia «à la carte».
+Difetti:
+- [MIGLIORIA] Parte 2, 35:50 — glossario: l'ultima card («Action plan») tocca il piè di pagina, come ieri.
+- [MIGLIORIA] Parte 2, 0:30 — spiegone solo a card di testo, senza immagini, come ieri.
+- [MIGLIORIA] Parte 2, 39:52–40:52 — compiti senza «Pagina N» nel piè di pagina, come ieri.
+- [MIGLIORIA] Parte 1 e 2, sigla con «LABORATORI…» plurale, come ieri.
+
+### Economia · Lez. 1 · Attività economica · ESITO: BLOCCANTE (1 punto da decidere)
+Verificato: durata P1 2496,27 / P2 2563,72 = Vimeo. Soste P1 Q1–Q4 (855,55 / 1445,07 / 1924,67 / 2493,6) e P2 Q5–Q8 + VF (626,89 / 1110,34 / 1737,04 / 2329,16 / 2497,21) su scheda blu a t e t+2 s. Compiti P2: 6 (uguali a CT.ap) elencati sullo schermo a 41:57–42:43, riga finale «Svolgi i compiti…» a 42:37.
+Chiusi (ieri BLOCCANTI):
+- Parte 2, mappa «contratti e mercati» (17:25–17:40): ora entra nello schermo con tutti i rami.
+- Parte 2, mappa «grafici e calcoli» (37:50–38:05): entra nello schermo.
+- Parte 2, ripasso finale «Gli otto argomenti» (40:10–41:13): tutti gli otto argomenti visibili, uno alla volta.
+- Parte 1, organigramma (39:15–40:00): testo ~40 px (misurato su 1080p), «DIREZIONE AZIENDALE» intera; card «Caso aziendale Fabi» dentro lo schermo.
+- Parte 2, mappa finale (41:20–41:45): ora 6 rami (Maslow, Beni e servizi, Attività economica, Azienda, Contratti e mercati, Grafici e calcoli).
+Difetti ancora aperti:
+- [BLOCCANTE, regola da decidere] Parte 2, 22:15–23:55 e 31:00–33:10 — tabelle del docente con testo ~26 px (misurato a 23:20 su 1080p), sotto i 30 px. Come ieri; la master decide se la regola vale per le tabelle riprese dal docente.
+- [MIGLIORIA] Parte 1 e 2, tutte le schede quiz e «Verifica di sbarramento» (14:15, 24:05, 32:04, 41:33; 10:26, 18:30, 28:57, 38:49, 41:37) — l'etichetta gialla «QUIZ» / «VERIFICA FINALE» si sovrappone alla riga sotto (scritte accavallate), come ieri.
+Non verificato: tabelle P1 oltre il fotogramma a 39:58; voci; tagli.
+
+### Economia · Lez. 3 · Marketing · ESITO: BLOCCANTE
+Verificato: Vimeo = CFG.dur (P1 2069 s, P2 2513 s); fotogrammi a stop.t e +2 sulle schede blu Quiz giuste (P1 Q1 11:02, Q4 34:21; P2 Q5 12:24, Q7 24:37) e sulla «Verifica di sbarramento» (VF 40:43, 7 domande); nessuna risposta svelata (le schede Quiz sono brevi, 3–4 s, poi si passa all'argomento); P2 compiti: 5 compiti uno alla volta con bordo giallo, CT.ap della pagina = 5; sigla finale con diritti dopo i compiti; 8 fotogrammi sparsi per Parte (fondo bianco, piè di pagina solo materia + «Pagina N», tondo con fascia gialla, max 3 card, mappe con legenda e domanda come titolo, ripasso finale, mappa finale): niente di nuovo rotto.
+Non verificato: audio (timbro, pause, voci Kore, giunture a metà frase), voce che legge i compiti e la riga finale, bordo giallo a 10 punti, pause mute.
+Difetti:
+- [BLOCCANTE, ancora presente] Parte 1 2:00, 15:00, 23:20 e Parte 2 (tutta la lezione) — nel tondo il viso della prof sta nella metà bassa, la metà alta è parete, mento a filo del bordo: non centrato (come ieri).
+- [Video non ricaricato] Vimeo creato il 17/12 (P1 09:38, P2 09:50): non contiene nessuna correzione del 28–29/12; i difetti di ieri sono tutti ancora lì.
+- [MIGLIORIA, ancora presente] Parte 2 0:20–1:00 — spiegone: solo 3 schede di testo («Quello che abbiamo visto»), 0:20 scheda vuota con solo il titolo, nessuna immagine o mappa della Parte 1.
+- [MIGLIORIA, ancora presente] Parte 2 40:52–41:49 — intro Compiti e compiti prima della sigla finale con diritti (ordine invertito rispetto al §11); la riga finale «Svolgi i compiti qui sotto…» non compare scritta sullo schermo.
+- [MIGLIORIA, ancora presente] Parte 1 8:37 — approfondimento con scheda quasi vuota (solo titolo «APPROFONDIMENTO», nessuna illustrazione) nel fotogramma campionato.
+
+### Economia · Lez. 4 · Strategia · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (P1 3221 s, P2 2341 s; video ricaricato il 29/12 00:37); soste prima e ultima (P1 Q1 12:55 e Q6 52:12; P2 Q7 11:52 e VF 31:19) a stop.t e +2 su schede blu giuste (Domanda 1 di 5 / Verifica finale 1 di 8); nessuna risposta svelata: tutte le 9 schede quiz a +3/+25/+60 s e la verifica (domande 1, 2, 5, 6, 7, 8, ogni 15 s) senza «✓», senza opzione evidenziata, senza «Risposta corretta»; verifica domanda 6 (35:25–36:16): opzione F intera, margine sopra il piè di pagina; compiti 5 uno alla volta + riga «Svolgi i compiti qui sotto e premi Consegna…» a 38:58, CT.ap = 5; sigla finale con diritti prima dell'intro Compiti (37:55); fotogrammi sparsi P1/P2: piè di pagina solo materia + Pagina N, tondo piccolo con fascia gialla, max 5 parole chiave, card ≤3.
+Non verificato: audio (timbro, pause, giunture, voci Kore), voce dei compiti, bordo giallo a 10 punti, immagini deformate (ieri nessuna).
+Difetti:
+- Difetti di ieri CHIUSI: risposte con «✓» nei quiz P1 e P2 e nella verifica; opzione F della domanda 6 tagliata e sul piè di pagina.
+- [MIGLIORIA, ancora presente] Parte 1, 23:05 (fine costruzione mappa «Come si sviluppa il processo decisionale d'acquisto?») — nel riquadro «Dissonanza cognitiva» il testo esce dal bordo («psicologico», «coinvolgimen…», «differenziazio…» tagliati).
+- [MIGLIORIA, nuovo] Parte 2, 0:25 (ripasso mappe) — mappa «Come si comporta il consumatore quando acquista?»: un connettore dalla radice esce a destra oltre la mappa e il riquadro «Fattori d'influenza» tocca il piè di pagina («Pagina 21» coperto).
+- [MIGLIORIA, dubbio] Parte 1, 1:36 e 6:26 — card con maiuscole a metà frase («…quindi La società stessa Abbiamo…»): trascrizione verbatim, non frasi pulite.
+
+### Economia · Lez. 6 · Prezzo e distribuzione · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (P1 2466 s, P2 2339 s; video ricaricato il 29/12 06:12, nuovo montaggio); soste prima e ultima (P1 Q1 6:02 e Q5 40:58; P2 Q6 5:21 e VF 37:43) a stop.t e +2 sulle schede blu «Quiz · 5 domande» / «Mettiti alla prova» (anche Q3 12:09 e Q8 13:08); nessuna risposta svelata sulle schede di soste; compiti: intro «Compiti» 37:59, 6 compiti uno alla volta con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» a 38:56, CT.ap = 6, sigla finale e diritti non inquadrati nei fotogrammi campionati (ultimi 3 min cadono sui compiti; la sigla segue); spiegone P2 con 5 mappe + immagini della Parte 1 (0:30–1:30); fogli sparsi 8+8 fotogrammi: fondo bianco, piè di pagina solo materia + Pagina N, max 3 card, mappe con legenda e domanda come titolo; immagini deformate: misurate sui fotogrammi 1080p contro scambio/…/img: copertina 0,945 vs 0,948, IMG_T01 0,652 vs 0,646, IMG_T03 1,515 vs 1,488 (scarto ≤2%, ≤4% con soglia stretta per il rumore): NON deformate; a vista proporzioni giuste.
+Non verificato: audio (timbro, pause, giunture a metà frase del docente tra card e approfondimento, voci Kore), voce dei compiti, bordo giallo a 10 punti, sigla finale con diritti a fine P2 (non inquadrata).
+Difetti:
+- Difetti di ieri CHIUSI: etichette gialle sovrapposte nell'approfondimento «Prezzo e posizionamento nella moda» (39:25–40:00: ora «fino a 10 volte la media» e «fino a 5 volte» impilate, leggibili); spiegone P2 ora con le mappe; immagini «deformate»: la misura di ieri era sbagliata (le tre immagini sono in proporzione).
+- [MIGLIORIA, ancora presente] Parte 2, 9:44, 15:35, 21:26 e 27:17 — nel tondo il viso sta in basso, mento a filo del bordo, sopra parete (nella Parte 1, 1:14 e 16:26, il viso è più centrato).
+- [MIGLIORIA, nuovo] Parte 1, 21:15 (approfondimento «Metodi di determinazione del prezzo») — card con numeri e importi scritti in lettere («trentacinque euro», «sessantamila euro», «ottantaquattro euro e cinquanta») mentre sullo schermo vanno in cifre; la card a 16:26 li ha in cifre.
+- [MIGLIORIA, dubbio] Parte 1, 4:55, 10:16 e 21:15 — nei «Lo sapevi?» l'illustrazione occupa un pannello alto ma la figura è piccola (circa un quinto del pannello), molto spazio vuoto.
+
+### Economia · Lez. 7 · Promozione · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (3460 s; video ricaricato il 28/12 22:23, nuovo montaggio); soste Q1 7:25, Q2 23:29 e VF 56:29 a stop.t e +2 sulle schede blu «Quiz N» / «Verifica finale» (6 domande); ripasso finale (55:10–55:50): ora 6 card su due pagine, «Sesto argomento. Il web marketing strategico…» visibile e leggibile, nessuna sovrapposizione col piè di pagina; pillole (23:00, 44:00, 53:10): card entro il margine, nessuna sul piè di pagina; mappa finale intera a 56:25 leggibile (testo ≈34 px); sigla finale con diritti 56:40, poi compiti («Rispondi alle seguenti domande»), 6 compiti con bordo giallo, riga «Svolgi i compiti qui sotto e premi Consegna…» a 57:37, CT.ap = 6; 8 fotogrammi sparsi: fondo bianco, tondo centrato con fascia gialla, piè di pagina solo materia + Pagina N, max 3 card, parole chiave ≤5; immagini deformate: ieri nessuna, non rimisurate.
+Non verificato: audio (timbro, pause, giunture, voci Kore, voce dei compiti), bordo giallo a 10 punti, quiz a +25/+60 s (risposte svelate: non era un difetto di ieri; i fotogrammi delle soste sono schede titolo senza risposte).
+Difetti:
+- Difetti di ieri CHIUSI: ripasso finale con 5 argomenti su 6 e card sul piè di pagina; 5 card sul piè di pagina nelle pillole.
+- [MIGLIORIA, ancora presente] Parte 1, 22:40 e 56:05–56:15 — durante la costruzione la mappa è ingrandita e le ultime file di riquadri sono tagliate dal fondo/piè di pagina («Scambio spontaneo di informazioni tra…», «DEFINIZIONE / MIX PROMOZIONALE» a metà); la mappa intera finale (56:25) è completa.
+- [MIGLIORIA, dubbio] Parte 1, 55:55 — la scheda «La mappa della lezione: Promozione» resta quasi vuota (solo titolo) per alcuni secondi prima che compaia il primo riquadro.
+
+### Economia · Lez. 8 · Marketing online · ESITO: OK
+Verificato: Vimeo = CFG.dur (3513 s; video ricaricato il 29/12 06:13, nuovo montaggio); soste Q1 5:45, Q3 11:18, VF 57:20 a stop.t e +2 sulle schede blu «Quiz · …» e «Verifica finale» (schede titolo brevi, nessuna risposta); ripasso finale «Tutta la lezione, argomento per argomento» (56:02–56:50): 7 card su due pagine, tutte dentro lo schermo (3+… e «YouTube, LinkedIn…» + «Il caso Hermès…»), nessuna sul piè di pagina; glossario 55:32, mappa finale costruita ramo per ramo (57:02–57:17), poi verifica 57:20, sigla con diritti 57:25, intro «Ora tocca a te · Compiti» 57:29, 5 compiti uno alla volta con bordo giallo e riga «Svolgi i compiti qui sotto e premi Consegna…» (58:30–58:32), CT.ap = 5; 8 fotogrammi sparsi: fondo bianco, tondo centrato con fascia gialla, piè di pagina solo materia + Pagina N, max 3 card, parole chiave ≤5, mappa Piattaforme social a 48:00 leggibile.
+Non verificato: audio (timbro, pause, giunture, voci Kore, voce dei compiti), bordo giallo a 10 punti, immagini deformate (ieri nessuna, non rimisurate), risposte nei quiz oltre le schede titolo.
+Difetti:
+- Difetto di ieri CHIUSO: ripasso finale con 7 card di cui la sesta sul piè di pagina e la settima mai visibile (ora ci sono tutte e 7).
+- Nessun difetto nuovo.
+
+### Economia · Lez. 3 · Marketing · ESITO: BLOCCANTE
+Verificato: Vimeo = CFG.dur (P1 2069 s, P2 2513 s); fotogrammi a stop.t e +2 sulle schede blu Quiz giuste (P1 Q1 11:02, Q4 34:21; P2 Q5 12:24, Q7 24:37) e sulla «Verifica di sbarramento» (VF 40:43, 7 domande); nessuna risposta svelata (le schede Quiz sono brevi, 3–4 s, poi si passa all'argomento); P2 compiti: 5 compiti uno alla volta con bordo giallo, CT.ap della pagina = 5; sigla finale con diritti dopo i compiti; 8 fotogrammi sparsi per Parte (fondo bianco, piè di pagina solo materia + «Pagina N», tondo con fascia gialla, max 3 card, mappe con legenda e domanda come titolo, ripasso finale, mappa finale): niente di nuovo rotto.
+Non verificato: audio (timbro, pause, voci Kore, giunture a metà frase), voce che legge i compiti e la riga finale, bordo giallo a 10 punti, pause mute.
+Difetti:
+- [BLOCCANTE, ancora presente] Parte 1 2:00, 15:00, 23:20 e Parte 2 (tutta la lezione) — nel tondo il viso della prof sta nella metà bassa, la metà alta è parete, mento a filo del bordo: non centrato (come ieri).
+- [Video non ricaricato] Vimeo creato il 17/12 (P1 09:38, P2 09:50): non contiene nessuna correzione del 28–29/12; i difetti di ieri sono tutti ancora lì.
+- [MIGLIORIA, ancora presente] Parte 2 0:20–1:00 — spiegone: solo 3 schede di testo («Quello che abbiamo visto»), 0:20 scheda vuota con solo il titolo, nessuna immagine o mappa della Parte 1.
+- [MIGLIORIA, ancora presente] Parte 2 40:52–41:49 — intro Compiti e compiti prima della sigla finale con diritti (ordine invertito rispetto al §11); la riga finale «Svolgi i compiti qui sotto…» non compare scritta sullo schermo.
+- [MIGLIORIA, ancora presente] Parte 1 8:37 — approfondimento con scheda quasi vuota (solo titolo «APPROFONDIMENTO», nessuna illustrazione) nel fotogramma campionato.
+
+
+### Economia · Lez. 4 · Strategia · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (P1 3221 s, P2 2341 s; video ricaricato il 29/12 00:37); soste prima e ultima (P1 Q1 12:55 e Q6 52:12; P2 Q7 11:52 e VF 31:19) a stop.t e +2 su schede blu giuste (Domanda 1 di 5 / Verifica finale 1 di 8); nessuna risposta svelata: tutte le 9 schede quiz a +3/+25/+60 s e la verifica (domande 1, 2, 5, 6, 7, 8, ogni 15 s) senza «✓», senza opzione evidenziata, senza «Risposta corretta»; verifica domanda 6 (35:25–36:16): opzione F intera, margine sopra il piè di pagina; compiti 5 uno alla volta + riga «Svolgi i compiti qui sotto e premi Consegna…» a 38:58, CT.ap = 5; sigla finale con diritti prima dell'intro Compiti (37:55); fotogrammi sparsi P1/P2: piè di pagina solo materia + Pagina N, tondo piccolo con fascia gialla, max 5 parole chiave, card ≤3.
+Non verificato: audio (timbro, pause, giunture, voci Kore), voce dei compiti, bordo giallo a 10 punti, immagini deformate (ieri nessuna).
+Difetti:
+- Difetti di ieri CHIUSI: risposte con «✓» nei quiz P1 e P2 e nella verifica; opzione F della domanda 6 tagliata e sul piè di pagina.
+- [MIGLIORIA, ancora presente] Parte 1, 23:05 (fine costruzione mappa «Come si sviluppa il processo decisionale d'acquisto?») — nel riquadro «Dissonanza cognitiva» il testo esce dal bordo («psicologico», «coinvolgimen…», «differenziazio…» tagliati).
+- [MIGLIORIA, nuovo] Parte 2, 0:25 (ripasso mappe) — mappa «Come si comporta il consumatore quando acquista?»: un connettore dalla radice esce a destra oltre la mappa e il riquadro «Fattori d'influenza» tocca il piè di pagina («Pagina 21» coperto).
+- [MIGLIORIA, dubbio] Parte 1, 1:36 e 6:26 — card con maiuscole a metà frase («…quindi La società stessa Abbiamo…»): trascrizione verbatim, non frasi pulite.
+
+
+### Economia · Lez. 6 · Prezzo e distribuzione · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (P1 2466 s, P2 2339 s; video ricaricato il 29/12 06:12, nuovo montaggio); soste prima e ultima (P1 Q1 6:02 e Q5 40:58; P2 Q6 5:21 e VF 37:43) a stop.t e +2 sulle schede blu «Quiz · 5 domande» / «Mettiti alla prova» (anche Q3 12:09 e Q8 13:08); nessuna risposta svelata sulle schede di soste; compiti: intro «Compiti» 37:59, 6 compiti uno alla volta con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» a 38:56, CT.ap = 6, sigla finale e diritti non inquadrati nei fotogrammi campionati (ultimi 3 min cadono sui compiti; la sigla segue); spiegone P2 con 5 mappe + immagini della Parte 1 (0:30–1:30); fogli sparsi 8+8 fotogrammi: fondo bianco, piè di pagina solo materia + Pagina N, max 3 card, mappe con legenda e domanda come titolo; immagini deformate: misurate sui fotogrammi 1080p contro scambio/…/img: copertina 0,945 vs 0,948, IMG_T01 0,652 vs 0,646, IMG_T03 1,515 vs 1,488 (scarto ≤2%, ≤4% con soglia stretta per il rumore): NON deformate; a vista proporzioni giuste.
+Non verificato: audio (timbro, pause, giunture a metà frase del docente tra card e approfondimento, voci Kore), voce dei compiti, bordo giallo a 10 punti, sigla finale con diritti a fine P2 (non inquadrata).
+Difetti:
+- Difetti di ieri CHIUSI: etichette gialle sovrapposte nell'approfondimento «Prezzo e posizionamento nella moda» (39:25–40:00: ora «fino a 10 volte la media» e «fino a 5 volte» impilate, leggibili); spiegone P2 ora con le mappe; immagini «deformate»: la misura di ieri era sbagliata (le tre immagini sono in proporzione).
+- [MIGLIORIA, ancora presente] Parte 2, 9:44, 15:35, 21:26 e 27:17 — nel tondo il viso sta in basso, mento a filo del bordo, sopra parete (nella Parte 1, 1:14 e 16:26, il viso è più centrato).
+- [MIGLIORIA, nuovo] Parte 1, 21:15 (approfondimento «Metodi di determinazione del prezzo») — card con numeri e importi scritti in lettere («trentacinque euro», «sessantamila euro», «ottantaquattro euro e cinquanta») mentre sullo schermo vanno in cifre; la card a 16:26 li ha in cifre.
+- [MIGLIORIA, dubbio] Parte 1, 4:55, 10:16 e 21:15 — nei «Lo sapevi?» l'illustrazione occupa un pannello alto ma la figura è piccola (circa un quinto del pannello), molto spazio vuoto.
+
+
+### Economia · Lez. 7 · Promozione · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (3460 s; video ricaricato il 28/12 22:23, nuovo montaggio); soste Q1 7:25, Q2 23:29 e VF 56:29 a stop.t e +2 sulle schede blu «Quiz N» / «Verifica finale» (6 domande); ripasso finale (55:10–55:50): ora 6 card su due pagine, «Sesto argomento. Il web marketing strategico…» visibile e leggibile, nessuna sovrapposizione col piè di pagina; pillole (23:00, 44:00, 53:10): card entro il margine, nessuna sul piè di pagina; mappa finale intera a 56:25 leggibile (testo ≈34 px); sigla finale con diritti 56:40, poi compiti («Rispondi alle seguenti domande»), 6 compiti con bordo giallo, riga «Svolgi i compiti qui sotto e premi Consegna…» a 57:37, CT.ap = 6; 8 fotogrammi sparsi: fondo bianco, tondo centrato con fascia gialla, piè di pagina solo materia + Pagina N, max 3 card, parole chiave ≤5; immagini deformate: ieri nessuna, non rimisurate.
+Non verificato: audio (timbro, pause, giunture, voci Kore, voce dei compiti), bordo giallo a 10 punti, quiz a +25/+60 s (risposte svelate: non era un difetto di ieri; i fotogrammi delle soste sono schede titolo senza risposte).
+Difetti:
+- Difetti di ieri CHIUSI: ripasso finale con 5 argomenti su 6 e card sul piè di pagina; 5 card sul piè di pagina nelle pillole.
+- [MIGLIORIA, ancora presente] Parte 1, 22:40 e 56:05–56:15 — durante la costruzione la mappa è ingrandita e le ultime file di riquadri sono tagliate dal fondo/piè di pagina («Scambio spontaneo di informazioni tra…», «DEFINIZIONE / MIX PROMOZIONALE» a metà); la mappa intera finale (56:25) è completa.
+- [MIGLIORIA, dubbio] Parte 1, 55:55 — la scheda «La mappa della lezione: Promozione» resta quasi vuota (solo titolo) per alcuni secondi prima che compaia il primo riquadro.
+
+
+### Economia · Lez. 8 · Marketing online · ESITO: OK
+Verificato: Vimeo = CFG.dur (3513 s; video ricaricato il 29/12 06:13, nuovo montaggio); soste Q1 5:45, Q3 11:18, VF 57:20 a stop.t e +2 sulle schede blu «Quiz · …» e «Verifica finale» (schede titolo brevi, nessuna risposta); ripasso finale «Tutta la lezione, argomento per argomento» (56:02–56:50): 7 card su due pagine, tutte dentro lo schermo (3+… e «YouTube, LinkedIn…» + «Il caso Hermès…»), nessuna sul piè di pagina; glossario 55:32, mappa finale costruita ramo per ramo (57:02–57:17), poi verifica 57:20, sigla con diritti 57:25, intro «Ora tocca a te · Compiti» 57:29, 5 compiti uno alla volta con bordo giallo e riga «Svolgi i compiti qui sotto e premi Consegna…» (58:30–58:32), CT.ap = 5; 8 fotogrammi sparsi: fondo bianco, tondo centrato con fascia gialla, piè di pagina solo materia + Pagina N, max 3 card, parole chiave ≤5, mappa Piattaforme social a 48:00 leggibile.
+Non verificato: audio (timbro, pause, giunture, voci Kore, voce dei compiti), bordo giallo a 10 punti, immagini deformate (ieri nessuna, non rimisurate), risposte nei quiz oltre le schede titolo.
+Difetti:
+- Difetto di ieri CHIUSO: ripasso finale con 7 card di cui la sesta sul piè di pagina e la settima mai visibile (ora ci sono tutte e 7).
+- Nessun difetto nuovo.
+
+### Ideazione · Lez. 14 · Il '500 italiano · 1 Parte · ESITO: MIGLIORIE
+Verificato: Vimeo 1258479616 durata 3330 s = CFG.dur 3330,03 (ricaricato 29/12 06:16). 7 soste (Q1 872,9 · Q2 1159,8 · Q3 1561,7 · Q4 1937,6 · Q5 2877,5 · Q6 3066,5 · VF 3229,1): a stop.t e +2 s tutte sulla scheda blu Quiz (5 domande) o Verifica (8 domande). Dopo ogni sosta (+1, +4, +8 s) nessuna risposta svelata. Difetto di ieri (tondo con dipinto fermo 23:05 e 23:25–23:34): fotogrammi a 1385,8 / 1387 / 1406 / 1410 / 1413 s mostrano il viso della prof nel tondo, nessun dipinto: CHIUSO. Coda: sigla finale con avviso diritti (3235–3237 s), intro «Compiti» (3238–3241 s), 5 compiti uno alla volta (3250–3330 s, coerenti con CT.ap, 5), mappa finale e ripasso prima. 8 fotogrammi sparsi: fondo bianco, piè di pagina solo materia + «Pagina N», fascia gialla, max 3 card, niente segnaposto. Voce a fine video: silenzio da 3328,4 s, nessun taglio brusco.
+Non verificato: controllo_rapido.py e foglio completo (non rifatti: controllo leggero da Vimeo); testo letto dalla voce ai compiti; immagini deformate; timbro, labbra, tagli del docente.
+Difetti:
+- [MIGLIORIA] Parte 1, 55:15–55:30 (3315–3330 s) — ancora assente sullo schermo la riga finale «Svolgi i compiti qui sotto e premi Consegna…»: l'ultimo fotogramma (3329,6 s) mostra il Compito 5 (già segnalato ieri, non chiuso). Non verificabile se la voce la dice.
+- [MIGLIORIA] Parte 1, 53:59–54:10 circa (3241–3250 s) — scheda «I compiti della lezione» vuota dopo l'intro per alcuni secondi prima del Compito 1 (non misurato con precisione, sotto i 5 s).
+- Difetto di ieri sul tondo: chiuso.
+
+### Ideazione · Lez. 16 · Il Seicento italiano · 1 Parte · ESITO: BLOCCANTE
+Verificato: Vimeo 1258438867 durata 3331 s = CFG.dur 3331,07 (ricaricato 29/12 00:40). 11 soste (Q1 361,4 … Q10 3047,4, VF 3239,5): a stop.t e +2 s tutte sulla scheda blu «Quiz» o «Verifica di sbarramento»; dopo ogni sosta (+1, +4, +8 s) nessuna risposta svelata. Difetto di ieri sulla mappa «Influenze europee sul costume italiano» (49:50): fotogrammi 2990–3020 s mostrano la mappa pulita, riquadri Stile spagnolo/francese/olandese con elenchi dentro i box, niente accavallamenti: CHIUSO. Coda: Ripasso finale, mappa finale costruita ramo per ramo, verifica, sigla con diritti (3243,5 s), intro «Compiti», 5 compiti, riga finale «Svolgi i compiti qui sotto e premi Consegna…» a schermo da 3325 s fino all'ultimo fotogramma: presente. 8 fotogrammi sparsi: fondo bianco, piè di pagina materia + «Pagina N».
+Non verificato: controllo_rapido.py e foglio; voce dei compiti; immagini deformate; timbro, labbra, tagli del docente.
+Difetti:
+- [BLOCCANTE] Parte 1, 54:11–55:25 (3251–3321 s) — NON CHIUSO: i 5 compiti letti e mostrati trattano il Cinquecento (corte francese, verdugale, Lanzichenecchi, Carlo V e Filippo II, Elisabetta I), non il Seicento della lezione; identici anche a CT.ap della pagina. Sono parole del docente: serve la decisione della master/Sara (file compiti sbagliato?).
+- [MIGLIORIA] Parte 1, 54:03–54:10 (3243–3251 s) — la scheda «Compiti» resta bianca col solo titolo alcuni secondi prima del Compito 1.
+- [MIGLIORIA] Parte 1, 2990–3020 s — la mappa «Influenze europee» non ha come titolo la domanda del docente (già segnalato ieri).
+### Ideazione · Lez. 17 · Il '600 europeo · 1 Parte · ESITO: MIGLIORIE
+Verificato: Vimeo 1258479686 durata 3686 s = CFG.dur 3686,6 (ricaricato 29/12 06:17). 6 soste (Q1 933,1 · Q2 1424,3 · Q3 2152,4 · Q4 2902,3 · Q5 3191,2 · VF 3392,8): a stop.t e +2 s tutte sulla scheda blu Quiz (domanda 1 di 5) o scheda blu della Verifica. Difetto di ieri (risposte svelate nei quiz e nella verifica): fotogrammi a +1, +4, +8 s dopo ogni sosta Q1–Q5, e verifica domande 4, 5, 6, 7 (3486–3576 s): opzioni tutte uguali, nessun verde, nessuna spunta ✓, nessuna «Risposta corretta», nessuna spiegazione: CHIUSO. Coda: sigla finale «Grazie per l'attenzione» con avviso diritti (3583–3585 s), intro «Compiti» (3588–3591 s), i 5 compiti che si accendono uno alla volta (3596–3680 s, uguali a CT.ap, 5), riga finale «Svolgi i compiti qui sotto e premi Consegna…» a schermo da 3680 s fino alla fine; audio presente fino alla fine.
+Non verificato: controllo_rapido.py e foglio; le altre migliorie di ieri (card tagliate 46:15 e 47:55, ritratto Hamilton 29:35, schermata ferma 11:05, ripasso finale a miniature, tondo basso) non riguardate; voce letta dei compiti; immagini deformate; timbro, labbra, tagli del docente.
+Difetti:
+- [MIGLIORIA] Parte 1, 56:32–56:40 (3392,8–~3400 s) — NON CHIUSO: la sosta VF cade su una scheda blu completamente vuota (nessun titolo né testo) per circa 7 s (con audio); la prima domanda compare solo verso 3400 s.
+- [MIGLIORIA] Parte 1, 59:16–59:46 (3556 s) — scheda «Verifica finale · domanda 7 di 7» con solo l'etichetta e senza domanda per qualche secondo (transizione).
+- [MIGLIORIA] Parte 1, 59:56–61:26 — i compiti sono a testo piccolo (circa 24–28 px a 1080p stimati) sul fondo blu e l'etichetta «COMPITI» è attaccata al bordo alto; leggibili ma sotto i 30 px.
+- Difetto di ieri sulle risposte svelate: chiuso.
+
+### Ideazione · Lez. 19 · Il costume extraeuropeo · 1 Parte · ESITO: BLOCCANTE (dubbio di ieri non chiuso: video invariato)
+Verificato: Vimeo 1258136766 durata 2968 s = CFG.dur 2968,37. Il video è stato caricato il 27/12 10:27 (prima del 28/12) e ha la stessa durata esatta di quello controllato ieri (2968,37 s): è con ogni probabilità lo stesso video. 4 soste (Q1 893,5 · Q2 1955,0 · Q3 2691,5 · VF 2859,0): a stop.t tutte sulla scheda blu «Quiz · Mettiti alla prova» o «Verifica finale»; a +2 s la scheda sta già sfumando nella successiva (la sosta cade a fine scheda, come ieri). Dopo le soste (+1, +4, +8 s) nessuna risposta svelata. Coda: ripasso finale, mappa finale, sigla con avviso diritti (2868 s), intro «Compiti» (2878 s), 5 compiti uno alla volta (2888–2958 s, uguali a CT.ap, 5), riga finale «Svolgi i compiti qui sotto e premi Consegna…» a schermo da ~2960 s fino all'ultimo fotogramma. 6 fotogrammi sparsi: fondo bianco, piè di pagina materia + «Pagina N», tondo con fascia gialla.
+Non verificato: i due inizi del docente a metà frase (0:28 «aver trattato quindi l'evoluzione…» e 0:55 «con quella che è la storia dei popoli islamici»): richiedono ascolto o trascrizione, che qui non ho; controllo_rapido.py e foglio; immagini deformate; timbro, labbra.
+Difetti:
+- [BLOCCANTE – dubbio, NON chiuso] Parte 1, 0:28 — introduzione della prof che inizia con «aver trattato quindi l'evoluzione…» (frase possibilmente iniziata a metà). Il video non risulta ricaricato dopo il 28/12: da riascoltare.
+- [BLOCCANTE – dubbio, NON chiuso] Parte 1, 0:55 — pezzo che inizia con «con quella che è la storia dei popoli islamici»: stessa cosa, da riascoltare.
+- [MIGLIORIA] Parte 1, 9:35–10:50 — immagine dei 4 personaggi molto piccola nella slide «La corte imperiale» (non riguardata oggi).
+
+
+### Letteratura V · Lez. 7 · Il romanzo nell'Europa e nell'Italia del Decadentismo · ESITO: MIGLIORIE
+Verificato: video Vimeo 1258421782 (creato 28/12 22:27, dopo il controllo di ieri), durata 3073 s = CFG.dur 3073. Soste Q1 9:42, Q2 19:07, Q3 36:59, Q4 46:43, VF 49:57: a t tutte sulla scheda Quiz giusta (VF su «Verifica finale», 10 domande, 80%); a t+2 dissolvenza verso la scheda «Pausa del video · Quiz N» (titoli accavallati per ~2 s, solo estetico). Nessuna risposta svelata sulle schede. Coda: «Verifica finale» 49:57 → sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti 50:02 → intro «Compiti» 50:05 → Compiti del docente (1/2) con Compito 1 e 2 (50:12–50:22), (2/2) con Compito 3 e 4 (50:32–50:55), poi riga «Consegna: Svolgi i compiti qui sotto e premi Consegna…» (51:02–51:10); 4 compiti = CT.ap della pagina (4). silencedetect sugli ultimi 113 s (da 49:20): nessuna pausa oltre 2,5 s, quindi i compiti hanno la voce. Fotogrammi sparsi (0:30, 1:00, 7:29, 18:11, 28:53, 31:02, 35:19, 46:01): fondo bianco, piè «LETTERATURA ITALIANA V · Pagina N» senza Prof., nome docente solo nella fascia gialla, nessun riquadro docente a 0:30 (compare a 1:00).
+Difetto di ieri (BLOCCANTE: compiti muti 73 s, sigla e intro Compiti mancanti): CHIUSO.
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (lezione senza immagini a schermo intero nei fotogrammi guardati).
+Difetti:
+- [MIGLIORIA] 31:02 — scheda con solo titolo «Il tema del doppio nel Ritratto di Dorian Gray (1/2)» e corpo vuoto (già segnalata ieri; probabile attacco animazione, ancora presente a 31:02).
+- [MIGLIORIA] 7:29, 18:11, 28:53, 35:19, 46:01 — schede bianche senza docente con 1–2 card e grande vuoto sotto (come ieri).
+- [MIGLIORIA] 0:20–1:04 — titolo di copertina tutto maiuscolo (come ieri; da confrontare col titolo della pagina).
+- [MIGLIORIA] t+2 di ogni sosta — titoli accavallati nella dissolvenza verso «Pausa del video».
+### Letteratura V · Lez. 8 · Gabriele d'Annunzio · 2 Parti · ESITO: BLOCCANTE
+Verificato: P1 video 1252913633 (creato 5/12, non rifatto ieri) durata 2337 = CFG.dur 2336,6; P2 video 1258478381 (creato 29/12 06:08) durata 2083 = CFG.dur 2083. Soste P1: Q1 24:40, Q2 38:48 sulla scheda Quiz giusta; P2: Q3 12:17, Q4 27:24, Q5 30:18, VF 34:13 sulla scheda Quiz giusta / «Verifica finale»; a t+2 solo dissolvenza verso «Pausa del video». Nessuna risposta svelata sulle schede. P1 chiude con sigla «GRAZIE PER L'ATTENZIONE» (38:53). Fotogrammi P1 (0:30, 5:00, 16:40, 30:00) e P2 (0:20, 10:00, 16:40): fondo bianco, piè «LETTERATURA ITALIANA V · Pagina N», nome nella fascia gialla, nessun riquadro docente a 0:20/0:30.
+Difetto di ieri P2 (pagine antologiche T6/T7 illegibili 15:11–23:51): CHIUSO. Le pagine sono ora testo vero, grande e leggibile (15:11, 16:37, 18:04, 20:58, 22:25, 23:51); 22:25 mostra due pagine sovrapposte per una dissolvenza.
+Difetto di ieri P2 (compiti non visibili nel video): ANCORA PRESENTE. Dopo la verifica: «Fine della lezione», sigla (34:27–34:31, avviso diritti non visibile nei fotogrammi 34:27/34:30/34:31), intro «Compiti» (34:33), poi una scheda bianca «Compiti · Rispondi e premi «Consegna»» ferma 34:37–34:43 (fine video). I 6 compiti della pagina (CT.ap = 6) non compaiono mai né uno alla volta né con bordo giallo; manca la riga «Svolgi i compiti…». silencedetect sugli ultimi 103 s: nessuna pausa oltre 2,5 s (c'è audio, ma sullo schermo non ci sono compiti; non so cosa dica la voce).
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, mappe (Parte 2 mappa in 3 pezzi: non riguardata), immagini deformate (la fotografia di d'Annunzio non campionata), approfondimenti animati.
+Difetti:
+- [BLOCCANTE] P2 34:37–34:43 — compiti del docente (6 nella pagina) assenti dal video: solo scheda bianca «Compiti / Rispondi e premi Consegna».
+- [MIGLIORIA] P2 34:27–34:33 — sigla finale senza avviso dei diritti visibile; scheda Compiti finale bianca invece di blu scuro.
+- [MIGLIORIA] P2 34:18 — dissolvenza «Verifica finale» → «Fine della lezione» passa da una scheda grigio chiaro (lampo chiaro).
+- [MIGLIORIA] P1 (invariata, video del 5/12) — schermate lunghe con una sola card (4:03–9:30 ecc.) e foto di d'Annunzio piccola: come ieri, non rivisti.
+### Letteratura V · Lez. 9 · Giovanni Pascoli · 2 Parti · ESITO: BLOCCANTE
+Verificato: video Vimeo P1 1258478716 (creato 29/12 06:11) durata 3201 = CFG.dur 3201; P2 1258478781 durata 3349 = CFG.dur 3349. Soste P1: Q1 17:41, Q2 23:00, Q3 42:54, Q4 50:11 tutte sulla scheda Quiz giusta; P2: Q1 19:29 (X Agosto), Q2 33:33, Q3 48:30, Q4 54:19, VF 55:32 su «Verifica finale»; nessuna risposta svelata. P1 ora ha solo Q1–Q4 e nessuna scheda «Verifica finale»: chiude con «Ricapitoliamo la Parte 1» (52:45–53:10) e sigla (53:19). P2 si apre con spiegone «Ripasso della Parte 1» (0:20) e mappa unica del docente costruita (3:44, 4:20) con legenda a 5 colori. Fotogrammi guardati: fondo bianco, piè senza Prof., nome nella fascia gialla, nessun riquadro docente a 0:30 (P1).
+Difetti di ieri CHIUSI: (a) ripassi P2 con contenuto e intestazione di altri argomenti: ora «Ripasso · X Agosto» 19:20, «L'assiuolo e Temporale» 33:05, «Novembre, Il lampo e Il gelsomino notturno» 48:00, «I Poemetti e le ultime raccolte» 53:56, con contenuti coerenti; (b) scheda «Verifica finale» senza test in P1: tolta; (c) testo piccolo nelle slide a 3 card P1 (23:24, 32:19, 51:08): ora leggibile, circa 35 px a 1080p stimati; pagina «Il gelsomino notturno» P2 40:46 leggibile (stima ~25–30 px, al limite, non misurata); (d) pause mute oltre 5 s sulle mappe: ora 3,9–4,0 s (silencedetect P1: 50:11, 51:07, 51:34, 52:03; P2 spiegone 3:45, 4:12, 4:41).
+Difetto di ieri NON CHIUSO: compiti P2. Dopo la verifica: sigla con avviso diritti (55:38), «Ora tocca a te» (55:41), scheda «Compiti · Svolgi gli esercizi della lezione e consegnali» (55:44–55:49, fine). I 4 compiti della pagina (CT.ap = 4) non compaiono sullo schermo né uno alla volta né con bordo giallo; manca «Svolgi i compiti qui sotto e premi Consegna…».
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (striscia «X Agosto» di ieri non riguardata), misura esatta dei px del testo, P2 compiti letti dalla voce (silencedetect: ultimi 4,5 s di P2 muti, 55:44–55:49).
+Difetti:
+- [BLOCCANTE] P2 55:44–55:49 — compiti del docente assenti dal video (solo scheda generica «Compiti»); ultimi 4,5 s muti.
+- [MIGLIORIA] P1 50:11, 51:07, 51:34, 52:03 e P2 3:45, 4:12, 4:41 — pause mute di 3,9–4,0 s sulle mappe (sotto 5 s, ma oltre 2,5).
+- [MIGLIORIA] P2 54:19, 55:32, 55:40, 55:44 — pause mute 3,0–4,5 s su schede quiz/«Ora tocca a te»/«Compiti».
+### Psicologia I-II · Lez. 2 · La psicologia: nascita e sviluppi · 2 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo P1 1258439580 durata 3180 = CFG.dur 3180; P2 1258439662 durata 1965 = CFG.dur 1965 (creati 29/12 00:46, dopo il controllo di ieri). Soste P1: Q1 8:15 e Q6 52:57 (prima e ultima) sulla scheda «Quiz» giusta, t+2 stessa scheda; P2: Q7 9:41 «Quiz · Comportamentismo e cognitivismo», VF 31:07 «Verifica finale» (10 domande, 8 su 10); nessuna risposta svelata. Fotogrammi sparsi P1 (0:25, 0:40, 7:22, 25:00, 36:40, 40:41, 52:30, 52:50) e P2 (10:00 a 1280 px, 21:40): fondo bianco/blu scuro, piè «PSICOLOGIA · Pagina N», nome docente solo nella fascia gialla, nessun riquadro docente a 0:25 ma a 0:40 sì; mappe con legenda a 5 colori.
+Difetto di ieri (BLOCCANTE, P2 0:20–1:30 spiegone con titoli e sottotitoli sovrapposti): CHIUSO. Ai minuti 0:20, 0:30, 0:40, 0:45, 0:55, 1:10, 1:30 ogni scheda ha un solo titolo e un sottotitolo leggibili («Che cos'è la mente», «Le origini filosofiche», «Il cervello e Phineas Gage», «La psicologia scientifica», «Le prime scuole di pensiero») con la mappa accanto; nessuna sovrapposizione.
+Coda P2: VF 31:07 → scheda blu vuota 31:20 → Compiti 1–4 uno alla volta con bordo giallo (31:35–32:38) → riga «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti» (32:44); 4 compiti = CT.ap 4. silencedetect da 31:00: solo due pause di 2,9 e 3,1 s attorno alla Verifica finale (31:03 e 31:08), poi voce fino alla fine.
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, deformazione immagini (le mappe sono vettoriali), sigla finale (non vista, vedi sotto).
+Difetti:
+- [MIGLIORIA] P2 31:08–32:44 — dopo la Verifica non si vedono la sigla finale con avviso diritti né l'intro «Compiti» con jingle: si passa a una scheda blu vuota e ai compiti (come ieri).
+- [MIGLIORIA] P2 31:35–32:44 — testo dei compiti piccolo (stima 24–28 px a 1080p, al limite).
+- [MIGLIORIA] P2 23:03 e 31:03–31:10 — pause mute di 2,9–3,1 s.
+- [MIGLIORIA] P1/P2 — pause mute sulle mappe e sui quiz (2,7–4,8 s) e card sola oltre 60 s: non rimisurate, come ieri.
+### Psicologia I-II · Lez. 3 · La percezione: la mente e la realtà · ESITO: OK
+Verificato: Vimeo 1258438271 (creato 29/12 00:34), durata 3334 = CFG.dur 3334. Tutte le 8 soste sulla scheda giusta: Q1 8:00, Q2 13:22, Q3 18:42, Q4 24:31, Q5 35:34, Q6 42:25, Q7 47:46 su «Pausa del video · Quiz N» col titolo dell'argomento; VF 54:14 su «Verifica finale · La percezione: la mente e la realtà» (10 domande, 80%); a t+2 stessa scheda in dissolvenza; nessuna risposta svelata. Coda: sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti (54:17–54:21), intro «Compiti» (54:22), Compito 1, 2, 3, 4 uno alla volta con bordo giallo (54:28–55:26), riga finale «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti» (55:31–55:33); 4 compiti = CT.ap 4. silencedetect ultimi 104 s: nessuna pausa oltre 2,5 s. Fotogrammi a 3:28, 10:25, 19:40, 35:53, 49:46, 52:05: card con testo grande (circa 38–40 px a 1080p stimati, misurato sul fotogramma a 960 px di larghezza), niente più strisce con metà schermo vuoto; fondo bianco, piè «Psicologia · Pagina N», nome docente solo nella fascia gialla, viso centrato; ripasso finale e «Ricapitolando» in blu / bianco con testo leggibile. Copertina 0:25 senza riquadro docente, titolo esatto.
+Difetto di ieri (BLOCCANTE, testo delle card minuscolo in tutte le slide e nei ripassi): CHIUSO. Chiusi anche: sigla finale con avviso diritti (era MIGLIORIA).
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (vaso di Rubin, Müller-Lyer non riguardati), glossario, mappe (la lezione non ne ha), tratti fermi oltre 60 s (non rimisurati).
+Difetti:
+- [MIGLIORIA] 8:02, 13:24, 24:33 — a t+2 delle soste la scheda in dissolvenza verso «Pausa del video» (solo estetico, già visto ieri).
+
+### Letteratura V · Lez. 7 · Il romanzo nell'Europa e nell'Italia del Decadentismo · ESITO: MIGLIORIE
+Verificato: video Vimeo 1258421782 (creato 28/12 22:27, dopo il controllo di ieri), durata 3073 s = CFG.dur 3073. Soste Q1 9:42, Q2 19:07, Q3 36:59, Q4 46:43, VF 49:57: a t tutte sulla scheda Quiz giusta (VF su «Verifica finale», 10 domande, 80%); a t+2 dissolvenza verso la scheda «Pausa del video · Quiz N» (titoli accavallati per ~2 s, solo estetico). Nessuna risposta svelata sulle schede. Coda: «Verifica finale» 49:57 → sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti 50:02 → intro «Compiti» 50:05 → Compiti del docente (1/2) con Compito 1 e 2 (50:12–50:22), (2/2) con Compito 3 e 4 (50:32–50:55), poi riga «Consegna: Svolgi i compiti qui sotto e premi Consegna…» (51:02–51:10); 4 compiti = CT.ap della pagina (4). silencedetect sugli ultimi 113 s (da 49:20): nessuna pausa oltre 2,5 s, quindi i compiti hanno la voce. Fotogrammi sparsi (0:30, 1:00, 7:29, 18:11, 28:53, 31:02, 35:19, 46:01): fondo bianco, piè «LETTERATURA ITALIANA V · Pagina N» senza Prof., nome docente solo nella fascia gialla, nessun riquadro docente a 0:30 (compare a 1:00).
+Difetto di ieri (BLOCCANTE: compiti muti 73 s, sigla e intro Compiti mancanti): CHIUSO.
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (lezione senza immagini a schermo intero nei fotogrammi guardati).
+Difetti:
+- [MIGLIORIA] 31:02 — scheda con solo titolo «Il tema del doppio nel Ritratto di Dorian Gray (1/2)» e corpo vuoto (già segnalata ieri; probabile attacco animazione, ancora presente a 31:02).
+- [MIGLIORIA] 7:29, 18:11, 28:53, 35:19, 46:01 — schede bianche senza docente con 1–2 card e grande vuoto sotto (come ieri).
+- [MIGLIORIA] 0:20–1:04 — titolo di copertina tutto maiuscolo (come ieri; da confrontare col titolo della pagina).
+- [MIGLIORIA] t+2 di ogni sosta — titoli accavallati nella dissolvenza verso «Pausa del video».
+
+### Letteratura V · Lez. 8 · Gabriele d'Annunzio · 2 Parti · ESITO: BLOCCANTE
+Verificato: P1 video 1252913633 (creato 5/12, non rifatto ieri) durata 2337 = CFG.dur 2336,6; P2 video 1258478381 (creato 29/12 06:08) durata 2083 = CFG.dur 2083. Soste P1: Q1 24:40, Q2 38:48 sulla scheda Quiz giusta; P2: Q3 12:17, Q4 27:24, Q5 30:18, VF 34:13 sulla scheda Quiz giusta / «Verifica finale»; a t+2 solo dissolvenza verso «Pausa del video». Nessuna risposta svelata sulle schede. P1 chiude con sigla «GRAZIE PER L'ATTENZIONE» (38:53). Fotogrammi P1 (0:30, 5:00, 16:40, 30:00) e P2 (0:20, 10:00, 16:40): fondo bianco, piè «LETTERATURA ITALIANA V · Pagina N», nome nella fascia gialla, nessun riquadro docente a 0:20/0:30.
+Difetto di ieri P2 (pagine antologiche T6/T7 illegibili 15:11–23:51): CHIUSO. Le pagine sono ora testo vero, grande e leggibile (15:11, 16:37, 18:04, 20:58, 22:25, 23:51); 22:25 mostra due pagine sovrapposte per una dissolvenza.
+Difetto di ieri P2 (compiti non visibili nel video): ANCORA PRESENTE. Dopo la verifica: «Fine della lezione», sigla (34:27–34:31, avviso diritti non visibile nei fotogrammi 34:27/34:30/34:31), intro «Compiti» (34:33), poi una scheda bianca «Compiti · Rispondi e premi «Consegna»» ferma 34:37–34:43 (fine video). I 6 compiti della pagina (CT.ap = 6) non compaiono mai né uno alla volta né con bordo giallo; manca la riga «Svolgi i compiti…». silencedetect sugli ultimi 103 s: nessuna pausa oltre 2,5 s (c'è audio, ma sullo schermo non ci sono compiti; non so cosa dica la voce).
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, mappe (Parte 2 mappa in 3 pezzi: non riguardata), immagini deformate (la fotografia di d'Annunzio non campionata), approfondimenti animati.
+Difetti:
+- [BLOCCANTE] P2 34:37–34:43 — compiti del docente (6 nella pagina) assenti dal video: solo scheda bianca «Compiti / Rispondi e premi Consegna».
+- [MIGLIORIA] P2 34:27–34:33 — sigla finale senza avviso dei diritti visibile; scheda Compiti finale bianca invece di blu scuro.
+- [MIGLIORIA] P2 34:18 — dissolvenza «Verifica finale» → «Fine della lezione» passa da una scheda grigio chiaro (lampo chiaro).
+- [MIGLIORIA] P1 (invariata, video del 5/12) — schermate lunghe con una sola card (4:03–9:30 ecc.) e foto di d'Annunzio piccola: come ieri, non rivisti.
+
+### Letteratura V · Lez. 9 · Giovanni Pascoli · 2 Parti · ESITO: BLOCCANTE
+Verificato: video Vimeo P1 1258478716 (creato 29/12 06:11) durata 3201 = CFG.dur 3201; P2 1258478781 durata 3349 = CFG.dur 3349. Soste P1: Q1 17:41, Q2 23:00, Q3 42:54, Q4 50:11 tutte sulla scheda Quiz giusta; P2: Q1 19:29 (X Agosto), Q2 33:33, Q3 48:30, Q4 54:19, VF 55:32 su «Verifica finale»; nessuna risposta svelata. P1 ora ha solo Q1–Q4 e nessuna scheda «Verifica finale»: chiude con «Ricapitoliamo la Parte 1» (52:45–53:10) e sigla (53:19). P2 si apre con spiegone «Ripasso della Parte 1» (0:20) e mappa unica del docente costruita (3:44, 4:20) con legenda a 5 colori. Fotogrammi guardati: fondo bianco, piè senza Prof., nome nella fascia gialla, nessun riquadro docente a 0:30 (P1).
+Difetti di ieri CHIUSI: (a) ripassi P2 con contenuto e intestazione di altri argomenti: ora «Ripasso · X Agosto» 19:20, «L'assiuolo e Temporale» 33:05, «Novembre, Il lampo e Il gelsomino notturno» 48:00, «I Poemetti e le ultime raccolte» 53:56, con contenuti coerenti; (b) scheda «Verifica finale» senza test in P1: tolta; (c) testo piccolo nelle slide a 3 card P1 (23:24, 32:19, 51:08): ora leggibile, circa 35 px a 1080p stimati; pagina «Il gelsomino notturno» P2 40:46 leggibile (stima ~25–30 px, al limite, non misurata); (d) pause mute oltre 5 s sulle mappe: ora 3,9–4,0 s (silencedetect P1: 50:11, 51:07, 51:34, 52:03; P2 spiegone 3:45, 4:12, 4:41).
+Difetto di ieri NON CHIUSO: compiti P2. Dopo la verifica: sigla con avviso diritti (55:38), «Ora tocca a te» (55:41), scheda «Compiti · Svolgi gli esercizi della lezione e consegnali» (55:44–55:49, fine). I 4 compiti della pagina (CT.ap = 4) non compaiono sullo schermo né uno alla volta né con bordo giallo; manca «Svolgi i compiti qui sotto e premi Consegna…».
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (striscia «X Agosto» di ieri non riguardata), misura esatta dei px del testo, P2 compiti letti dalla voce (silencedetect: ultimi 4,5 s di P2 muti, 55:44–55:49).
+Difetti:
+- [BLOCCANTE] P2 55:44–55:49 — compiti del docente assenti dal video (solo scheda generica «Compiti»); ultimi 4,5 s muti.
+- [MIGLIORIA] P1 50:11, 51:07, 51:34, 52:03 e P2 3:45, 4:12, 4:41 — pause mute di 3,9–4,0 s sulle mappe (sotto 5 s, ma oltre 2,5).
+- [MIGLIORIA] P2 54:19, 55:32, 55:40, 55:44 — pause mute 3,0–4,5 s su schede quiz/«Ora tocca a te»/«Compiti».
+
+### Psicologia I-II · Lez. 2 · La psicologia: nascita e sviluppi · 2 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo P1 1258439580 durata 3180 = CFG.dur 3180; P2 1258439662 durata 1965 = CFG.dur 1965 (creati 29/12 00:46, dopo il controllo di ieri). Soste P1: Q1 8:15 e Q6 52:57 (prima e ultima) sulla scheda «Quiz» giusta, t+2 stessa scheda; P2: Q7 9:41 «Quiz · Comportamentismo e cognitivismo», VF 31:07 «Verifica finale» (10 domande, 8 su 10); nessuna risposta svelata. Fotogrammi sparsi P1 (0:25, 0:40, 7:22, 25:00, 36:40, 40:41, 52:30, 52:50) e P2 (10:00 a 1280 px, 21:40): fondo bianco/blu scuro, piè «PSICOLOGIA · Pagina N», nome docente solo nella fascia gialla, nessun riquadro docente a 0:25 ma a 0:40 sì; mappe con legenda a 5 colori.
+Difetto di ieri (BLOCCANTE, P2 0:20–1:30 spiegone con titoli e sottotitoli sovrapposti): CHIUSO. Ai minuti 0:20, 0:30, 0:40, 0:45, 0:55, 1:10, 1:30 ogni scheda ha un solo titolo e un sottotitolo leggibili («Che cos'è la mente», «Le origini filosofiche», «Il cervello e Phineas Gage», «La psicologia scientifica», «Le prime scuole di pensiero») con la mappa accanto; nessuna sovrapposizione.
+Coda P2: VF 31:07 → scheda blu vuota 31:20 → Compiti 1–4 uno alla volta con bordo giallo (31:35–32:38) → riga «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti» (32:44); 4 compiti = CT.ap 4. silencedetect da 31:00: solo due pause di 2,9 e 3,1 s attorno alla Verifica finale (31:03 e 31:08), poi voce fino alla fine.
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, deformazione immagini (le mappe sono vettoriali), sigla finale (non vista, vedi sotto).
+Difetti:
+- [MIGLIORIA] P2 31:08–32:44 — dopo la Verifica non si vedono la sigla finale con avviso diritti né l'intro «Compiti» con jingle: si passa a una scheda blu vuota e ai compiti (come ieri).
+- [MIGLIORIA] P2 31:35–32:44 — testo dei compiti piccolo (stima 24–28 px a 1080p, al limite).
+- [MIGLIORIA] P2 23:03 e 31:03–31:10 — pause mute di 2,9–3,1 s.
+- [MIGLIORIA] P1/P2 — pause mute sulle mappe e sui quiz (2,7–4,8 s) e card sola oltre 60 s: non rimisurate, come ieri.
+
+### Psicologia I-II · Lez. 3 · La percezione: la mente e la realtà · ESITO: OK
+Verificato: Vimeo 1258438271 (creato 29/12 00:34), durata 3334 = CFG.dur 3334. Tutte le 8 soste sulla scheda giusta: Q1 8:00, Q2 13:22, Q3 18:42, Q4 24:31, Q5 35:34, Q6 42:25, Q7 47:46 su «Pausa del video · Quiz N» col titolo dell'argomento; VF 54:14 su «Verifica finale · La percezione: la mente e la realtà» (10 domande, 80%); a t+2 stessa scheda in dissolvenza; nessuna risposta svelata. Coda: sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti (54:17–54:21), intro «Compiti» (54:22), Compito 1, 2, 3, 4 uno alla volta con bordo giallo (54:28–55:26), riga finale «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti» (55:31–55:33); 4 compiti = CT.ap 4. silencedetect ultimi 104 s: nessuna pausa oltre 2,5 s. Fotogrammi a 3:28, 10:25, 19:40, 35:53, 49:46, 52:05: card con testo grande (circa 38–40 px a 1080p stimati, misurato sul fotogramma a 960 px di larghezza), niente più strisce con metà schermo vuoto; fondo bianco, piè «Psicologia · Pagina N», nome docente solo nella fascia gialla, viso centrato; ripasso finale e «Ricapitolando» in blu / bianco con testo leggibile. Copertina 0:25 senza riquadro docente, titolo esatto.
+Difetto di ieri (BLOCCANTE, testo delle card minuscolo in tutte le slide e nei ripassi): CHIUSO. Chiusi anche: sigla finale con avviso diritti (era MIGLIORIA).
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (vaso di Rubin, Müller-Lyer non riguardati), glossario, mappe (la lezione non ne ha), tratti fermi oltre 60 s (non rimisurati).
+Difetti:
+- [MIGLIORIA] 8:02, 13:24, 24:33 — a t+2 delle soste la scheda in dissolvenza verso «Pausa del video» (solo estetico, già visto ieri).
+
+### Scienze umane III-V · Lez. 14 · L'industria culturale e la comunicazione di massa · ESITO: MIGLIORIE
+Verificato: Vimeo 1258439259 (creato 29/12 00:43), durata 2585 = CFG.dur 2585. Soste Q1 6:37, Q2 16:50, Q3 30:04, Q4 39:19 sulla scheda «QUIZ · Argomento N» col titolo giusto; VF 41:52 su «VERIFICA FINALE» (10 domande, 80%); a t+2 dissolvenza verso la scheda seguente; nessuna risposta svelata. silencedetect su tutta la Parte (soglia 2,5 s): 5 pause, tutte sotto 5 s: 5:59 (3,7 s, mappa), 15:58 (3,9 s), 29:25 (3,6 s, mappa), 38:42 (4,6 s), 41:49 (4,9 s, scheda Verifica). Coda: Verifica 41:52 → sigla nera con avviso diritti (42:00) → intro «Compiti» (42:07) → scheda «Compiti» con i 4 compiti e riga finale «Svolgi i compiti qui sotto e premi Consegna…» (42:15–43:03, video 43:05); 4 compiti = CT.ap 4. Fotogrammi sparsi (0:25, 0:40, 5:59, 6:00, 23:20): fondo bianco, piè «SCIENZE UMANE · Pagina N», nome docente solo nella fascia gialla, nessun riquadro docente a 0:25 (compare a 0:40), mappa «Che cos'è l'industria culturale?» con legenda a 5 colori, max 3 card.
+Difetti di ieri CHIUSI: pause mute oltre 5 s sulle mappe (6:00 e 29:28: ora 3,7 e 3,6 s); mancanza di sigla finale con avviso diritti e di intro «Compiti».
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (lezione quasi senza immagini; non misurate), mappe degli argomenti 2 e 4 (come ieri, assunte non fatte dal docente).
+Difetti:
+- [MIGLIORIA] 42:15–43:03 — i 4 compiti sono tutti insieme su una sola scheda (non uno alla volta col bordo giallo), testo piccolo (stima ~28 px a 1080p), scheda ferma ~50 s.
+- [MIGLIORIA] 15:58, 38:42, 41:49 — pause mute di 3,9–4,9 s su ripassi, glossario e scheda Verifica.
+- [MIGLIORIA] 6:39, 16:52, 39:21 — a t+2 le soste mostrano già la scheda seguente (nessun problema di risposte).
+
+### Storia dell'arte V · Lez. 3 · Il Realismo · ESITO: MIGLIORIE
+Verificato: video Vimeo (caricato 29/12 00:41, quindi dopo il difetto di ieri). Durata Vimeo = CFG.dur (P1 2671 s, P2 2114 s). Soste a t, t+2, t+6: P1 Q1 9:15, Q2 21:43, Q3 44:23 e P2 Q4 18:22, Q5 31:59 cadono tutte sulla scheda blu «Quiz N»; VF 33:36 sulla scheda «Verifica finale» (80%). Nessuna risposta svelata (le schede sono solo titolo + «5 domande · almeno l'80%»). Difetto di ieri CHIUSO: a 39:34 la slide «La Mole Antonelliana» ora mostra la vera Mole di Torino (guglia); a 14:50 Crystal Palace, 24:43 Galleria V. Emanuele, 34:37 Eclettismo coerenti. Piè di pagina delle schede quiz ora «STORIA DELL'ARTE V» (chiuso). Sparsi: 8 fotogrammi per Parte (fondo bianco, schede blu, tondo/riquadro con fascia gialla, max 3 card, nessun segnaposto). P2 coda ogni 15 s: glossario, ripasso finale, mappa «Che cos'è il Realismo in Italia?» con legenda, verifica, intro «Compiti», 4 compiti uno alla volta con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» (ultimi secondi); CT.ap della pagina = 4 compiti, uguali ai 4 mostrati (testo letto sulla pagina). P1 chiude con «Grazie per l'attenzione» + avviso diritti.
+Non verificato: audio/LUFS e pause mute (video visto a 720p a fotogrammi, niente controllo_rapido); tagli a metà frase; sincronia; deformazione immagini (originali non confrontati, a occhio nessuna deformata); jingle; mappa ramo per ramo.
+Difetti:
+- [MIGLIORIA] Parte 2, 33:44–33:59 — dopo la verifica non si vede la sigla finale con l'avviso diritti prima di «Compiti» (dubbio, campionamento 15 s).
+- [MIGLIORIA] Parte 2, 32:44–33:29 — ripasso finale e glossario su fondo bianco, non blu scuro a tutto schermo.
+- [MIGLIORIA] Parte 1, 4:56 — approfondimento: immagine piccola a destra (dubbio, come ieri).
+
+### Storia dell'arte V · Lez. 5 · Oltre l'Impressionismo · 2 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo (caricato 18/12, ricodificato/modificato 29/12 12:10; il video è quello di ieri). Durata Vimeo = CFG.dur (P1 3367 s, P2 1125 s). Soste a t, t+2, t+6: P1 Q1 23:01, Q2 35:04, Q3 44:49, Q4 56:00 (3360 s, a 7 s dalla fine) e P2 Q5 8:46, Q6 13:48 sulle schede blu «Quiz» col titolo dell'argomento; VF 16:44 sulla scheda «Verifica finale» (10 domande, 80%). Nessuna risposta svelata (solo titolo e «5 domande»). Compiti nell'ultima Parte: CT.ap = 4, mostrati 4 uno alla volta con bordo giallo («Compito N di 4»), con intro «Compiti» a 17:00 e riga finale «Svolgi i compiti qui sotto e premi Consegna…» negli ultimi secondi (visti a D−6, −3, −1). Spiegone a inizio Parte 2 e glossario/ripasso finale/mappa «Che cos'è il Post-Impressionismo?» (legenda, 4 artisti, costruita ramo per ramo a 16:00–16:30) visti. Sparsi 8+8 fotogrammi: fondo bianco, schede blu, riquadro con fascia gialla, max 3 card, immagini coerenti (Tour Eiffel, Seurat, Gauguin, Van Gogh, Cézanne, Rodin, Medardo Rosso), nessun segnaposto. Audio sul flusso Vimeo (360p, ebur128): P1 −16,0 LUFS, picco −0,5 dBFS; P2 −16,1 LUFS, picco −1,1 dBFS.
+Non verificato: picco sul file originale (la misura è sul flusso ricodificato da Vimeo, che può alzarlo: da controllare sul file della master); pause mute; tagli a metà frase; sincronia; deformazione immagini (originali non disponibili, a occhio nessuna deformata); sigla finale con avviso diritti (P2 dopo 16:50: non si vede una scheda diritti tra verifica e compiti); mappe ramo per ramo con la voce.
+Difetti:
+- [MIGLIORIA] Parte 1, picco audio −0,5 dBFS sul video Vimeo (limite −1 dBTP): come ieri, non chiuso; sulla Parte 2 è −1,1 (in regola). Se anche l'originale è oltre −1 è difetto di audio (§12), da riverificare.
+- [MIGLIORIA] Parte 1 e 2, tutte le schede quiz (23:01, 35:04, 44:49, 56:00; 8:46, 13:48) — piè di pagina «STORIA DELL'ARTE» invece di «Storia dell'arte V» (come ieri, non chiuso; la Verifica finale ha invece «STORIA DELL'ARTE V»).
+- [MIGLIORIA] Parte 2, 16:50–17:00 — manca la sigla finale con l'avviso diritti prima di «Compiti» (come ieri, non chiuso).
+- [MIGLIORIA] Parte 2, 16:00 — la mappa Post-Impressionismo occupa solo il terzo alto dello schermo con scritte piccole (circa 30 px a 1080p, sotto 34 px), come ieri; glossario 14:45 con definizioni piccole (come ieri).
+
+### Storia dell'arte V · Lez. 6 · Simbolismo e Art Nouveau · 1 Parte · ESITO: BLOCCANTE
+Verificato: video Vimeo (caricato 29/12 00:34, dopo i difetti di ieri). Durata Vimeo 3503 s = CFG.dur 3503 s (ieri 3505,6 vs 3332,5: CHIUSO, pagina e video sono la stessa versione). Soste a t, t+2, t+6: Q1 11:19, Q2 20:58, Q3 32:04, Q4 42:04, Q5 49:01 cadono sulle schede «Quiz N» (blu, «Pausa del video · Quiz») e VF 56:30 sulla scheda «Verifica finale · Verifica di sbarramento»: soste ieri sbagliate, ora CHIUSE. Nessuna risposta svelata (schede con solo titolo e «5 domande · serve almeno l'80%»). Compiti: CT.ap = 4, mostrati 4 uno alla volta con bordo giallo (56:53–58:08); intro «Compiti» presente. Fotogrammi sparsi e coda ogni 15 s: fondo bianco, schede blu, docente nel riquadro con fascia gialla, piè di pagina «STORIA DELL'ARTE V» + Pagina N, immagini coerenti (Bouillon Julien, Moreau, Horta, Secessione, Gaudí, Chicago), nessun segnaposto.
+Non verificato: audio/LUFS e pause mute (non ho misurato: ieri picco −1,0 e pause 4,3 s e 3,9 s sulle mappe, non riverificate); tagli a metà frase; sincronia; deformazione immagini (originali non disponibili, a occhio nessuna deformata); sigla finale con avviso diritti tra 56:38 e 56:53 (non campionata); riga finale «Svolgi i compiti…» (ultimo fotogramma campionato 58:08, video termina 58:23); mappa ramo per ramo con la voce.
+Difetti:
+- [BLOCCANTE] Parte 1, 54:23–54:38 circa — difetto di ieri NON chiuso: la mappa «Che cos'è l'Art Nouveau?» compare intera con scritte di circa 10–12 px a 1080p (illeggibile, sotto i 34 px; a 1080p visto a 3262 s). Poi la mappa «Come si sviluppa l'Art Nouveau?» (54:38–56:23) è ingrandita e fatta scorrere con il taglio dei bordi (a 55:53 «Vereinigung… Secession» tagliato a sinistra, a 56:08 immagini tagliate in alto) e a 51:53 la mappa sovrappone il titolo. Se la master considera la mappa intera una panoramica d'insieme, scende a MIGLIORIA.
+- [MIGLIORIA] Parte 1, 56:38–56:53 — dopo la verifica non si vede la sigla finale con avviso diritti prima di «Compiti» (dubbio, campionamento 15 s).
+
+### Storia dell'arte V · Lez. 7 · Le Avanguardie a Parigi · 1 Parte · ESITO: MIGLIORIE
+Verificato: Vimeo (caricato 18/12, modificato 29/12; il video è lo stesso di ieri, è cambiata la pagina). Durata Vimeo 3340 s = CFG.dur 3340 s (ieri pagina 3201,8: CHIUSO). Le 8 soste a t, t+2 (e t+6): Q1 8:59, Q2 17:58, Q3 23:21, Q4 30:02, Q5 38:30, Q6 42:55, Q7 51:11 cadono tutte sulla scheda blu «Quiz» col titolo giusto; VF 54:02 sulla scheda «Verifica finale · Le Avanguardie a Parigi» (10 domande, 80%): soste ieri sbagliate, ora CHIUSE. Nessuna risposta svelata (schede solo titolo). Compiti: CT.ap = 4 (testo letto sulla pagina); nel video 4 compiti uno alla volta con bordo giallo (54:25–55:25) e scheda «Consegna» con la riga «Svolgi i compiti qui sotto e premi Consegna…» (visti a D−10…D−1); sigla finale «Grazie per l'attenzione» con avviso diritti a 54:08–54:15 (ieri mancante: CHIUSO). Glossario, riepilogo finale, mappa finale «Che cosa sono le Avanguardie?» costruita ramo per ramo con legenda, mappa «Che cos'è il Cubismo?». Sparsi 8 fotogrammi + coda ogni 15 s: fondo bianco, riquadro con fascia gialla, max 3 card, immagini coerenti (Grand/Petit Palais, Matisse, Picasso), nessun segnaposto.
+Non verificato: audio/LUFS e pause mute; tagli a metà frase; sincronia; deformazione immagini (originali non disponibili, a occhio nessuna deformata); mappa a 37:06 solo a occhio.
+Difetti:
+- [MIGLIORIA] Parte 1, 52:40 circa — scheda blu vuota (solo logo) per circa 4 s tra il riepilogo e la mappa (probabile pausa muta tra 2,5 e 5 s, non misurata).
+- [MIGLIORIA] Parte 1, 37:06 e 52:55–53:55 — nelle mappe il titolo «Che cos'è il Cubismo?» / «Che cosa sono le Avanguardie?» è tagliato in alto dal bordo dello schermo.
+- [MIGLIORIA] Parte 1, tutte le schede quiz (8:59 … 51:11) — piè di pagina «STORIA DELL'ARTE» invece di «Storia dell'arte V» (come ieri, non chiuso).
+
+### Tecnologie · Lez. 1 · Preparazione · 3 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo (caricato 29/12 06:19, dopo il difetto di ieri). Durate Vimeo = CFG.dur (P1 2946 s, P2 2740 s, P3 2622 s). Soste a t, t+2 (+6): Q1 8:39, Q2 22:06, Q3 33:26, Q4 46:50 (P1), Q5 12:04, Q6 21:49, Q7 32:11, Q8 43:47 (P2), Q9 17:03, Q10 32:05 (P3) tutte sulla scheda blu «Metti alla prova · Quiz» («5 domande · serve almeno l'80%»); VF 38:09 sulla scheda blu «Quiz» con «20 domande · per continuare serve almeno l'80%» (è la verifica, ma la scheda si chiama «Quiz»). Difetto di ieri «risposte svelate» CHIUSO: seguita la Q1 per 90 s (8:39–10:11, domande 1–4) e la verifica 38:15–39:40 (domande 1–9): le opzioni appaiono una alla volta con bordo giallo (come lettura), nessuna spunta ✓, nessuna opzione verde, nessuna spiegazione. Compiti: CT.ap = 5 (solo P3, ultima Parte; P1 e P2 senza compiti, corretto); nel video 5 compiti numerati con bordo giallo (42:27–43:27) e poi scheda blu «Svolgi i compiti qui sotto e premi Consegna: arrivano alla docente nel tuo quaderno dei compiti» (visti a D−10…D−1). Sigla finale «Grazie per l'attenzione» a 42:12. Fogli sparsi (8 per Parte): fondo bianco, schede di ripasso blu a tutto schermo, tondo con fascia gialla «Prof.ssa Piera Caputi», max 3 card, nessun segnaposto.
+Non verificato: audio/LUFS e pause mute (ieri ≥6 s su ogni quiz: il fatto che ora la scheda «Quiz» duri 2–6 s con domande che scorrono dopo non l'ho misurato); tagli a metà frase; sincronia; deformazione immagini (originali non disponibili, a occhio nessuna deformata); mappe ramo per ramo; avviso diritti sotto la sigla finale (a 42:12 si vede solo logo e «Grazie», nessun testo diritti leggibile a 720p); fotogrammi P2 sparsi e coda P1/P2 non guardati.
+Difetti:
+- [MIGLIORIA] Parti 1, 2, 3, tutte le schede-domanda (es. P1 8:41–9:03, P3 38:15) — la scritta «QUIZ · DOMANDA N DI 5» è tagliata dal bordo alto dello schermo; il titolo di 2 righe (8:55–9:03, 38:35) passa sotto la prima risposta e resta coperto («1007/2011?» tagliato). Come ieri, non chiuso.
+- [MIGLIORIA] Parti 1–3 — piè di pagina «Tecnologie dei materiali e dei processi produttivi e organizzativi della moda · Tecnico Sistema Moda · III anno» senza «Pagina N» (come ieri, non chiuso).
+- [MIGLIORIA] Parte 3, 42:12–42:27 — manca l'intro «Compiti» con jingle: dalla sigla si passa subito a «Rispondi alle seguenti domande», titolo che in alto è tagliato («COMPITI» sul bordo).
+- [MIGLIORIA] Parte 3, 38:09 — la scheda della verifica si intitola «Quiz» (non «Verifica di sbarramento»).
+- [MIGLIORIA] Parte 1, 21:49 e 32:44 — le pillole di ripasso hanno la scritta «RIPASSO» sul bordo superiore, quasi tagliata.
+
+### Tecnologie · Lez. 3 · Filatura · 2 Parti · ESITO: BLOCCANTE
+Verificato: Vimeo (caricato 28/12 11:41; il video non è stato ricaricato dopo l'esito di ieri, modificato solo 29/12 12:12). Durata Vimeo contro CFG.dur: P1 3511 s contro 3379,33 (−131,7 s), P2 3494 s contro 3182,43 (−311,6 s). La pagina non è stata rigenerata. Soste guardate a t, t+2, t+6 (tutte e 11): nessuna cade sulla scheda Quiz.
+Soste: P1 Q1 10:43 mappa 1 in costruzione; Q2 21:21 approfondimento «I filatoi»; Q3 33:29 docente («I filati e le loro lavorazioni»); Q4 43:38 docente («La torsione»); Q5 56:09 docente («I filati a fantasia»). P2 Q6 13:22 mappa 1; Q7 19:20 docente («La titolazione»); Q8 30:34 docente; Q9 45:15 docente («La sicurezza sul lavoro in filatura»); Q10 51:01 docente («Campionari e analisi dei difetti»); VF 52:53 docente (stessa slide). Nel video P2 le vere schede sono «Quiz» a 54:59 e «Verifica finale · 18 domande» a 56:44.
+Compiti: CT.ap = 5 (P2, ultima Parte); nel video P2 5 compiti numerati «Compito N di 5» (57:14–57:59) dopo «Grazie per l'attenzione» (56:59): presenti; la riga finale «Svolgi i compiti…» non vista (ultimo campione 57:59, video 58:14).
+Non verificato: audio e pause mute; tagli a metà frase; deformazione immagini; sigla finale con avviso diritti (a 56:59 solo «Grazie» e logo); mappe ramo per ramo; fotogrammi sparsi di P1 e P2 non guardati (esito già deciso dalle soste).
+Difetti:
+- [BLOCCANTE] Parte 1, soste Q1 10:43, Q2 21:21, Q3 33:29, Q4 43:38, Q5 56:09 — il quiz si ferma sul docente o sulla mappa, non sulla scheda Quiz; CFG.dur 3379,33 s contro video 3511 s. Difetto di ieri NON chiuso.
+- [BLOCCANTE] Parte 2, soste Q6 13:22, Q7 19:20, Q8 30:34, Q9 45:15, Q10 51:01, VF 52:53 — idem; CFG.dur 3182,43 s contro 3494 s. La verifica di sbarramento non compare al momento giusto: gli alunni non la fanno.
+- [MIGLIORIA] Parte 2, 57:14–57:59 — compiti su fondo bianco con titolo «Compiti» tagliato in alto, senza intro «Compiti» a parte né riga finale vista; piè di pagina senza «Pagina N».
+
+### Tecnologie · Lez. 4 · Tessitura, Parte I · 2 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo (caricato 28/12 05:32; modificato 29/12). Durate Vimeo = CFG.dur (P1 2117 s, P2 2727 s): difetto di ieri (−119 s e −174 s) CHIUSO. Soste a t, t+2, t+6: P1 Q1 8:04, Q2 15:47, Q3 22:18, Q4 35:09 e P2 Q5 10:54, Q6 17:00, Q7 29:24, Q8 42:35, VF 43:59 tutte sulla scheda blu «Quiz · <argomento>» («5 domande · serve almeno l'80%») e, per VF, «Verifica finale · Tessitura · Parte I» («12 domande»): ieri sbagliate, ora CHIUSE. Nessuna risposta svelata (le schede quiz sono solo titolo). Compiti: CT.ap = 5 (P2, ultima Parte); nel video 5 compiti uno alla volta con bordo giallo («Compito N di 5», 44:12–45:12; il 3° non campionato) e riga finale «Svolgi i compiti qui sotto e premi Consegna…» (visti a D−10…D−1). Sigla «Grazie per l'attenzione» a 44:05. Glossario, ripasso finale, mappe del docente con legenda e colori BES (41:27), fine Parte 1 «La videolezione continua nella Parte 2». Sparsi 8 fotogrammi P1 + coda P2 ogni 15 s: tondo con fascia gialla «Prof.ssa Piera Caputi», max 3 card, immagini coerenti (navetta, armature).
+Non verificato: audio/LUFS e pause mute; tagli a metà frase; sincronia; deformazione immagini (originali non disponibili, a occhio nessuna deformata); mappe ramo per ramo; spiegone in apertura Parte 2 (primi minuti non campionati); avviso diritti sotto «Grazie» (a 720p non leggibile); sparsi P2 non guardati.
+Difetti:
+- [MIGLIORIA] Parti 1 e 2, quasi ogni slide (es. P1 3:55, 7:50, 11:45, 15:40, 19:36, 23:31, 31:21; P2 41:57, 42:12) — il titolo in alto è tagliato dal bordo dello schermo (metà delle lettere fuori), anche su ripasso e mappe («…maglia e le strutture decorative?»).
+- [MIGLIORIA] Parte 2, 43:57 e Parte 1, 27:26 — scheda blu vuota (circa 3 s).
+- [MIGLIORIA] Parte 2, 44:12–45:12 — compiti su fondo bianco, titolo «Compiti» tagliato in alto, nessuna intro «Compiti» a parte; piè di pagina senza «Pagina N».
+- [MIGLIORIA] Parti 1–2 — piè di pagina «Tecnologie dei materiali e dei processi produttivi e organizzativi della moda · Pagina N» e nelle schede blu mancano piè di pagina e logo (schede più semplici del modello).
