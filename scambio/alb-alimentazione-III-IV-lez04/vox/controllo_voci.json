@@ -1,0 +1,37 @@
+{
+ "MAPPA_1": {
+  "r": 1.0,
+  "durata": 54.66,
+  "modello": "gemini-3.8-flash-lite-tts",
+  "bordo_50ms": 0.0,
+  "esito": "OK"
+ },
+ "MAPPA_2": {
+  "r": 1.0,
+  "durata": 30.77,
+  "modello": "gemini-3.8-flash-lite-tts",
+  "bordo_50ms": 0.0,
+  "esito": "OK"
+ },
+ "MAPPA_3": {
+  "r": 0.987,
+  "durata": 53.98,
+  "modello": "gemini-3.8-flash-lite-tts",
+  "bordo_50ms": 0.0,
+  "esito": "OK"
+ },
+ "MAPPA_4": {
+  "r": 0.982,
+  "durata": 49.73,
+  "modello": "gemini-3.8-flash-lite-tts",
+  "bordo_50ms": 0.0,
+  "esito": "OK"
+ },
+ "MAPPA_5": {
+  "r": 1.0,
+  "durata": 22.86,
+  "modello": "gemini-3.8-flash-lite-tts",
+  "bordo_50ms": 0.0,
+  "esito": "OK"
+ }
+}
