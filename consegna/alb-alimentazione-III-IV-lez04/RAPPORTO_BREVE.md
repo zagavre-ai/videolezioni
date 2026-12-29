@@ -23,3 +23,6 @@ Tutto l'audio fuori dalle 5 scene è quello del v2. Per tenere il picco sotto �
 - Scritte delle mappe: stessa grandezza del v2 (la misura in pixel non è stata rifatta): non ridisegnate, come richiesto («stessa struttura, parole, colori»).
 - Sincronia labbra e docente: non toccata (video e audio copiati; scarto da codifica AAC ≤ 0,02 s).
 - Il controllo di un agente separato non c'è stato.
+
+## Controllo rapido (copia dello strumento con OCR a tempo limitato: con il carico della macchina l'OCR completo non finiva)
+P1 ESITO OK (50,26 min, −16,1 LUFS, picco −1,3 dBTP, 0 pause mute, 0 nomi nel piè, 0 fasce, 0 schermate ferme). P2 ESITO OK (30,96 min, −16,0 LUFS, picco −1,7 dBTP, stesse misure a zero). «Titolo in copertina» P2 0/2 parole: la Parte 2 non ha copertina (stesso valore del v2 di P2 su altro conteggio: non toccata). Fogli guardati (24 fotogrammi per Parte).
