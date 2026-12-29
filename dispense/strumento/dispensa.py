@@ -536,6 +536,7 @@ def main():
 
 
 def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
+    voci = [v for v in voci if 0 <= v[1] < len(corpo)]    # voci senza pagina non si possono collegare
     c = canvas.Canvas(out, pagesize=(A4W, A4H))
     c.setTitle("%s · %s%s" % (a.materia, a.titolo, " · MAPPE" if etichetta else ""))
     c.setAuthor("Centro Studi Telesio"); c.setSubject(a.materia)
