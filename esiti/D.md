@@ -483,6 +483,20 @@ Difetti:
 - [MIGLIORIA] Parte 1, 0:00–? — non rivisti gli approfondimenti A1–A3, A9 sotto i 40 s (segnalati ieri).
 - Difetti di ieri sui compiti (voce troncata, fuori sincrono, testo accavallato): chiusi.
 
+### Laboratori tecnologici ed esercitazioni · Lez. 11 · Giacche · 1 Parte · ESITO: MIGLIORIE
+Verificato: Vimeo 1258439499 durata 3277 s = CFG.dur 3277,17 (ricaricato 29/12 00:45). 9 soste (Q1 402,4 · Q2 748,8 · Q3 1178,4 · Q4 1497,4 · Q5 1859,1 · Q6 2195,5 · Q7 2492,3 · Q8 2949,2 · VF 3102,5): a stop.t e +2 s tutte sulla scheda blu «Mettiti alla prova» (domanda 1 di 5) o «Verifica di sbarramento»; le opzioni compaiono una alla volta, tutte uguali. Difetto di ieri (risposta giusta evidenziata, «✓ Risposta giusta: A» dopo il quiz Q2 e nella verifica): fotogrammi a +1, +4, +8 s di tutte le soste e verifica intera (domande 1–7, 3117–3200 s) a ogni 10 s: nessuna opzione verde o gialla, nessuna spunta, nessuna scritta «Risposta giusta», nessuna spiegazione: CHIUSO. Coda: ripasso della lezione, verifica, sigla «Grazie per l'attenzione» con avviso diritti (3204–3208 s), intro «Compiti» (3210 s), 4 compiti uno alla volta (3217–3270 s, 4 = CT.ap), riga finale «Svolgi i compiti qui sotto e premi Consegna…» («Ora tocca a te») a schermo da ~3271 s fino all'ultimo fotogramma. Fotogrammi sparsi: fondo bianco, tondo con fascia gialla, piè di pagina solo materia + «Pagina N», schede blu a tutto schermo.
+Non verificato: controllo_rapido.py e foglio; copertina/titolo; mappe; voce dei compiti; timbro, labbra, tagli del docente; immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 1, 52:07 (3127 s, domanda 2 di 7) e 53:17 (3197 s, domanda 7 di 7) — NON CHIUSO: l'opzione B su due righe tocca/sovrappone il riquadro C (linea di contatto).
+- [MIGLIORIA] Parte 1, 52:57 (3177 s, domanda 6 di 7) — per un attimo la scheda mostra la domanda senza opzioni (a 3187 s ci sono tutte): comparsa ritardata.
+- Difetto di ieri sulle risposte svelate: chiuso.
+
+### Laboratori tecnologici ed esercitazioni · Lez. 15 · Stesura e taglio · 1 Parte · ESITO: OK
+Verificato: Vimeo 1258438710 durata 3268 s = CFG.dur 3267,83 (ricaricato 29/12 00:39). 5 soste (Q1 824,6 · Q2 1604,2 · Q3 2227,2 · Q4 2782,9 · VF 2986,1): a stop.t e +2 s tutte sulla scheda blu «Quiz · …» o «Verifica finale». Difetto di ieri (risposta giusta evidenziata in verde, una sola opzione visibile): fotogrammi a +1, +4, +8 s di tutte le soste e verifica intera (12 domande, 3067–3177 s, una ogni 10 s): le opzioni compaiono una alla volta e restano tutte uguali, nessun verde, nessuna spunta, nessuna «risposta corretta», nessuna spiegazione. L'opzione attenuata a inizio domanda è solo la comparsa progressiva (a +4 s ci sono tutte): CHIUSO. Coda: sigla «Grazie per l'attenzione» con avviso diritti (3181 s), intro «Da svolgere · Compiti» (3185 s), 4 compiti uno alla volta (3197–3255 s, 4 = CT.ap), riga finale «Svolgi i compiti qui sotto e premi Consegna…» a schermo da ~3260 s fino all'ultimo fotogramma. Fotogrammi sparsi: schede blu a tutto schermo, piè di pagina materia + «Pagina N».
+Non verificato: controllo_rapido.py e foglio; ripasso Tecniche di taglio a 37:00 (card tagliata) e mappe sotto i 34 px (migliorie di ieri, non rivisti); primo fotogramma nero; voce dei compiti; timbro, labbra, tagli del docente; immagini deformate.
+Difetti:
+- Nessun difetto bloccante né nuovo trovato. Il difetto di ieri (risposte svelate) è chiuso.
+
 
 ## G6 · Letteratura V · ricontrollo leggero (video Vimeo della pagina, 29/12)
 Metodo: fotogrammi a stop.t, +2, +5 di ogni sosta, 8 fotogrammi sparsi, ultimi 4 minuti ogni 10 s, fotogrammi extra sui punti del difetto, silencedetect (−45 dB, ≥2 s) sulle sole finestre del difetto. Video non scaricati interi: controllo_rapido.py NON lanciato (brief3). Durate: Vimeo = CFG.dur in tutte le Parti (vimeo74.json). Nessuna risposta svelata su nessuna scheda Quiz/Verifica campionata.
