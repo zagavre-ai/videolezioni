@@ -72,6 +72,48 @@ Fonte: `origin/rev-al05`, cartella `consegna/` (un solo commit, 29/12 11:34, nes
 
 **Anomalie del materiale della docente** (non toccate, vanno a Sara dalla master; già nel rapporto, sezione 3): «Esistono 12 zone FAO» ma ne sono elencate 9; cappone «3–4 anni» che sembra voler dire mesi; «delbotulino»; 15.400 litri per 1 kg di vitello.
 
+### Laboratorio dei servizi enogastronomici · Settore cucina · Lez. 10 · Il ristorante · 2 Parti · ESITO: BLOCCANTE
+
+Verificato:
+- Pezzi video: sha256 dei 6 pezzi (3+3) uguali ai file .sha256 → OK. Ultima consegna del ramo `revisione-alb-cucina-III-IV-lez10` (commit 28/12 05:56 «Riconsegna lezione 10»; non ci sono file _vN).
+- Durata: P1 5542,73 s = CFG.dur 5542,73 (scarto 0,0); P2 3596,47 s = CFG.dur 3596,47 (scarto 0,0). Vimeo: P1 5543 s, P2 3596 s (creati il 29/12 alle 09:25, quindi dopo la consegna). Non ho scaricato i file Vimeo: coincidono per durata, non so se identici byte per byte. La Parte 1 di 92,4 min è voluta (non è un difetto).
+- controllo_rapido.py rifatto sui due video, con stub di tesseract (non installato: OCR di titolo e piè di pagina fatto a occhio sul foglio). P1: ESITO OK (−16,3 LUFS, picco −2,9 dBTP, pause mute nessuna, nessuna schermata ferma oltre 3 min, 1920×1080 30 fps). P2: ESITO OK (−16,5 LUFS, picco −3,1, nessuna pausa muta, 197 MB). Fogli guardati.
+- Soste (fotogrammi a t e t+2, guardati):
+  | Parte | sosta | t | scheda |
+  |---|---|---|---|
+  | 1 | Q1 | 1668,01 | blu «Quiz · Gestione manageriale e risorse umane» ✓ |
+  | 1 | Q2 | 4312,88 | blu «Quiz · Sicurezza sul lavoro e primo soccorso» ✓ |
+  | 1 | Q3 | 5408,43 | blu «Quiz · Approvvigionamento e magazzino» ✓ |
+  | 2 | Q4 | 1318,39 | blu «Quiz · Food cost e determinazione del prezzo» ✓ |
+  | 2 | Q5 | 2752,40 | blu «Quiz · Innovazione, produzione ed economia circolare» ✓ |
+  | 2 | VF | 3019,71 | blu «Verifica di sbarramento · venti domande · 80%» ✓ |
+  Tutte sulla scheda giusta, scatto +1,8 s dall'inizio della scheda nella timeline. `top` = inizio del titolo dell'argomento per Q1–Q5; per VF `top` = 1451,8 (inizio dell'argomento 5, uguale a Q5): non è un difetto visibile.
+- QZ in pagina: Q1–Q5 = 5 domande ciascuno, 3 opzioni, una sola giusta (la giusta non compare tra le sbagliate); VF = 20 domande, 6 opzioni, soglia 0,8. Risposte controllate a campione con il parlato (qualità totale, customer focus, DVR, otto ore di formazione, food cost 2,40×100/35 = 6,85): coerenti.
+- Compiti: CT.ap della Parte 2 = 5 testi, uguali parola per parola a compiti.json (verificato con confronto automatico). Parte 1: ap vuoto (giusto). Nel video (P2 58:33–59:56): sigla finale con avviso dei diritti (5 s, bianco su nero, in basso), poi intro «Compiti» (3,5 s), poi i 5 compiti uno alla volta con bordo giallo, poi riga finale «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti.» (visti a 3520, 3540, 3560, 3570, 3580, 3590 s).
+- Immagini: originali 1376×768 (ramo voci). Nel video le illustrazioni sono scalate in modo uniforme (scala 0,533 in x e y; misura sul riquadro della figura: scarto 0,2 % a soglia 220). Copertina, approfondimenti (qualità totale, dvr, numeri di emergenza, coltelli, cucina sicura, FIFO, scarti, food cost, CBT, sistemi di produzione) guardati: figure non schiacciate né allungate. Deformazione >3 %: nessuna.
+- Struttura: P1 sigla (15 s), copertina con titolo «Il ristorante» e i 5 argomenti, senza riquadro docente; argomenti 1–3 con titolo, docente nel tondo con fascia gialla, «In breve»/approfondimenti, mappa BES con legenda in alto a destra costruita ramo per ramo (visti M2, M3, M4), ripasso, quiz. P2 sigla, spiegone «Ripasso · Parte precedente» (22 s), argomenti 4–5, glossario, ripasso finale, mappa finale, verifica, sigla finale, compiti. Fondo bianco, schede blu a tutto schermo, nome docente solo nella fascia, piè di pagina senza nome, nessun numero di lezione nei fogli.
+- Tagli del docente: 24 fini di pezzo (13 in P1, 11 in P2) confrontate con vtt e timeline. 22 su 24 finiscono con frase intera. Misurato anche il livello audio negli ultimi 0,9 s di ogni pezzo: tutti con dissolvenza nel parlato che chiude.
+- Quiz e verifica nel video: campionati ogni secondo (rilevamento del verde) su tutte le sequenze di domande delle due Parti.
+
+Non verificato:
+- Sincronia labbra/voce (0,04 s), timbro della voce, pronuncia delle voci Kore, tempi delle card a ±1 s, mappe del docente confrontate con quelle originali, sottotitoli (non contano), dispensa e Mappe.pdf (non aperti), scritte delle mappe misurate al pixel (stima a occhio ~33–42 px), card più lunga oltre 90 s (non misurata; il rapporto della chat dice 94 s nell'argomento 1).
+- Controllo_rapido: OCR del titolo in copertina «non letto» per mancanza di tesseract; titolo guardato a occhio sul fotogramma (30 s e 36 s): «Il ristorante». Titolo «esatto» della lezione non confrontato con il file del docente.
+- Sorgente originale della docente: confronto con il video del docente non fatto.
+
+Difetti:
+- [BLOCCANTE] Parte 1, 27:56–30:04 (Q1, domande 1–5) e dopo ogni quiz (Q2 72:02–73:53, Q3 90:17–91:48) — nel video, dopo la scheda di sosta, le domande dei quiz mostrano la risposta: opzione giusta evidenziata in verde e le altre attenuate (visto a 1749 s «Priorità al cliente», 4361 s «Il documento di valutazione dei rischi»). Rilevamento del verde: Q1 1748–1751 e 1800–1803 s, Q2 4360–4364, 4384–4388, 4429–4430 s, Q3 5463–5467, 5492–5495 s (1749 s = domanda 3 del quiz 1).
+- [BLOCCANTE] Parte 2, 22:07–24:11 (Q4: verde a 1345–1348, 1368–1371, 1422–1425 s; visto anche a 23:43 nel foglio) e 46:01–47:55 (Q5: 2776–2779, 2799–2802, 2845–2848 s) — stessa cosa: risposta giusta in verde (es. «Il costo degli ingredienti di ogni portata», «6,85 euro» a 23:43).
+- [BLOCCANTE] Parte 2, 50:28–58:28 (verifica, 20 domande; verde rilevato in 47 fotogrammi campionati, es. 3072–3075, 3094–3097, 3118–3121 s) — la risposta giusta è evidenziata in verde su tutte le domande della verifica (es. domanda 2 a 51:11, domanda 20 a 58:28 «Consiste nel cuocere cibi sottovuoto…» in verde). Regola «mai le risposte nel video»; stesso difetto già bloccante nelle lezioni B di ieri. Nota: se la pagina copre questi fotogrammi con la sua schermata la master decida; dal video non si può dire.
+- [BLOCCANTE da riascoltare] Parte 2, 43:35 (fine del pezzo D5_6, 2615,04 s) — l'ultimo pezzo del docente finisce con «…abbattere gli sprechi e anche i costi perché. Queste sono due sezioni» senza punto e con la dissolvenza dentro il parlato: possibile taglio a metà frase (nella tabella_tagli.md la riga ha il testo vuoto e «sì»). La master riascolti.
+- [MIGLIORIA] Parte 1, visto a 6:00, 12:05, 21:40, 33:20 (slide «In breve», ad es. «Il modello delle sei c») e 25:30–26:05 (approfondimento «Che cos'è la qualità totale?», 1530–1565 s) — la card accesa e le ultime card escono dal fondo della slide: la frase letta dalla voce è tagliata sotto il piè di pagina (visto a 1545 s: «Perché il sistema funziona, tutto il personale deve…»). Stesso difetto in Parte 2 (9:00, 20:15, 20:30). Dichiarato dalla chat come «difetto noto non corretto».
+- [MIGLIORIA] Parte 2, 21:10–22:00 (mappa 4, M4) — il riquadro «Classificazione costi» copre la legenda BES in alto a destra («esempi e opere», «conseguenze» tagliate).
+- [MIGLIORIA] Parte 2, 0:40–1:40 (spiegone, visto a 40 s, 95 s e 1:14) — le mappe di riepilogo sono ridotte in una cornice piccola, quasi illeggibili (testo ben sotto 34 px).
+- [MIGLIORIA] Parte 1, 88:50–89:45 (mappa 3, visto a 5340 s) — la mappa occupa solo metà schermo, scritte a circa 33 px (limite 34, stima a occhio).
+- [MIGLIORIA] Parte 2, 58:20 (verifica, domanda 20, visto a 3500 s) — con la domanda lunga l'opzione F esce dal fondo dello schermo (testo tagliato).
+- [MIGLIORIA] Parte 1 e 2 — nelle slide senza docente («In breve», spiegone, ripasso) manca «Pagina N» nel piè di pagina; nelle slide con docente c'è.
+- [MIGLIORIA] Parte 2, 25:30 (1530 s) e altri punti — nelle slide col docente la casella «Parole chiave» a volte è vuota.
+- Anomalie del materiale già note nel rapporto (ghiaccio secco, percentuali di bilancio 35/50/15 nella verifica, 6,85): restano come le dice la docente; la master le porti a Sara.
+
 ### Storia V · Lez. 4 · La Prima guerra mondiale · 3 Parti · ESITO: BLOCCANTE
 
 Verificato:
