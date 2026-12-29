@@ -498,6 +498,72 @@ Difetti:
 - Nessun difetto bloccante né nuovo trovato. Il difetto di ieri (risposte svelate) è chiuso.
 
 
+Metodo comune (G5): video Vimeo (CFG.vimeo) scaricato a 540p per ogni Parte, analisi locale: durata, LUFS, pause mute >2,5 s (nessuna in nessuna Parte), fotogrammi ogni 2 s, soste a stop.t e +2 s, finestre dei quiz a 4 fotogrammi/s per cercare la risposta evidenziata (anche nelle dissolvenze), ultimi minuti con i compiti. Non verificato in tutto il gruppo: sha256 dei pezzi (per questi tag non c'è ramo revisione: video definitivo = Vimeo), immagini deformate (nessun originale confrontato), tagli a metà frase, voci Kore, sincronia, controllo_rapido.py (non rifatto: ricontrollo leggero). LUFS dei video tra −16,0 e −16,8, nessuna pausa muta sopra 2,5 s.
+
+### Laboratori tecnologici ed esercitazioni · Lez. 16 · Lavorazione · 2 Parti · ESITO: MIGLIORIE
+Verificato: durata Vimeo = CFG.dur (P1 3094,02 vs 3094,06; P2 2258,99 vs 2258,93); video creato 29/12. Soste: P1 Q1 14:35, Q2 36:56, Q3 50:36 e P2 Q4 16:30, Q5 30:41, VF 33:50 cadono (t e t+2) sulla scheda blu «Quiz» / «Verifica di sbarramento». Risposte svelate (difetto di ieri P1 15:00, P2 34:28 e 35:28): CHIUSO. Guardate tutte le domande di Q1, Q2, Q3 e Q4/Q5 a finestra continua e le dissolvenze: nessuna opzione verde né «Risposta giusta»; verifica 12 domande senza risposte. Compiti P2: intro, 4 compiti uno alla volta con bordo giallo, riga «Svolgi i compiti qui sotto e premi Consegna…».
+Non verificato: sigla finale con diritti (non cercata in P2), immagini deformate, tagli del docente.
+Difetti:
+- [MIGLIORIA] Parte 2, 36:30–37:38 — nella slide dei compiti il compito 1 («…produzione industriale.») è coperto dalla card 2 e la riga finale «Svolgi i compiti…» a 37:35 si sovrappone al testo del compito 4; l'etichetta «COMPITI» in alto è tagliata dall'intestazione. (Il «dubbio» di ieri è confermato.)
+- [MIGLIORIA, dubbio] Parte 1, 13:40 — mappa «La standardizzazione»: la casella «Documentazione tecnica» ha il testo che esce in basso e arriva al piè di pagina («ogni operazione» tagliato); può essere l'animazione in corso, da riguardare a 13:50.
+- Difetto di ieri: chiuso sì (risposte). Restano le migliorie delle tavole tagliate non ricontrollate.
+
+### Laboratori tecnologici ed esercitazioni · Lez. 2 · Sartoria · 2 Parti · ESITO: MIGLIORIE
+Verificato: durata Vimeo = CFG.dur (P1 2736,26/2736,20; P2 2878,14/2878,16); video creato 29/12. Soste P1 Q1–Q6 (9:29, 14:00, 19:48, 30:37, 36:33, 44:22) e P2 Q7–Q10 + VF (7:09, 18:12, 34:33, 45:12, 46:58) tutte su scheda blu «Quiz» / «Verifica di sbarramento» (a t e t+2). Le schede quiz di questa lezione sono solo il titolo (domande nella pagina): nessuna risposta visibile. Riepilogo P1 ora arriva al «Sesto: gli elementi del capo» (difetto di ieri chiuso); card «Il metraggio delle gonne» a 13:00 ora intera (chiuso); P2: sigla finale con diritti (47:06), intro Compiti, 5 compiti uno alla volta e riga finale (47:22–47:58). Il «dubbio bloccante» di ieri (testo sotto i 30 px nelle card lunghe) non è un bloccante: a 21:51 le card sono di 3–4 righe leggibili.
+Non verificato: riepilogo di P2 (45:54–46:07 di ieri), testo in pixel, immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 1, 27:30 e 29:28 — card lunghe (6–7 righe di elenco) su una sola slide: troppo testo, corpo vicino ai 30 px.
+- Difetto di ieri: chiuso sì (nessun bloccante certo; il dubbio non confermato).
+
+### Laboratori tecnologici ed esercitazioni · Lez. 4 · Pantalone · 2 Parti · ESITO: BLOCCANTE
+Verificato: durata P2 ora = pagina (2564,78 vs 2564,73: la MIGLIORIA di ieri è chiusa); P1 2703,15 vs 2703,12. Soste P1 Q1–Q4 (14:31, 25:10, 36:54, 43:22) e P2 Q1–Q4 + VF (7:14, 15:13, 27:25, 40:19, 41:39) su scheda blu «Quiz»/«Verifica finale». Nessuna risposta visibile (le schede quiz sono il solo titolo). P2: sigla finale con diritti (41:50), 4 compiti uno alla volta, riga finale su scheda blu. P1 si chiude con sigla finale con diritti.
+Non verificato: immagini deformate; glossario/tagli del docente.
+Difetti:
+- [BLOCCANTE, non chiuso] Parte 1, 44:50–45:00 — c'è ancora la scheda «Verifica finale» («Rispondi a tutte le domande… almeno l'80%») subito prima della sigla finale, ma CFG.stops di P1 ha solo Q1–Q4: nessuna sosta VF. La scheda promette una verifica che nella pagina non c'è. Va tolta la scheda dal video o aggiunta la verifica.
+- [MIGLIORIA] Parte 1, 44:00 — glossario: le card si toccano/si sovrappongono (la seconda attaccata alla prima, «Vestibilità»).
+- Difetto di ieri: P1 verifica mancante = NON chiuso; durata P2 = chiuso.
+
+### Laboratori tecnologici ed esercitazioni · Lez. 5 · Industrializzazione · 2 Parti · ESITO: MIGLIORIE
+Verificato (pagina `lez5-p1`/`lez5-p2`): durata P2 ora = CFG (1976,32 vs 1976,28): il BLOCCANTE di ieri (−43 s) è CHIUSO; P1 3346,94 vs 3347,00. Soste P1 Q1–Q7 e P2 Q8–Q11 + VF su scheda blu «Mettiti alla prova» (t e t+2) con il sottotitolo dell'argomento giusto; VF su «Verifica di sbarramento» (31:49), poi «Fine della lezione», sigla con diritti (32:08), intro «Compiti», 4 compiti uno alla volta e riga finale (fino a 32:56). Nessuna risposta visibile (schede solo titolo). Sigla finale P1 con diritti (55:45).
+Non verificato: mappa finale di P2 (dubbio di ieri), spiegone di P2, immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 1, 6:00 — mappa 1: la casella grande «Ciclo industriale» arriva al piè di pagina, testo piccolo (come ieri).
+- [MIGLIORIA] Parte 2, 32:05 — scheda «Fine della lezione»: testo e linea gialla fuori allineamento (testo spostato a destra).
+- Difetto di ieri: chiuso sì.
+
+### Laboratori tecnologici ed esercitazioni · Lez. 7 · Confezionamento · 2 Parti · ESITO: BLOCCANTE
+Verificato: durata Vimeo = CFG.dur (P1 2790,02/2789,97; P2 2964,22/2964,17); soste Q1–Q3 (6:46, 34:12, 45:41) e Q4, Q5, VF (28:42, 43:18, 46:24) su schede quiz/verifica; compiti P2 (4, uno alla volta). A pieno schermo le risposte non si vedono più (nessuna opzione verde per tutta la finestra); la verifica P2 (10 domande) è pulita (guardate le dissolvenze delle domande 1–2).
+Non verificato: tutte le dissolvenze delle domande 2–9 della verifica, immagini deformate.
+Difetti:
+- [BLOCCANTE, residuo] Parte 1, 45:49, 46:07, 46:25 (e dissolvenze ogni ~9 s di Q1 6:58–7:30, Q2 34:20–34:55) e Parte 2, 29:15 e 29:25 (Q4, ultime domande) — nella dissolvenza a nero di ogni domanda (circa 1 s, luminosità ridotta) restano visibili la riga verde della risposta giusta e la scritta «Risposta giusta: A/B». A luminosità piena non compaiono, ma sono leggibili nel fotogramma. Il difetto di ieri non è chiuso del tutto: va tolto lo strato della risposta dal montaggio. Nota: la master può decidere se un residuo di 1 s in dissolvenza è accettabile.
+- [MIGLIORIA] Parte 2, 49:20–49:22 — la riga finale dei compiti «Svolgi i compiti qui sotto…» esce dal fondo dello schermo e si sovrappone al piè di pagina; l'ultima card è tagliata.
+- [MIGLIORIA] Parte 2, 44:42 — glossario con testo molto piccolo.
+- Difetto di ieri: chiuso solo in parte (sì a pieno schermo, no in dissolvenza).
+
+### Laboratori tecnologici ed esercitazioni · Lez. 9 · Sartoria · 1 Parte · ESITO: MIGLIORIE
+Verificato: durata Vimeo = CFG.dur (3729,81/3729,77). Soste Q1–Q4 (14:00, 34:39, 44:54, 55:30) su «Mettiti alla prova» con l'argomento giusto, VF (58:34) su «Verifica di sbarramento», 9 domande. I BLOCCANTI di ieri (risposta evidenziata e «Risposta giusta» nei quiz a 14:14, 34:57, 46:00, 56:00 e nella verifica a 59:29/59:44): CHIUSI. I quiz sono ora solo il titolo; nella verifica nessuna opzione evidenziata né nelle dissolvenze. Compiti: intro «Da svolgere / Compiti», 4 compiti con bordo giallo uno alla volta, riga finale evidenziata. 
+Non verificato: sigla finale con diritti (non cercata), «Parole chiave» vuote a 20:00, immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 1, 58:44 e 60:00 — verifica: le caselle delle opzioni a 3 righe si toccano/sovrappongono (A–C, B–D).
+- Difetto di ieri: chiuso sì.
+
+### Letteratura V · Lez. 12 · Narrativa e saggistica del primo Novecento · 1 Parte · ESITO: MIGLIORIE
+Verificato: durata Vimeo 3409,51 vs CFG 3409,00 (0,5 s: il BLOCCANTE di ieri, −70 s, è CHIUSO; video creato 29/12). Soste Q1–Q4 (10:15, 18:29, 28:10, 39:23), Q5 (52:02), VF (55:13) ora su scheda blu «Quiz» (titolo argomento giusto) e «Verifica finale»: il difetto di ieri (soste su slide del docente / glossario) è CHIUSO. Compiti: scheda «Gli esercizi da svolgere» con 4 compiti uno alla volta e riga finale, dura 55:26–56:49 (ieri: 2 s): CHIUSO. Sigla finale con diritti a 55:15. Nessuna risposta visibile.
+Non verificato: intro «Compiti» di 3,5 s, immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 1, 10:17, 18:31, 28:12, 39:25, 52:04 — a t+2 s sulla scheda quiz compare per circa 0,5 s una sovrapposizione di testi («PAUSA DEL VIDEO · QUIZ / Quiz N» sopra il titolo): dissolvenza con residuo di una vecchia scheda.
+- [MIGLIORIA] Parte 1 — «Prof. Giorgio Mazzotti» nel piè di pagina delle slide (es. 52:06): difetto non bloccante di ieri, ancora presente.
+- [MIGLIORIA] Parte 1, 52:02–52:05 — la scheda Quiz 5 dura 2 s e si dissolve nella mappa (Q5 è l'ultima domanda: sosta ok ma scheda brevissima).
+- Difetto di ieri: chiuso sì.
+
+### Letteratura V · Lez. 13 · Italo Svevo · 2 Parti · ESITO: MIGLIORIE
+Verificato: durata Vimeo = CFG.dur (P1 2961,92/2961,90, video del 6/12 senza modifiche di contenuto ma ok; P2 3358,76/3359,00). Soste P1 Q1 (27:07), Q2 (39:54), Q3 (49:15) e P2 Q4 (51:18), VF (54:21) sulle schede blu giuste. Compiti P2: il BLOCCANTE di ieri (compiti assenti) è CHIUSO: «I compiti della lezione», 4 compiti con «Compito N di 4» uno alla volta e riga finale «Svolgi i compiti qui sotto e premi Consegna…» (54:36–55:58). P1 si chiude con sigla finale e diritti (49:21).
+Non verificato: intro «Compiti» di 3,5 s e sigla finale di P2 (non cercate), immagini deformate.
+Difetti:
+- [MIGLIORIA] Parte 2, 51:20 — nel piè di pagina della mappa si legge «LETTERATURA ITALIANA V · Pr…» (probabile nome del docente tagliato).
+- [MIGLIORIA] Parte 2, 54:21 — scheda «Italo Svevo» della verifica: pillola gialla in alto minuscola e illeggibile, e pillola ripetuta più in basso.
+- Difetto di ieri: chiuso sì.
+
 ## G6 · Letteratura V · ricontrollo leggero (video Vimeo della pagina, 29/12)
 Metodo: fotogrammi a stop.t, +2, +5 di ogni sosta, 8 fotogrammi sparsi, ultimi 4 minuti ogni 10 s, fotogrammi extra sui punti del difetto, silencedetect (−45 dB, ≥2 s) sulle sole finestre del difetto. Video non scaricati interi: controllo_rapido.py NON lanciato (brief3). Durate: Vimeo = CFG.dur in tutte le Parti (vimeo74.json). Nessuna risposta svelata su nessuna scheda Quiz/Verifica campionata.
 
