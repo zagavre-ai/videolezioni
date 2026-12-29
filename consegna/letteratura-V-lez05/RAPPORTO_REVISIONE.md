@@ -22,3 +22,6 @@
 - Bordi voce (ultimi 50 ms) non misurati da me: dissolvenza 30 ms applicata; il json della master dà bordo 0,0.
 - Sottotitoli `.vtt`: **non fatti** (nel v2 non esisteva un .vtt su nessun ramo); i cue dei compiti vanno aggiunti se la master rigenera i sottotitoli: tempi voce in coda al video da 3551,3 s (voce parte a 3551,32 s e finisce a 3616,81 s).
 - Il resto del video (v2) non è stato riesaminato: le migliorie 28/12 non toccate (schede di ripasso bianche 28:25 e 33:22, mappa compressa 55:37) restano.
+
+## Esito controllo rapido (sul v3 finale)
+`controllo_rapido.py` arrivato in fondo: **ESITO OK** — 1920×1080 30/1, 361 MB, −16,4 LUFS, picco −1,4 dBTP, nessuna pausa muta, nessun nome del docente nel piè di pagina, nessuna scheda con fasce, nessuna schermata ferma oltre 3 minuti, titolo in copertina 2/2. Il foglio dei fotogrammi si ferma a 59:02 (non mostra la coda): la coda l'ho guardata a parte su 15 fotogrammi (sigla finale, intro Compiti, i 4 compiti, riga finale, dissolvenza a nero) e corrisponde a quanto descritto sopra.
