@@ -1,0 +1,116 @@
+{
+ "inizio_s": 2686.557,
+ "soglia_percento": 80,
+ "domande": [
+  {
+   "p": "Qual è il valore dell'unità antropometrica (UA, cioè unità antropometrica) per una statura standard di circa 168 cm?",
+   "a": "21 cm",
+   "w": [
+    "18 cm",
+    "25 cm",
+    "15 cm",
+    "30 cm",
+    "23 cm"
+   ]
+  },
+  {
+   "p": "Qual è la formula tecnica per calcolare la lunghezza dei pantaloni a terra?",
+   "a": "UA x 5",
+   "w": [
+    "UA x 4",
+    "UA x 3 + 10 cm",
+    "UA x 5 - 5 cm",
+    "UA x 6",
+    "UA x 2,5"
+   ]
+  },
+  {
+   "p": "Quante tasche totali sono previste nella struttura tecnica del modello classico di pantaloni jeans?",
+   "a": "5",
+   "w": [
+    "4",
+    "6",
+    "3",
+    "2",
+    "7"
+   ]
+  },
+  {
+   "p": "Nella costruzione dei pantaloni a zampa, quale intervento si esegue sul livello del ginocchio per accentuare il contrasto con il fondo?",
+   "a": "Si rientra di 1 cm sia sul lato del fianco che su quello dell'interno gamba",
+   "w": [
+    "Si allarga di 2 cm per lato",
+    "Si mantiene la misura della base standard",
+    "Si rientra di 5 cm solo sul fianco",
+    "Si alza il livello del ginocchio di 3 cm",
+    "Si elimina completamente la svasatura interna"
+   ]
+  },
+  {
+   "p": "Qual è la particolarità costruttiva dei pantaloni Palazzo riguardo alle riprese?",
+   "a": "Le riprese non sono visibili perché il loro volume viene assorbito nell'ampiezza della gamba",
+   "w": [
+    "Presentano quattro pinces sul davanti per lato",
+    "Le riprese sono sostituite da una cintura elastica interna",
+    "Sono presenti solo sul dietro e cucite esternamente",
+    "Vengono eliminate senza alcuna rotazione del cartamodello",
+    "Sono doppie e molto profonde per creare un effetto a sbuffo"
+   ]
+  },
+  {
+   "p": "Quali sono le caratteristiche principali dei tessuti consigliati per i pantaloni da odalisca?",
+   "a": "Buona caduta, morbidezza e talvolta trasparenza",
+   "w": [
+    "Rigidezza, spessore e alta densità",
+    "Impermeabilità e resistenza alle abrasioni",
+    "Pesantezza tipica del denim grezzo",
+    "Finitura ruvida e mancanza di drappeggio",
+    "Elasticità unidirezionale ad alta tensione"
+   ]
+  },
+  {
+   "p": "Nei pantaloni con tasca a imbuto, come sono regolati i cinturini laterali inseriti nel taglio della tasca?",
+   "a": "Con velcro",
+   "w": [
+    "Con fibbie metalliche",
+    "Con bottoni a pressione",
+    "Con asole e bottoni classici",
+    "Con lacci in tessuto da annodare",
+    "Non sono regolabili, sono puramente decorativi"
+   ]
+  },
+  {
+   "p": "Qual è la larghezza tecnica del taschino portamonete nel tracciato dei pantaloni jeans?",
+   "a": "8 cm",
+   "w": [
+    "5 cm",
+    "10 cm",
+    "12 cm",
+    "3 cm",
+    "15 cm"
+   ]
+  },
+  {
+   "p": "Qual è l'altezza finita del fascioncino in vita prevista per il pantalone base?",
+   "a": "3 cm",
+   "w": [
+    "6 cm",
+    "1,5 cm",
+    "5 cm",
+    "10 cm",
+    "4,5 cm"
+   ]
+  },
+  {
+   "p": "Come vengono definiti tecnicamente i componenti che indicano la posizione di tasche, asole e bottoni senza danneggiare il materiale?",
+   "a": "Dime",
+   "w": [
+    "Tracciati",
+    "Sagome",
+    "Pinces",
+    "Risvolti",
+    "Baschine"
+   ]
+  }
+ ]
+}
