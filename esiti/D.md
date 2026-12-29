@@ -176,6 +176,111 @@ Video su Vimeo NON ricaricato dopo il 28/12 (data prima del 28/12: la correzione
 
 Nota: moda-laboratori-III-IV-lez05 nella pagina si chiama `moda-laboratori-III-IV-lez5-pN` (senza zero).
 
+# G1 · ricontrollo Alimentazione lez. 1, 10, 11, 12, 16, 3, 4, 8 · 29/12
+### Alimentazione · Lez. 1 · Il mondo dell'alimentazione · ESITO: BLOCCANTE
+Verificato (video Vimeo 1258394042 / 1258394127, creati 28/12 19:33; fotogrammi presi a distanza da Vimeo 720p):
+- Durate Vimeo = CFG.dur: P1 3391 vs 3390,53; P2 2291 vs 2290,6. OK.
+- Soste P1: Q1 401,5 · Q2 907,2 · Q3 1731,0 · Q4 2643,9 · Q5 3382,0 (e +2 s): tutte sulla scheda blu «Quiz» con l'argomento giusto. Soste P2: Q6 949,2 · Q7 1558,2 · Q8 1986,3: sulla scheda «Quiz». OK.
+- **VF P2 (2125,73 s e +2 s): cade sul carosello delle mappe («Che differenza c'è tra alimentazione e nutrizione?»), NON sulla Verifica.** La scheda «Verifica finale» è a 2176–2180 s; sigla finale 2184–2188; intro Compiti 2192; compiti 1–5 a 2200–2275 s; riga finale a 2288 s. La sosta della pagina non è stata aggiornata.
+- Quiz: le schede mostrano solo titolo e «5 domande · serve almeno l'80%»: nessuna risposta svelata. Verifica: solo scheda titolo.
+- Compiti: CT.ap = 5 testi = 5 compiti mostrati uno alla volta con bordo giallo + riga finale «Svolgi i compiti qui sotto e premi Consegna…». OK. Sigla finale con avviso diritti prima. OK.
+- Difetti di ieri: (1) spiegone P2: card tagliata in basso; (2) ripasso finale P2 con elenco di 8 righe tagliato. Entrambi ANCORA PRESENTI (fotogrammi sotto).
+Non verificato: controllo_rapido.py (non rifatto: video non scaricato, controllo leggero), immagini deformate (non misurate), audio/LUFS, giunzioni del docente, foglio fotogrammi della consegna.
+Difetti:
+- [BLOCCANTE] Parte 2, 01:35–02:10 — spiegone «Ripasso della parte precedente»: l'ultima card («Il fabbisogno energetico… metabolismo basale (MB)…») resta tagliata in fondo e sotto il piè di pagina. Difetto di ieri NON chiuso.
+- [BLOCCANTE] Parte 2, 35:16–35:24 (≈2116–2124 s) — «Ripasso finale · Argomento per argomento»: la 7ª riga («Dieta Mediterranea e dieta vegetariana») è sovrapposta al piè di pagina e tagliata; l'8ª («Gli enti dell'alimentazione») non si vede. Difetto di ieri NON chiuso.
+- [BLOCCANTE] Parte 2, sosta VF a 35:26 (2125,73 s) — la sosta della verifica cade sul carosello delle mappe; la scheda «Verifica finale» è a 36:16 (≈2176 s). L'alunno risponde alla verifica nel posto sbagliato. Da correggere in pagina (stops VF ≈ 2176).
+- [MIGLIORIA] Parte 1, 56:20 (3380 s) — ripasso «Fabbisogno energetico e distribuzione dei pasti»: il titolo va su 2 righe e la seconda («pasti») finisce sotto la prima card.
+
+### Alimentazione · Lez. 10 · Macronutrienti · ESITO: BLOCCANTE
+Verificato (Vimeo 1258422570, creato 28/12 22:32, fotogrammi a distanza):
+- **Durata Vimeo 3742 s ≠ CFG.dur 4019,35 s (−277 s).** Il video in pagina NON è quello controllato ieri (4019,35 s).
+- Il video su Vimeo è un montaggio diverso e vecchio: piè di pagina «Scienza e cultura dell'alimentazione · Pagina 128» (numeri di pagina diversi), schede titolo «Quiz · I nutrienti e i glucidi» con «Cinque domande», ripasso finale a elenco, mappa unica «Come si dividono i nutrienti?» con rami vuoti per più secondi, verifica di sbarramento ridotta a una scheda titolo (3620 s) poi subito i Compiti, compiti con schede su fondo viola scuro.
+- Soste della pagina: Q1 1386,3 → scheda Quiz (ok); Q2 2454,6 → docente su slide «I lipidi» (NO); Q3 3556,2 → «Ripasso finale» (NO); **VF 3777,76 > durata del video (3742 s): la sosta non esiste.**
+- Compiti: nel video ci sono (5 compiti uno alla volta, bordo giallo, riga finale «Svolgi i compiti…» a 3735 s), ma mancano sigla finale con avviso diritti e intro «Compiti» con jingle nel punto atteso (non visti nei campioni).
+Non verificato: controllo_rapido, audio, immagini deformate, giunzioni; non ha senso controllare il resto: il video va sostituito con quello corretto.
+Difetti:
+- [BLOCCANTE] Parte 1, tutta — Vimeo 1258422570 non è il video corretto (3742 s contro 4019,35 s): stesse sorgenti vecchie del montaggio pre-correzione. Caricare il video del ramo revisione (4019,35 s) o aggiornare pagina e soste.
+- [BLOCCANTE] Parte 1, 59:16 (3556 s) e 40:54 (2454 s) — soste Q2/Q3 della pagina non cadono sulla scheda Quiz.
+- [BLOCCANTE] Parte 1, 62:57 (3777,76 s) — sosta VF oltre la fine del video: la verifica non parte.
+- Difetto di ieri (risposte svelate nei quiz/verifica): nel video attuale non verificabile come chiuso, perché è un altro video; quiz al punto Q1 mostra solo il titolo.
+
+### Alimentazione · Lez. 11 · Micronutrienti · ESITO: MIGLIORIE
+Verificato (Vimeo 1258479851, creato 29/12 06:18, nuovo montaggio; fotogrammi a distanza):
+- Durata Vimeo 3373 s = CFG.dur 3372,78. OK (il video di ieri durava 3737,9 s: è stato rimontato).
+- Soste Q1 405,7 · Q2 957,1 · Q3 1281,1 · Q4 1901,1 · Q5 3047,6 (e +2 s): tutte sulla scheda blu «QUIZ». VF 3257,6 (e +2 s): sulla scheda blu «VERIFICA FINALE · 6 domande». OK.
+- Risposte svelate (difetto di ieri): ogni sosta campionata a +0, +2, +6, +12, +20 s: la scheda Quiz dura circa 5 s e poi il video prosegue con l'argomento successivo; nessuna risposta in verde, nessuna spunta, nessuna spiegazione. Verifica: solo scheda titolo. CHIUSO.
+- Compiti: CT.ap = 5 testi; nel video sigla finale con avviso diritti (3269 s), intro «COMPITI» (3274–3276 s), compiti 1–5 uno alla volta col bordo giallo (3285–3355 s), riga finale «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti.» (3365–3371 s). OK.
+- Altri fotogrammi (≈12): fondo bianco, schede blu a tutto schermo, piè di pagina solo materia e «Pagina N», tondo con fascia gialla, mappa con legenda in alto a destra, nessun segnaposto.
+Non verificato: frammento «messe in atto.» a fine A4_P1 di ieri (richiede l'ascolto; il montaggio è cambiato e il minuto non corrisponde più: da riascoltare nel punto della frase sulla disidratazione); controllo_rapido.py, audio, immagini deformate, giunzioni.
+Difetti:
+- [MIGLIORIA] Parte 1, 54:32 (3272 s) — la sigla finale «Grazie per l'attenzione» al fotogramma 3269 s mostra il testo ancora in scrittura («GRAZIE PER L'AT…»): è l'animazione della sigla del kit, non un difetto. Nessuna schermata muta oltre 2,5 s vista.
+- [DA ASCOLTARE] Parte 1, circa 28–30 min — possibile coda «messe in atto.» dopo «…situazione già di disidratazione.»: non verificato.
+
+### Alimentazione · Lez. 12 · Alimentazione equilibrata · ESITO: OK
+Verificato (Vimeo 1258421939 / 1258421984, creati 28/12 22:28; fotogrammi a distanza):
+- Durate Vimeo = CFG.dur: P1 2362 vs 2362,17; P2 3541 vs 3540,83. OK.
+- Soste P1: Q1 814,6 · Q2 2359,7 (e +2 s): sulla scheda blu «Quiz 1» / «Quiz 2». Soste P2: Q3 1332,7 · Q4 2546,4 · Q5 3253,8 · VF 3416,3 (e +2/+6 s): sulle schede «Quiz 3/4/5» e «Verifica di sbarramento · 13 domande». OK.
+- Nessuna risposta svelata: le schede Quiz e Verifica mostrano solo titolo, «5 domande» e il tasto «Rispondi alle domande» / «Svolgi la verifica».
+- Difetto di ieri (schema «La razione alimentare equilibrata» a 38:06 sfocato, scritte ~20 px): ora lo schema a 38:00–38:08 della P2 è ridisegnato in vettoriale, nitido e leggibile. CHIUSO per quello schema. Altri schemi citati da ieri (1, 2, 5, 16, 17) non guardati uno per uno.
+- Compiti P2: sigla finale con avviso diritti (3430 s), 5 compiti uno alla volta col bordo giallo (3436–3525 s), riga finale «Svolgi i compiti qui sotto e premi Consegna…» (3535–3540 s). OK.
+- Fotogrammi sparsi (≈10): fondo bianco, schede blu, piè di pagina solo materia e «Pagina N», tondo con fascia gialla; nessuna scheda bianca o segnaposto.
+Non verificato: intro «Compiti» con jingle (cade fra 3430 e 3436 s, non campionata), controllo_rapido.py, audio, immagini deformate, giunzioni del docente, altri schemi del docente di ieri.
+Difetti:
+- nessun difetto bloccante visto. Difetto di ieri chiuso (schema a 38:06 P2).
+
+### Alimentazione · Lez. 16 · Alimenti · ESITO: MIGLIORIE
+Verificato (Vimeo 1258420949, creato 28/12 22:22; fotogrammi a distanza):
+- Durata Vimeo 2739 s = CFG.dur 2738,67. OK.
+- Soste Q1 501,7 · Q2 874,3 · Q3 1612,5 · Q4 1990,1 · Q5 2302,8 (e +2 s): tutte sulla scheda blu «Quiz» con l'argomento giusto. VF 2627,1 (e +2 s): sulla scheda blu «Verifica di sbarramento». OK. Nessuna risposta svelata (solo titolo e «5 domande · serve almeno l'80%»).
+- Difetto di ieri (approfondimento «Che cosa raccontano le sigle sulle etichette?» bianco per ~60 s, 29:25–30:25): ora a 29:25–30:30 l'animazione c'è: sigle DOP, IGP, STG, DOC/DOCG/IGT, PAT, Slow Food, De.Co. si accendono una alla volta, poi «E il territorio?» con paesaggio, cereali, carni, olio, uva; poi «Ora torniamo dalla professoressa» (30:30). CHIUSO.
+- Compiti: CT.ap = 5; nel video compiti 1–5 «Compito N di 5» uno alla volta col bordo giallo (2650–2724 s), riga finale «Svolgi i compiti qui sotto e premi Consegna…» (2732–2738 s). OK. Sigla finale con diritti e intro «Compiti»: non campionati (cadono prima di 2650 s).
+- Fotogrammi sparsi (≈10): fondo bianco, schede blu, piè di pagina «Scienza e cultura dell'alimentazione» e «Pagina N», nessuna scheda bianca fissa.
+Non verificato: sigla finale + intro Compiti (prima di 2650 s), controllo_rapido.py, audio, immagini deformate, giunzioni.
+Difetti:
+- [MIGLIORIA] Parte 1, 19:40 (1180 s) e 33:20 (2000 s) — la card della prof è molto più alta del testo (una riga in un riquadro grande, vuoto sotto) mentre la lista si costruisce; regola «card alte quanto il loro testo».
+- [MIGLIORIA] Parte 1, 44:10–45:24 — testo dei compiti piccolo (≈28 px) rispetto alle altre lezioni.
+- Difetto di ieri chiuso: sì.
+
+### Alimentazione · Lez. 3 · I cereali · ESITO: BLOCCANTE
+Verificato (Vimeo 1258420820 / 1258420877, creati 28/12 22:21; fotogrammi a distanza):
+- Durate Vimeo = CFG.dur: P1 3147 vs 3146,97; P2 1681 vs 1680,51. OK.
+- Soste P1: Q1 567,8 · Q2 851,1 · Q3 1266,2 · Q4 2041,6 · Q5 2787,0 · Q6 3131,7 (e +2 s): tutte sulla scheda blu «Quiz». Soste P2: Q7 559,7 · Q8 968,5 · Q9 1422,3 (e +2 s): «Quiz»; VF 1570,8 (e +2 s): scheda blu «Verifica finale». OK.
+- Nessuna risposta svelata (schede con solo titolo e «Cinque domande · serve almeno l'80%»).
+- Compiti P2: sigla finale con diritti (1582 s), intro «Compiti» (1585–1587 s), 5 compiti uno alla volta col bordo giallo (1590–1665 s), riga finale (1675–1680 s). OK.
+- Difetto di ieri 1 (foto del riso non caricate, 48:55–49:17): ANCORA PRESENTE.
+- Difetto di ieri 2 (mappa 3 «Che cosa sono il frumento, gli sfarinati e la molitura?», scritte troppo piccole): ANCORA PRESENTE, mappa identica, tutta in una schermata.
+Non verificato: controllo_rapido.py, audio, immagini deformate, giunzioni del docente, foglio dei fotogrammi.
+Difetti:
+- [BLOCCANTE] Parte 1, 48:55–49:17 (≈2938–2957 s) — slide «Classificazione del riso (Unione Europea)»: le 4 foto (Riso tondo, medio, lungo A, lungo B) non si caricano, restano 4 riquadri vuoti con icona di immagine rotta e solo le didascalie. Difetto di ieri NON chiuso.
+- [BLOCCANTE] Parte 1, 32:10–33:23 (1930–2003 s) — mappa 3: 4 rami fitti in una sola schermata, scritte ≈27 px (sotto 30 px, sotto i 34 della regola mappe). Difetto di ieri NON chiuso.
+
+### Alimentazione · Lez. 4 · Il mondo vegetale · ESITO: BLOCCANTE
+Verificato (Vimeo 1258421518 / 1258421714, creati 28/12 22:25–22:26; fotogrammi e audio a distanza):
+- Durate Vimeo = CFG.dur: P1 2958 vs 2958,17; P2 1836 vs 1836,33. OK.
+- Soste P1: Q1 1189,1 · Q2 2171,0 · Q3 2892,0; P2: Q4 456,2 · Q5 929,6 · Q6 1455,6 · VF 1638,1 (e +2 s): cadono sulla schermata del quiz («Metti alla prova · Quiz N», domanda 1) o, per VF, «Verifica di sbarramento», fondo blu. OK. (Qui il quiz è una scheda di domande, non la scheda titolo.)
+- Difetto di ieri 1 (risposte dei quiz svelate in verde con spiegazione): campionati Q1, Q3 (P1), Q4 e VF (P2) a +6, +12, +24, +36 s dopo la sosta: nessuna opzione in verde, nessuna spunta, nessuna spiegazione. CHIUSO sui campioni (non tutte le domande di Q2, Q5, Q6 viste).
+- Difetto di ieri 2 (cinque mappe senza voce Kore): ANCORA PRESENTE. Misurato il volume nei tratti delle mappe: media −37,6…−40,1 dB (max −13…−15 dB) contro −18,7/−19,6 dB nei tratti con voce. Le mappe si costruiscono ramo per ramo (visto) ma in silenzio, solo musica.
+- Compiti P2: sigla finale con diritti (1745–1749 s), intro «Compiti» (1751 s), compiti elencati uno alla volta con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» (1832 s). OK.
+- Il video non è stato rimontato dopo il controllo di ieri (Vimeo 28/12 22:25).
+Non verificato: controllo_rapido.py, immagini deformate, giunzioni del docente, tutte le domande di Q2/Q5/Q6, altri fotogrammi di struttura.
+Difetti:
+- [BLOCCANTE] Parte 1, 18:48–19:26 (1127,9 s, 26 s) — mappa «Come si classificano gli ortaggi?» senza voce Kore. Difetto di ieri NON chiuso.
+- [BLOCCANTE] Parte 1, 35:01–35:39 (2101,2 s, 38 s) — mappa «Come si cuociono gli ortaggi…?» senza voce.
+- [BLOCCANTE] Parte 1, 46:58–47:35 (2818,5 s, 37 s) — mappa «Come si classifica e come si conserva la frutta?» senza voce.
+- [BLOCCANTE] Parte 2, 14:22–14:59 (862,2 s, 37 s) e 23:17–23:43 (1397,6 s, 26 s) — altre due mappe senza voce. Il ripasso (spiegone) di P2 che le riusa va ricostruito.
+- Difetto «risposte svelate»: chiuso sì.
+
+### Alimentazione · Lez. 8 · Dolci e condimenti · ESITO: OK
+Verificato (Vimeo 1258421122, creato 28/12 22:23; fotogrammi a distanza):
+- Durata Vimeo 3420 s = CFG.dur 3419,67. OK.
+- Soste Q1 647,6 · Q2 1052,1 · Q3 1509,1 · Q4 2099,1 · Q5 2487,1 · Q6 3022,9 (e +2 s): sulla scheda blu «Quiz» con l'argomento giusto (zucchero, miele, dolcificanti, gelato e cioccolato, dolciumi, sale e aceto). VF 3315,0 (e +2 s): scheda blu «Verifica finale · 8 domande». OK. Nessuna risposta svelata (solo titolo e «5 domande · serve almeno l'80%»).
+- Difetto di ieri («Lo sapevi?» sul sale dentro l'approfondimento «Dal vino all'aceto»): ora, a 2762–2790 s (46:02–46:30), l'approfondimento mostra solo contenuti dell'aceto («Fermentazione acetica dell'alcol etilico, batteri del genere Acetobacter», «Alcol etilico → Aldeide», «Sostanze volatili: acetato di etile, etanale…»). La scheda sul sale non c'è più. CHIUSO. (Il video è stato rimontato: Vimeo 3420 s, ieri 3433,7 s.)
+- Compiti: intro «Compiti» (3325 s), 5 compiti «Compito N di 5» uno alla volta col bordo giallo (3332–3405 s), riga finale «Ora tocca a te · Svolgi i compiti qui sotto e premi Consegna…» (3412–3418 s). OK.
+Non verificato: sigla finale con avviso diritti (prima di 3325 s, non campionata), controllo_rapido.py, audio, immagini deformate, giunzioni, foglio fotogrammi.
+Difetti:
+- nessun difetto bloccante visto. Difetto di ieri chiuso.
+
 
 Gruppo G2 · ricontrollo leggero (Blocco 2) · fotogrammi dal video Vimeo della pagina (720p, 1080p dove serve). Durata Vimeo = CFG.dur (±2 s) in tutte le Parti (vimeo74.json). Tutte le Parti ricaricate il 28 o 29/12, tranne Cucina 2 Parte 2 e Cucina 4 (caricate il 28/12 alle 11:3x: stesso video di ieri; le correzioni, se ci sono, sono nella pagina).
 Non fatto in tutto il gruppo: ascolto delle voci, trascrizione (niente whisper qui), sincronia, timbro. I tagli a metà frase del docente non sono verificabili senza trascrizione.
@@ -403,6 +508,31 @@ Difetto di ieri (BLOCCANTE, testo delle card minuscolo in tutte le slide e nei r
 Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (vaso di Rubin, Müller-Lyer non riguardati), glossario, mappe (la lezione non ne ha), tratti fermi oltre 60 s (non rimisurati).
 Difetti:
 - [MIGLIORIA] 8:02, 13:24, 24:33 — a t+2 delle soste la scheda in dissolvenza verso «Pausa del video» (solo estetico, già visto ieri).
+### Scienze umane III-V · Lez. 14 · L'industria culturale e la comunicazione di massa · ESITO: MIGLIORIE
+Verificato: Vimeo 1258439259 (creato 29/12 00:43), durata 2585 = CFG.dur 2585. Soste Q1 6:37, Q2 16:50, Q3 30:04, Q4 39:19 sulla scheda «QUIZ · Argomento N» col titolo giusto; VF 41:52 su «VERIFICA FINALE» (10 domande, 80%); a t+2 dissolvenza verso la scheda seguente; nessuna risposta svelata. silencedetect su tutta la Parte (soglia 2,5 s): 5 pause, tutte sotto 5 s: 5:59 (3,7 s, mappa), 15:58 (3,9 s), 29:25 (3,6 s, mappa), 38:42 (4,6 s), 41:49 (4,9 s, scheda Verifica). Coda: Verifica 41:52 → sigla nera con avviso diritti (42:00) → intro «Compiti» (42:07) → scheda «Compiti» con i 4 compiti e riga finale «Svolgi i compiti qui sotto e premi Consegna…» (42:15–43:03, video 43:05); 4 compiti = CT.ap 4. Fotogrammi sparsi (0:25, 0:40, 5:59, 6:00, 23:20): fondo bianco, piè «SCIENZE UMANE · Pagina N», nome docente solo nella fascia gialla, nessun riquadro docente a 0:25 (compare a 0:40), mappa «Che cos'è l'industria culturale?» con legenda a 5 colori, max 3 card.
+Difetti di ieri CHIUSI: pause mute oltre 5 s sulle mappe (6:00 e 29:28: ora 3,7 e 3,6 s); mancanza di sigla finale con avviso diritti e di intro «Compiti».
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (lezione quasi senza immagini; non misurate), mappe degli argomenti 2 e 4 (come ieri, assunte non fatte dal docente).
+Difetti:
+- [MIGLIORIA] 42:15–43:03 — i 4 compiti sono tutti insieme su una sola scheda (non uno alla volta col bordo giallo), testo piccolo (stima ~28 px a 1080p), scheda ferma ~50 s.
+- [MIGLIORIA] 15:58, 38:42, 41:49 — pause mute di 3,9–4,9 s su ripassi, glossario e scheda Verifica.
+- [MIGLIORIA] 6:39, 16:52, 39:21 — a t+2 le soste mostrano già la scheda seguente (nessun problema di risposte).
+### Scienze umane III-V · Lez. 17 · La società globale e il suo futuro · ESITO: MIGLIORIE
+Verificato: Vimeo 1258479777 (creato 29/12 06:18), durata 2396 = CFG.dur 2396. Soste Q1 6:58, Q2 12:35, Q3 18:48, Q4 26:55, Q5 35:28 su «Pausa del video · Quiz N» col titolo dell'argomento; VF 37:55 su «Verifica finale · La società globale e il suo futuro» (10 domande, 80%); a t+2 stessa scheda; nessuna risposta svelata. silencedetect su tutta la Parte (soglia 2,5 s): nessuna pausa. Volume −16,0 LUFS, LRA 5,1 (ebur128 sul rendition 720p di Vimeo).
+Difetti di ieri CHIUSI: compiti (BLOCCANTE, sullo schermo solo «Compito 4» per 90 s) e mancanza di sigla finale/intro Compiti. Ora «Compiti del docente» (38:05), poi «Svolgi i compiti qui sotto» con Compito 1 (38:12–38:32), Compito 2 (38:40–38:50), Compito 3 (39:05–39:20), Compito 4 (39:35–39:55), uno alla volta col bordo giallo; 4 compiti = CT.ap 4. Coda: Verifica finale 37:57 → sigla «GRAZIE PER L'ATTENZIONE» con avviso diritti (37:59–38:03) → intro «Compiti» 38:05 → compiti. Fotogrammi 0:25, 0:40, 1:40: nessun riquadro docente a 0:25 (compare a 0:40), «Gli argomenti di oggi» con tutti e 5 gli argomenti (anche il 3: difetto di ieri a 1:30 risolto); piè «SCIENZE UMANE · Pagina N», nome docente solo nella fascia gialla.
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (non campionate), mappa a fine costruzione, ripasso finale argomento per argomento, se la voce legge i compiti 1–3 (l'audio c'è, nessuna pausa).
+Difetti:
+- [MIGLIORIA] picco audio −0,5 dBFS (misurato sul rendition 720p; limite −1 dBTP): come ieri, non corretto.
+- [MIGLIORIA] 38:12–39:55 — schede compiti bianche con testo piccolo (stima ~26 px a 1080p) e metà schermo vuoto.
+### Storia III · Lez. 20 · L'assolutismo in Europa · 2 Parti · ESITO: MIGLIORIE
+Verificato: Vimeo P1 1254663047 (creato 11/12, non rifatto) durata 3479 = CFG.dur 3478,87; P2 1258460619 (creato 29/12 03:33) durata 1785 = CFG.dur 1785 (ieri il video P2 durava 1927 s: è un altro montaggio). Soste P1 Q1 15:13, Q2 33:05, Q3 46:55, Q4 56:55 sulla scheda QUIZ giusta; P2 Q5 12:54, Q6 25:23 sulla scheda QUIZ giusta e VF 28:21 su «Verifica di sbarramento · Domanda 1 di 10». silencedetect sulle due Parti intere (soglia 2,5 s): nessuna pausa.
+Difetto di ieri (BLOCCANTE, P2 28:46: nella verifica la risposta esatta «Thomas Hobbes» in verde con spunta e «giusta», domanda 2): CHIUSO. Nel video P2 ora la verifica mostra solo la domanda 1 con le quattro opzioni A–D tutte uguali, senza evidenziazione, a 28:21, 28:23, 28:26; poi sigla finale (28:30–28:35) e compiti. La domanda 2 e le altre non compaiono più nel video.
+Coda P2: sigla «GRAZIE PER L'ATTENZIONE» (28:35) → Compiti 1, 2, 3, 4 uno alla volta con bordo giallo (28:40–29:32), riga finale «Svolgi i compiti qui sotto e premi Consegna: arrivano al docente nel tuo quaderno dei compiti» (29:38–29:44); 4 compiti = CT.ap 4 (compiti letti? l'audio non ha pause oltre 2,5 s). Spiegone P2 a 1:00 («Ripasso · Parte precedente · Che cosa abbiamo visto finora», immagine di Luigi XIV nitida); 0:20 scheda blu senza testo (attacco dell'animazione).
+Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, deformazione immagini (ritratto di Luigi XIV nello spiegone a occhio normale, non misurato), mappe (non viste), avviso diritti sulla sigla finale (nei fotogrammi 28:30 e 28:35 solo logo e titolo).
+Difetti:
+- [MIGLIORIA] P1 56:55–57:58 — la scheda QUIZ dell'argomento 4 resta ferma 63 s in coda alla Parte; nessuna scheda «La lezione continua nella Parte 2» (invariato rispetto a ieri; il video P1 è quello dell'11/12).
+- [MIGLIORIA] P2 28:30–28:35 — avviso diritti non visibile nella sigla finale.
+- [MIGLIORIA] P2 29:44 — compiti su 4 card a testo piccolo (stima ~26–28 px a 1080p), nel terzo superiore dello schermo.
+- [MIGLIORIA] P1 invariato — nessuna mappa vista; una card sola oltre 2 min (10:52–13:17): non riverificati.
 
 ## Gruppo G8 · ricontrollo leggero (Storia III lez. 4, 9 · Storia V lez. 5, 6, 7, 9, 18, 21; lez. 4 saltata: già nel Blocco 1)
 Metodo comune: video guardato su Vimeo (CFG.vimeo, 720p, lettura a range). Durata Vimeo = CFG.dur in tutte le Parti (vimeo74.json, tolleranza 2 s). Soste: prima e ultima di ogni Parte a stop.t e +2 s, le intermedie a +1 s, la VF a +2/+10/+20/+30 s. Per tutte: copertina e primi 90–100 s (spiegone in P2), 16 fotogrammi sparsi per Parte, ultimi 75 s. Immagini (foto, carte) guardate a occhio: nessuna deformata. Non fatti: controllo_rapido.py (video non scaricati), silencedetect, sha dei pezzi (non esiste ramo revisione per Storia), timeline/vtt, tagli a metà frase, voce.
