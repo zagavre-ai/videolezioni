@@ -284,13 +284,13 @@ def card_accesa_come_le_altre(a):
                 gr["y1"] = y; break
         else:
             gruppi.append({"y0": y, "y1": y, "x0": x0, "x1": x1})
-    bg_card = np.array((248, 249, 252), np.float32); bordo = np.array((203, 210, 222), np.float32)
+    bg_card = np.array((247, 248, 251), np.float32); bordo = np.array((203, 210, 222), np.float32)
     usati = set()
     for i, t in enumerate(gruppi):
         for k, bo in enumerate(gruppi):
             if k <= i or i in usati or k in usati:
                 continue
-            if abs(t["x0"] - bo["x0"]) < 8 and abs(t["x1"] - bo["x1"]) < 8 and bo["y0"] - t["y1"] > 40:
+            if abs(t["x0"] - bo["x0"]) < 8 and abs(t["x1"] - bo["x1"]) < 8 and bo["y0"] - t["y1"] > 18:
                 usati.update((i, k))
                 x0, x1, y0, y1 = t["x0"], t["x1"], t["y0"], bo["y1"]
                 # rettangolo «vero» della card (come le altre: un poco più grande del bordo blu)
@@ -311,7 +311,7 @@ def card_accesa_come_le_altre(a):
                 sub[:] = nuovo
                 from PIL import Image as _I, ImageDraw as _D
                 tmp = _I.fromarray(np.clip(a[ya:yb, xa:xb], 0, 255).astype(np.uint8))
-                _D.Draw(tmp).rounded_rectangle((X0 - xa, Y0 - ya, X1 - xa, Y1 - ya), radius=12, outline=(203, 210, 222), width=2)
+                _D.Draw(tmp).rounded_rectangle((X0 - xa, Y0 - ya, X1 - xa, Y1 - ya), radius=12, outline=(223, 226, 237), width=2)
                 a[ya:yb, xa:xb] = np.asarray(tmp).astype(np.float32)
     return a
 

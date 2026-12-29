@@ -9,11 +9,13 @@ Prima va fatto: git fetch --filter=blob:none origin '+refs/heads/revisione-*:ref
 import argparse, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+GITDIR = os.environ.get("DISPENSE_GITDIR", "/home/user/rv")
+DEST = os.environ.get("DISPENSE_DEST", "/home/user/dp")
 STRUM = os.path.join(REPO, "dispense", "strumento", "dispensa.py")
 
 
 def git(*a, **k):
-    return subprocess.run(["git", "-C", REPO] + list(a), capture_output=True, text=True, **k)
+    return subprocess.run(["git", "--git-dir", GITDIR] + list(a), capture_output=True, text=True, **k)
 
 
 def elenco(tag):
@@ -70,7 +72,7 @@ def trova(tag):
 
 def estrai(ref_path, dest):
     with open(dest, "wb") as f:
-        subprocess.run(["git", "-C", REPO, "cat-file", "blob", ref_path], stdout=f, check=True)
+        subprocess.run(["git", "--git-dir", GITDIR, "cat-file", "blob", ref_path], stdout=f, check=True)
 
 
 def pulisci(s):
@@ -98,12 +100,12 @@ def main():
         vid = os.path.join(wp, "v.mp4")
         with open(vid, "wb") as out:
             for pz in pezzi:
-                subprocess.run(["git", "-C", REPO, "cat-file", "blob", ref + ":" + pz], stdout=out, check=True)
+                subprocess.run(["git", "--git-dir", GITDIR, "cat-file", "blob", ref + ":" + pz], stdout=out, check=True)
         estrai(ref + ":" + tl, wp + "/timeline.json"); estrai(ref + ":" + sc, wp + "/scheda.json")
         S = json.load(open(wp + "/scheda.json"))
         materia = S["materia"]
         titolo = re.sub(r"\s*·\s*Parte\s*\d+\s*$", "", S["titolo"]).strip()
-        cart = os.path.join(REPO, "dispense", pulisci(materia.split(" ")[0]))
+        cart = os.path.join(DEST, "dispense", pulisci(materia.split(" ")[0]))
         os.makedirs(cart, exist_ok=True)
         nome = "%s_%s_Parte%d" % (pulisci(materia.split(" ")[0]), pulisci(titolo), parte)
         out = os.path.join(cart, nome + "_dispensa.pdf"); outm = os.path.join(cart, nome + "_dispensa_MAPPE.pdf")
