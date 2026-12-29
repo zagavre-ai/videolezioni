@@ -296,6 +296,18 @@ Difetti:
 - Difetto di ieri CHIUSO: ripasso finale con 7 card di cui la sesta sul piè di pagina e la settima mai visibile (ora ci sono tutte e 7).
 - Nessun difetto nuovo.
 
+### Ideazione · Lez. 10 · Il costume extraeuropeo · ESITO: MIGLIORIE
+Verificato: Vimeo = CFG.dur (P1 3750 s, P2 3646 s); P1 caricato il 26/12 08:28 (prima del 28/12; P1 non aveva bloccanti ieri), P2 ricaricato il 29/12 06:16; soste P1 Q1 14:56, Q2 24:17, Q4 62:28 (1,8 s prima della fine del video: il +2 s cade oltre la fine, scheda blu giusta) e P2 Q5 5:40, Q6 15:31, VF 59:11 a stop.t su schede blu Quiz/Verifica giuste; nessuna risposta svelata (schede titolo, nessuna spunta); COMPITI (P2): sigla con diritti 59:15, intro «Compiti» 59:25, primo…quinto compito uno alla volta con bordo giallo (59:35–60:35, ogni compito su schermo), riga finale «Svolgi i compiti qui sotto e premi Consegna…» scritta a 60:42, CT.ap della pagina (letto da gh-pages) = 5 compiti, uguali per testo a quelli mostrati (il conteggio automatico di pages74.json dava 6: non spiegato, la pagina ne contiene 5); spiegone P2 0:16–1:08: titoli, immagini e testi coerenti (India, Cina, costume cinese, Giappone) e scheda non più vuota; glossario con lista a destra, ripasso finale 9 argomenti, mappa finale costruita ramo per ramo; 8+8 fotogrammi sparsi: fondo bianco, piè di pagina solo materia (+ Pagina N), tondo con fascia gialla, max 3 card, parole chiave ≤5.
+Non verificato: audio (timbro, pause, giunture, voci Kore, voce dei compiti), bordo giallo a 10 punti, immagini deformate (ieri nessuna: non rimisurate; a vista figure in proporzione).
+Difetti:
+- Difetti di ieri CHIUSI: compiti 3, 4, 5 e riga finale non visibili (ora tutti e 5 visibili); spiegone sfasato rispetto alla voce.
+- [MIGLIORIA, ancora presente] Parte 1, 23:04 — nell'approfondimento «Come nasce la seta cinese?» la card scrive «duemilaseicentosettantasette avanti Cristo» in lettere (sullo schermo: 2677 a.C.).
+- [MIGLIORIA, ancora presente] Parte 2, 36:05 — mappa Africa occidentale: il nodo centrale «Civiltà dell'Africa occidentale» su due righe esce dal riquadro sopra e sotto.
+- [MIGLIORIA, ancora presente] Parte 2, 56:45–57:35 (glossario) — la lista delle parole sulla destra è piccola (circa 22–24 px a 1080p).
+- [MIGLIORIA, ancora presente] Parte 1, 25:00 e 51:15 — immagini del docente molto piccole (miniatura di ~100 px in basso a sinistra, striscia di 5 icone illeggibili a 51:15).
+- [MIGLIORIA, ancora presente] Parte 1 e 2 — tondo della prof piccolo e grigio, sorgente a bassa risoluzione (viso ora tendenzialmente centrato).
+- [MIGLIORIA, dubbio] Parte 2, 59:15 — sigla finale: la scritta «GRAZIE PER L'ATTENZIONE» appare tagliata a destra («…ATTENZION») nel fotogramma (probabile animazione in ingresso).
+
 ### Ideazione · Lez. 14 · Il '500 italiano · 1 Parte · ESITO: MIGLIORIE
 Verificato: Vimeo 1258479616 durata 3330 s = CFG.dur 3330,03 (ricaricato 29/12 06:16). 7 soste (Q1 872,9 · Q2 1159,8 · Q3 1561,7 · Q4 1937,6 · Q5 2877,5 · Q6 3066,5 · VF 3229,1): a stop.t e +2 s tutte sulla scheda blu Quiz (5 domande) o Verifica (8 domande). Dopo ogni sosta (+1, +4, +8 s) nessuna risposta svelata. Difetto di ieri (tondo con dipinto fermo 23:05 e 23:25–23:34): fotogrammi a 1385,8 / 1387 / 1406 / 1410 / 1413 s mostrano il viso della prof nel tondo, nessun dipinto: CHIUSO. Coda: sigla finale con avviso diritti (3235–3237 s), intro «Compiti» (3238–3241 s), 5 compiti uno alla volta (3250–3330 s, coerenti con CT.ap, 5), mappa finale e ripasso prima. 8 fotogrammi sparsi: fondo bianco, piè di pagina solo materia + «Pagina N», fascia gialla, max 3 card, niente segnaposto. Voce a fine video: silenzio da 3328,4 s, nessun taglio brusco.
 Non verificato: controllo_rapido.py e foglio completo (non rifatti: controllo leggero da Vimeo); testo letto dalla voce ai compiti; immagini deformate; timbro, labbra, tagli del docente.
@@ -327,6 +339,14 @@ Difetti:
 - [BLOCCANTE – dubbio, NON chiuso] Parte 1, 0:28 — introduzione della prof che inizia con «aver trattato quindi l'evoluzione…» (frase possibilmente iniziata a metà). Il video non risulta ricaricato dopo il 28/12: da riascoltare.
 - [BLOCCANTE – dubbio, NON chiuso] Parte 1, 0:55 — pezzo che inizia con «con quella che è la storia dei popoli islamici»: stessa cosa, da riascoltare.
 - [MIGLIORIA] Parte 1, 9:35–10:50 — immagine dei 4 personaggi molto piccola nella slide «La corte imperiale» (non riguardata oggi).
+
+### Ideazione · Lez. 3 · Il costume semitico · 1 Parte · ESITO: MIGLIORIE
+Verificato: Vimeo 1258438807 durata 2910 s = CFG.dur 2909,93 (ricaricato 29/12 00:39). 6 soste (Q1 632,6 · Q2 1454,0 · Q3 1861,7 · Q4 2447,3 · Q5 2697,3 · VF 2833,3): a stop.t e +2 s tutte sulla scheda blu «Quiz · Mettiti alla prova» o «Verifica di sbarramento»; dopo (+1, +4, +8 s) nessuna risposta svelata. Difetto di ieri (glossario che esce dal bordo, 45:25–46:15): fotogrammi 2715–2785 s della scheda «Le parole da ricordare» a ogni 10 s: la lista sta dentro lo schermo, righe Abnet, Petigil, Kalathos, Nezem intere e leggibili, nessuna sovrapposizione col piè di pagina, allineamento a sinistra normale: CHIUSO. Coda: ripasso «Argomento per argomento» (card intere, ultima accesa), verifica (2839 s), sigla «Grazie per l'attenzione» con avviso diritti (2845–2849 s), intro «Compiti» (2849 s), 5 compiti (2859–2899 s, uguali a CT.ap, 5), riga finale «Svolgi i compiti qui sotto e premi Consegna…» a schermo da 2903 s fino all'ultimo fotogramma (2909,5 s). Fotogrammi sparsi: fondo bianco, piè di pagina solo materia + «Pagina N», fascia gialla.
+Non verificato: controllo_rapido.py e foglio; mappe, glossario nelle altre pagine; immagini deformate; voce dei compiti; timbro, labbra, tagli del docente.
+Difetti:
+- [MIGLIORIA] Parte 1, 47:25–47:30 (2845–2849 s) — l'avviso dei diritti sta in un riquadro blu piccolo (non bianco 24 px in basso al centro), come ieri (non chiuso).
+- [MIGLIORIA] Parte 1, tondo della prof piccolo (circa 140 px) e viso non centrato: non rivisto in dettaglio (ieri già segnalato).
+- Difetto di ieri sul glossario: chiuso.
 
 
 ### Letteratura V · Lez. 7 · Il romanzo nell'Europa e nell'Italia del Decadentismo · ESITO: MIGLIORIE
@@ -373,3 +393,67 @@ Difetto di ieri (BLOCCANTE, testo delle card minuscolo in tutte le slide e nei r
 Non verificato: controllo_rapido completo, tagli a metà frase, sincrono, timbro, pronunce, immagini deformate (vaso di Rubin, Müller-Lyer non riguardati), glossario, mappe (la lezione non ne ha), tratti fermi oltre 60 s (non rimisurati).
 Difetti:
 - [MIGLIORIA] 8:02, 13:24, 24:33 — a t+2 delle soste la scheda in dissolvenza verso «Pausa del video» (solo estetico, già visto ieri).
+
+## Gruppo G8 · ricontrollo leggero (Storia III lez. 4, 9 · Storia V lez. 5, 6, 7, 9, 18, 21; lez. 4 saltata: già nel Blocco 1)
+Metodo comune: video guardato su Vimeo (CFG.vimeo, 720p, lettura a range). Durata Vimeo = CFG.dur in tutte le Parti (vimeo74.json, tolleranza 2 s). Soste: prima e ultima di ogni Parte a stop.t e +2 s, le intermedie a +1 s, la VF a +2/+10/+20/+30 s. Per tutte: copertina e primi 90–100 s (spiegone in P2), 16 fotogrammi sparsi per Parte, ultimi 75 s. Immagini (foto, carte) guardate a occhio: nessuna deformata. Non fatti: controllo_rapido.py (video non scaricati), silencedetect, sha dei pezzi (non esiste ramo revisione per Storia), timeline/vtt, tagli a metà frase, voce.
+
+### Storia III · Lez. 4 · Mondi in trasformazione · 1 Parte · ESITO: OK
+Verificato: durata 3675 = CFG 3675 (Vimeo ricaricato il 29/12). Soste Q1–Q6 e VF (375, 895, 1528, 2107, 2970, 3282, 3577 s) tutte sulla scheda blu Quiz col titolo giusto; VF sulla scheda «Verifica di sbarramento · Quiz». DIFETTO DI IERI CHIUSO: dopo la VF non ci sono più le 10 domande con la risposta: 3577 verifica, 3590 «Fine della lezione», 3593–3599 sigla «Grazie per l'attenzione» con avviso diritti, 3600 intro «Compiti», 4 compiti uno alla volta con bordo giallo, riga finale «Svolgi i compiti qui sotto e premi Consegna…» (3670 s). Compiti uguali a CT.ap (4). Copertina «Mondi in trasformazione» senza riquadro, docente dopo ~1:30; piè di pagina «STORIA III · Pagina N»; max 3 card; fondo bianco; schede blu a tutto schermo.
+Non verificato: 25:25 (scheda vuota), 12:02 (card al piè di pagina) e 28:06–30:47 (schermata ferma) di ieri non ricontrollati; controllo rapido, pause mute, tagli, voce.
+Difetti: nessuno nuovo.
+
+### Storia III · Lez. 9 · Monarchie tra XIV e XV secolo · 2 Parti · ESITO: MIGLIORIE
+Verificato: P1 3667 = CFG 3666,8 (video del 11/12, non ricaricato: Vimeo modificato 29/12); P2 1718 = CFG 1718 (nuovo 29/12). Soste P1 Q1 2191, Q2 3575; P2 Q3 1007, Q4 1437, VF 1630: tutte su Quiz/Verifica giusti. DIFETTO BLOCCANTE DI IERI CHIUSO (P2): dopo la VF (27:09) restano ~12 s: «Fine della lezione» 27:19, sigla «Grazie per l'attenzione» con avviso diritti 27:23, intro «Compiti» 27:29, 4 compiti + riga finale (28:32). Nessuna domanda con risposta, nessuna scheda vuota lunga (27:33 è la transizione). P1 chiude con «Fine della prima parte» e avviso diritti. Spiegone P2 con 2 mappe del docente costruite a rami (0:30, 1:00). Mappa P2 15:54 costruita ramo per ramo, legenda BES. Piè di pagina «STORIA III · Pagina N».
+Non verificato: controllo rapido, pause mute, tagli, voce, P1 oltre i campioni.
+Difetti:
+- [MIGLIORIA] P1, 0:38–0:52 (visto fino a 0:52; docente vero a 1:20) — il riquadro del docente è bianco con un segno nero «V» finché non parla (difetto di ieri NON chiuso: il video di P1 non è stato ricaricato).
+- [MIGLIORIA] P2, 0:30 (spiegone, mappa «Come avviene il declino dei poteri universali?») — il nodo in basso copre la scritta del piè di pagina («TORIA III»).
+
+### Storia V · Lez. 5 · La Rivoluzione russa e la nascita dell'URSS · 2 Parti · ESITO: MIGLIORIE
+Verificato: P1 2748 = 2748; P2 2143 = 2143 (entrambe nuove 29/12). Soste P1 Q1–Q4 (705, 1324, 1917, 2635), P2 Q5–Q9 e VF (450 … 2064): tutte sulla scheda Quiz/«Verifica finale» giusta, nessuna risposta. DIFETTO BLOCCANTE DI IERI CHIUSO: la mappa «Come avviene la Rivoluzione di febbraio?» ora è grande e leggibile, legenda BES in alto a destra, costruita ramo per ramo, sia in P1 (21:15–21:30, prima del ripasso) sia nello spiegone di P2 (0:45–1:05, e «Come si svolge la Rivoluzione di ottobre?» a 1:20). P1 finisce con «Per oggi è tutto» e sigla con avviso diritti (45:44–45:47). P2: sigla con diritti (34:33), 4 compiti e riga finale (35:37).
+Non verificato: controllo rapido, pause mute, ripasso finale P2 (la 5ª card tagliata di ieri a 34:03 non rivista), tagli, voce.
+Difetti:
+- [MIGLIORIA] P1 0:25–1:30 e P2 0:25 — copertina «La rivoluzione russa» invece di «La Rivoluzione russa e la nascita dell'URSS» (non chiuso).
+- [MIGLIORIA] P2, 34:38–35:37 — dopo la sigla non c'è l'intro «Compiti» scura con jingle: si passa a una pagina bianca «ORA TOCCA A TE · Compiti» (a 34:38 «Compiti» si sovrappone un attimo a «Grazie»); la riga finale è testo semplice, senza bordo.
+- [MIGLIORIA] P2, 34:23–34:33 — la sigla finale parte come dissolvenza dalla scheda «Verifica finale» (titolo e avviso diritti insieme): c'è, ma senza «Fine della lezione» a sé.
+
+### Storia V · Lez. 6 · Il primo dopoguerra (1919-1925) · 1 Parte · ESITO: MIGLIORIE
+Verificato: 3121 = CFG 3121 (nuovo 29/12). Soste Q1–Q8 e VF (769 … 3026) tutte su Quiz/«Verifica finale · Il primo dopoguerra (1919-1925)», nessuna risposta. DIFETTO BLOCCANTE DI IERI CHIUSO: testo delle slide ora grande (card di 3–4 righe, 2 card per slide, non più 4); glossario non più minuscolo (non campionato, slide viste a 5:46, 11:33, 17:20, 23:07, 28:53, 46:14 leggibili). Compiti: intro «Fine della lezione · Compiti» a 3035, 4 compiti uno alla volta con bordo giallo e riga «Per finire · Svolgi i compiti…» (3115).
+Non verificato: controllo rapido, pause mute sulle mappe, schermata ferma 3,8 min di ieri, tagli, voce.
+Difetti:
+- [MIGLIORIA] P1 0:25–1:30 — copertina «Il primo dopoguerra» senza «(1919-1925)» (la scheda VF lo ha).
+- [MIGLIORIA] P1, 50:25–50:35 — manca la sigla finale con «Grazie per l'attenzione» e avviso diritti: dalla VF (3025) si va in 10 s alla scheda «Compiti» (3035) e poi a pagine compiti su fondo bianco.
+- [MIGLIORIA] P1, 5:46–46:14 — nessun approfondimento animato campionato (solo pillole di ripasso); le carte d'Europa (11:33, 17:20) hanno scritte piccole.
+
+### Storia V · Lez. 7 · Gli Stati Uniti dal boom economico al New Deal · 1 Parte · ESITO: BLOCCANTE
+Verificato: 3197 = CFG 3197,4 (video del 6/12, non ricaricato; Vimeo modificato 29/12). Soste Q1–Q5 e VF (821 … 3105) su Quiz/«Verifica finale · Dal boom economico al New Deal», nessuna risposta. Sigla finale con diritti ora presente (3124); «Per oggi è tutto» 3114. Compiti 4 uguali a CT.ap.
+Difetti:
+- [BLOCCANTE, da confermare, NON chiuso] P1, 27:40–28:10 — la mappa «Qual è la situazione economica e sociale degli Stati Uniti dopo la guerra?» (centro «I ruggenti anni Venti»: crescita economica, cambiamenti nel costume, fenomeni negativi) compare dopo l'argomento 3 («Isolazionismo, razzismo e proibizionismo») e prima del suo schema di ripasso (28:16) e del quiz Q3 (28:47). È costruita ramo per ramo, leggibile, ma il centro è l'argomento 1. Il terzo ramo («fenomeni negativi: diffidenza verso immigrati e paura dei comunisti») tocca l'argomento 3: la master decide se è una mappa unica del docente messa lì apposta o una mappa nell'argomento sbagliato. Ieri stesso punto.
+- [MIGLIORIA] P1, 52:12–53:16 — nessuna intro «Compiti» scura con jingle: dopo la sigla si va a pagine bianche con 2 compiti per schermata; manca la riga finale «Svolgi i compiti qui sotto e premi Consegna…» (nei fotogrammi 3194 e 3196 si vede solo il compito 4).
+- [MIGLIORIA] P1, tutte le slide — piè di pagina «STORIA» senza «V» (le schede blu hanno «STORIA V»).
+- [MIGLIORIA] P1 0:25 — copertina «GLI STATI UNITI: DAL BOOM ECONOMICO AL NEW DEAL» in maiuscolo con due punti, non il titolo esatto.
+Non verificato: controllo rapido, pause mute, approfondimenti degli argomenti 2 e 3, tagli, voce.
+
+### Storia V · Lez. 9 · L'Italia del regime fascista · 2 Parti · ESITO: MIGLIORIE
+Verificato: P1 2534 = CFG 2533,6 (video del 6/12, non ricaricato); P2 2980 = CFG 2980 (nuovo 29/12). Soste P1 Q1–Q5 (449 … 2462), P2 Q6–Q10 e VF (567 … 2902): tutte su Quiz/«Verifica finale» giusta. DIFETTO BLOCCANTE DI IERI CHIUSO (P2): dopo la VF (48:21) non ci sono più i 92 s di domande mute. Ora: sigla «Grazie per l'attenzione» con diritti a 48:25, «Esercizio 1…4» uno alla volta, riga «Consegna» (49:34). Spiegone P2 con le 2 mappe e immagini. P1 chiude con «A presto», «Grazie per l'attenzione» e avviso diritti (42:11).
+Non verificato: controllo rapido, pause mute 5 s sulle mappe, glossario in P2 (non visto nei campioni), schermate con una card ferma 74–115 s di P2, tagli, voce.
+Difetti:
+- [MIGLIORIA] P1 18:32–18:56 e P2 1:00 (spiegone) — le due mappe del docente hanno il titolo-domanda tagliato a sinistra («…tituita la dittatura fascista?») e sono spinte in alto (legenda e titolo sul bordo): testo tagliato.
+- [MIGLIORIA] P2, 11:02 — la nota delle sigle («INFPS = … · INPS = …») va a capo e «Sociale» tocca il piè di pagina (difetto di ieri non chiuso).
+- [MIGLIORIA] P2, 48:25–48:35 — manca l'intro «Compiti» di 3,5 s con jingle: dalla sigla si va direttamente a «Esercizio 1».
+
+### Storia V · Lez. 18 · L'Italia repubblicana · 2 Parti · ESITO: MIGLIORIE
+Verificato: P1 2643 = 2643; P2 2933 = 2933 (nuovi 29/12). Soste P1 Q1–Q3 (1052, 2398, 2564) e P2 Q4–Q6, VF (1116, 1873, 2726, 2812): tutte su Quiz/«Verifica finale». DIFETTO BLOCCANTE DI IERI CHIUSO (P1 e P2): non compaiono più le slide «Risposta corretta · D / Perché» né le domande; la VF dura 8 s e va in sigla «Grazie per l'attenzione» con avviso diritti (2816–2818) e intro «COMPITI · Esercitazione» (2820); poi 4 compiti e riga «Svolgi i compiti…» (2927). Compiti = CT.ap (4). Spiegone P2 con immagini e mappe (2:00–2:30 verificato). P1: glossario 44:33, riepilogo finale 43:28 (a 2568–2637 s).
+Non verificato: controllo rapido, pause mute, fine di P1 (ultimi 6 s: ripasso finale fino a 2637, nessuna sigla/«Fine della prima parte» vista), mappa «Come nasce la Repubblica italiana?» (40:48 di ieri), tagli, voce.
+Difetti:
+- [MIGLIORIA] P1 e P2, slide — piè di pagina «STORIA» senza «V» (le schede blu hanno «STORIA V»); pagina fino a 112 (non chiuso).
+- [MIGLIORIA] P1, ultimi secondi 2637–2643 — dopo il riepilogo finale non si vede «Fine della prima parte»/sigla (da confermare).
+- [MIGLIORIA] P2, 5:25 — nell'argomento 4 la cartina del confine orientale ha didascalie illeggibili (come ieri).
+
+### Storia V · Lez. 21 · Il mondo dal 2001 ad oggi · 2 Parti · ESITO: OK
+Verificato: P1 2583 = CFG 2582,8 (video del 7/12, non ricaricato); P2 2948 = 2948 (nuovo 29/12). Soste P1 Q1–Q3 (989, 1491, 2479), P2 Q4–Q7 e VF (925 … 2846): tutte su Quiz/Verifica giusta. DIFETTO BLOCCANTE DI IERI CHIUSO (P2): dopo la VF (47:25) non c'è più il blocco di 4–5 min con risposta evidenziata: 47:35 «Fine della lezione», 47:42–47:46 sigla «Grazie per l'attenzione» con avviso diritti, 47:50 intro «Compiti» (stessa durata ~3,5 s), 4 compiti uno alla volta e riga finale (48:53). P1 chiude con «Fine della prima parte» e avviso diritti (42:56). Spiegone P2 con foto e mappa leggibile. Compiti = CT.ap (4). Copertina senza riquadro, docente a ~0:50. Piè di pagina «STORIA V · Pagina N».
+Non verificato: controllo rapido, pause mute, schede quiz ferme ~70 s di P1 (41:19→42:27: restano 4 s di scheda dopo la sosta, poi «Fine»: sembra risolto ma non misurato), tagli, voce.
+Difetti: nessuno bloccante. Nota: a 19:02–19:10 di P1 una foto entra sulla card (transizione, non difetto).
+
+## Conteggio G8 (8 lezioni): OK 2 (Storia III lez. 4, Storia V lez. 21) · MIGLIORIE 5 (III lez. 9, V lez. 5, 6, 9, 18) · BLOCCANTE 1 (Storia V lez. 7).
+Bloccante: Storia V lez. 7, P1 27:40–28:10 — mappa dell'argomento 1 («I ruggenti anni Venti») dopo l'argomento 3 e prima del suo quiz (da confermare dalla master: potrebbe essere la mappa unica del docente).
