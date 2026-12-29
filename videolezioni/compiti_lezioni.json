@@ -1032,126 +1032,66 @@
   "materia": "Lezione in preparazione",
   "titolo": "Preparazione parte I",
   "esercizi": [
-   {
-    "testo": "Qual è la classificazione generale delle fibre tessili secondo il Regolamento UE n. 1007/2011, e in quali grandi categorie si suddividono le fibre naturali e le fibre chimiche (man-made)?"
-   },
-   {
-    "testo": "Quali sono le principali proprietà fisico-meccaniche, fisiologiche e morfologiche che caratterizzano le fibre tessili, e in che modo l'igroscopicità e la tenacità influenzano la qualità e l'uso finale del manufatto?"
-   },
-   {
-    "testo": "Come si articola la classificazione commerciale della lana in base alle razze degli ovini (Merino, incrociate e indigene), e quali sono le caratteristiche che determinano il pregio e la finezza della fibra (es. il Bradford System)?"
-   },
-   {
-    "testo": "Quali sono i trattamenti chimici e meccanici a cui può essere sottoposta la lana (tra cui la follatura, la garzatura e il trattamento superwash o ZIRPRO), e quali effetti producono sulla fibra?"
-   },
-   {
-    "testo": "Qual è l'origine biologica della seta, come si svolge il processo produttivo (dalla bachicoltura alla trattura) e quali differenze sussistono tra i vari gradi di lavaggio (seta cruda, mezza cotta e cotta)?"
-   }
+   "Qual è la classificazione generale delle fibre tessili secondo il Regolamento UE n. 1007/2011, e in quali grandi categorie si suddividono le fibre naturali e le fibre chimiche (man-made)?",
+   "Quali sono le principali proprietà fisico-meccaniche, fisiologiche e morfologiche che caratterizzano le fibre tessili, e in che modo l'igroscopicità e la tenacità influenzano la qualità e l'uso finale del manufatto?",
+   "Come si articola la classificazione commerciale della lana in base alle razze degli ovini (Merino, incrociate e indigene), e quali sono le caratteristiche che determinano il pregio e la finezza della fibra (es. il Bradford System)?",
+   "Quali sono i trattamenti chimici e meccanici a cui può essere sottoposta la lana (tra cui la follatura, la garzatura e il trattamento superwash o ZIRPRO), e quali effetti producono sulla fibra?",
+   "Qual è l'origine biologica della seta, come si svolge il processo produttivo (dalla bachicoltura alla trattura) e quali differenze sussistono tra i vari gradi di lavaggio (seta cruda, mezza cotta e cotta)?"
   ]
  },
  "moda-tecnologie-III-lez04": {
   "materia": "Lezione in preparazione",
   "titolo": "Tessitura parte I",
   "esercizi": [
-   {
-    "testo": "Quali sono le differenze strutturali fondamentali tra i tessuti a navetta (trama e catena) e quelli a maglia, e perché i moderni progressi tecnologici stanno favorendo la diffusione della maglieria rispetto ai tessuti ortogonali?"
-   },
-   {
-    "testo": "Quali sono gli elementi chiave che caratterizzano i tessuti a navetta (verso, cimose, altezza e riconoscimento del dritto e del rovescio), e perché è importante prestare particolare attenzione alla tensione delle cimose e all'orientamento del verso?"
-   },
-   {
-    "testo": "In che cosa consiste la tecnica della scampionatura e come viene rappresentato graficamente l'intreccio base attraverso la messa in carta e il rapporto d'armatura?"
-   },
-   {
-    "testo": "Quali caratteristiche strutturali e geometriche definiscono le tre armature fondamentali (tela, saia e raso), e quali derivate o varianti principali si sviluppano a partire da esse?"
-   },
-   {
-    "testo": "Come si differenziano le macchine per maglieria tra la produzione in trama (rettilinee e circolari, monofrontura o bifrontura) e quella in catena (telai Raschel e crochet), e cosa si intende per \"finezza macchina\"?"
-   }
+   "Quali sono le differenze strutturali fondamentali tra i tessuti a navetta (trama e catena) e quelli a maglia, e perché i moderni progressi tecnologici stanno favorendo la diffusione della maglieria rispetto ai tessuti ortogonali?",
+   "Quali sono gli elementi chiave che caratterizzano i tessuti a navetta (verso, cimose, altezza e riconoscimento del dritto e del rovescio), e perché è importante prestare particolare attenzione alla tensione delle cimose e all'orientamento del verso?",
+   "In che cosa consiste la tecnica della scampionatura e come viene rappresentato graficamente l'intreccio base attraverso la messa in carta e il rapporto d'armatura?",
+   "Quali caratteristiche strutturali e geometriche definiscono le tre armature fondamentali (tela, saia e raso), e quali derivate o varianti principali si sviluppano a partire da esse?",
+   "Come si differenziano le macchine per maglieria tra la produzione in trama (rettilinee e circolari, monofrontura o bifrontura) e quella in catena (telai Raschel e crochet), e cosa si intende per \"finezza macchina\"?"
   ]
  },
  "moda-tecnologie-III-lez05": {
   "materia": "Lezione in preparazione",
   "titolo": "Tessitura parte II",
   "esercizi": [
-   {
-    "testo": "Quali sono le tecnologie alternative alla tessitura tradizionale e alla maglieria descritte nel documento, e in che cosa differiscono la produzione dei tessuti a treccia, dei tessuti a rete e dei non tessuti (come i feltri e i TNT)?"
-   },
-   {
-    "testo": "In che modo si ottengono i tessuti accoppiati (distinguendo tra doubleface, imbottiti, laminati e scoppiati), e quali problematiche di lavaggio e manutenzione possono presentare?"
-   },
-   {
-    "testo": "Quali principali verifiche e controlli di laboratorio (come la riduzione di ordito e trama, lo scarto angolare, il peso e la stabilità dimensionale) vengono eseguiti per valutare la qualità dei tessuti prima della confezione?"
-   },
-   {
-    "testo": "Quali requisiti normativi stabilisce il D. Lgs. 81/2008 in merito al microclima (temperatura e umidità) e all'illuminazione nei reparti di tessitura per prevenire la sindrome dell'edificio malato e tutelare la vista degli operatori?"
-   },
-   {
-    "testo": "Quali limiti massimi di esposizione al rumore prevede la normativa di sicurezza per gli ambienti industriali tessili, e quali dispositivi di protezione individuale (DPI) e misure preventive antincendio devono essere adottati?"
-   }
+   "Quali sono le tecnologie alternative alla tessitura tradizionale e alla maglieria descritte nel documento, e in che cosa differiscono la produzione dei tessuti a treccia, dei tessuti a rete e dei non tessuti (come i feltri e i TNT)?",
+   "In che modo si ottengono i tessuti accoppiati (distinguendo tra doubleface, imbottiti, laminati e scoppiati), e quali problematiche di lavaggio e manutenzione possono presentare?",
+   "Quali principali verifiche e controlli di laboratorio (come la riduzione di ordito e trama, lo scarto angolare, il peso e la stabilità dimensionale) vengono eseguiti per valutare la qualità dei tessuti prima della confezione?",
+   "Quali requisiti normativi stabilisce il D. Lgs. 81/2008 in merito al microclima (temperatura e umidità) e all'illuminazione nei reparti di tessitura per prevenire la sindrome dell'edificio malato e tutelare la vista degli operatori?",
+   "Quali limiti massimi di esposizione al rumore prevede la normativa di sicurezza per gli ambienti industriali tessili, e quali dispositivi di protezione individuale (DPI) e misure preventive antincendio devono essere adottati?"
   ]
  },
  "moda-tecnologie-III-lez06": {
   "materia": "Lezione in preparazione",
   "titolo": "Nobilitazione parte I",
   "esercizi": [
-   {
-    "testo": "Qual è la funzione fondamentale dei trattamenti preliminari (come la purga, il candeggio, la mercerizzazione e il bruciapelo) e quali categorie di prodotti ausiliari vengono impiegate per agevolare questi processi industriali?"
-   },
-   {
-    "testo": "In quali differenti stadi del ciclo di produzione tessile è possibile eseguire la tintura (dalla fibra alla pezza e al capo finito), e quali vantaggi specifici presenta ciascuna opzione?"
-   },
-   {
-    "testo": "Come si differenziano i coloranti naturali da quelli sintetici in termini di impatto ambientale, costi e prestazioni, e quali principali classi chimiche di coloranti si applicano alle diverse fibre?"
-   },
-   {
-    "testo": "Quali sono i tre principali metodi di applicazione della stampa tessile (stampa diretta, a corrosione e a riserva), e in cosa consistono le lavorazioni speciali come la stampa devoré e quella in quadricromia?"
-   },
-   {
-    "testo": "Quali differenze tecnologiche e operative intercorrono tra la stampa artigianale, la stampa a quadro (serigrafica) e la stampa a cilindro cavo (rotativa), e quali vantaggi e limiti caratterizzano l'introduzione della stampa digitale?"
-   }
+   "Qual è la funzione fondamentale dei trattamenti preliminari (come la purga, il candeggio, la mercerizzazione e il bruciapelo) e quali categorie di prodotti ausiliari vengono impiegate per agevolare questi processi industriali?",
+   "In quali differenti stadi del ciclo di produzione tessile è possibile eseguire la tintura (dalla fibra alla pezza e al capo finito), e quali vantaggi specifici presenta ciascuna opzione?",
+   "Come si differenziano i coloranti naturali da quelli sintetici in termini di impatto ambientale, costi e prestazioni, e quali principali classi chimiche di coloranti si applicano alle diverse fibre?",
+   "Quali sono i tre principali metodi di applicazione della stampa tessile (stampa diretta, a corrosione e a riserva), e in cosa consistono le lavorazioni speciali come la stampa devoré e quella in quadricromia?",
+   "Quali differenze tecnologiche e operative intercorrono tra la stampa artigianale, la stampa a quadro (serigrafica) e la stampa a cilindro cavo (rotativa), e quali vantaggi e limiti caratterizzano l'introduzione della stampa digitale?"
   ]
  },
  "moda-tecnologie-III-lez07": {
   "materia": "Lezione in preparazione",
   "titolo": "Nobilitazione parte II",
   "esercizi": [
-   {
-    "testo": "Quali sono le principali differenze operative e gestionali tra i sistemi di macchine discontinui, continui e semicontinui impiegati nei processi di nobilitazione tessile?"
-   },
-   {
-    "testo": "In che cosa consistono trattamenti chimico-fisici come il carbonissaggio, la mercerizzazione e la calandratura, e quali effetti specifici producono sulle fibre e sui tessuti?"
-   },
-   {
-    "testo": "Quali tipologie di nobilitazioni funzionali vengono impiegate per migliorare l'uso del prodotto (come i trattamenti antimuffa, antitarme, antipiega e l'antiscorrimento)?"
-   },
-   {
-    "testo": "Con quali metodologie e strumenti di laboratorio (come la scala dei grigi, la scala dei blu, il crock-meter e il linitest) vengono verificate la solidità del colore al lavaggio, alla luce e allo sfregamento?"
-   },
-   {
-    "testo": "Quali gravi rischi per la salute e la sicurezza degli operatori sono associati ai processi industriali di tintura e finissaggio (dall'esposizione a sostanze tossiche come la formaldeide o le ammine aromatiche alle problematiche legate al microclima e al rumore)?"
-   }
+   "Quali sono le principali differenze operative e gestionali tra i sistemi di macchine discontinui, continui e semicontinui impiegati nei processi di nobilitazione tessile?",
+   "In che cosa consistono trattamenti chimico-fisici come il carbonissaggio, la mercerizzazione e la calandratura, e quali effetti specifici producono sulle fibre e sui tessuti?",
+   "Quali tipologie di nobilitazioni funzionali vengono impiegate per migliorare l'uso del prodotto (come i trattamenti antimuffa, antitarme, antipiega e l'antiscorrimento)?",
+   "Con quali metodologie e strumenti di laboratorio (come la scala dei grigi, la scala dei blu, il crock-meter e il linitest) vengono verificate la solidità del colore al lavaggio, alla luce e allo sfregamento?",
+   "Quali gravi rischi per la salute e la sicurezza degli operatori sono associati ai processi industriali di tintura e finissaggio (dall'esposizione a sostanze tossiche come la formaldeide o le ammine aromatiche alle problematiche legate al microclima e al rumore)?"
   ]
  },
  "moda-tecnologie-III-lez08": {
   "materia": "Lezione in preparazione",
   "titolo": "Tessuti",
   "esercizi": [
-   {
-    "testo": "Quali sono i principali metodi e criteri di denominazione utilizzati nell'industria tessile per classificare un tessuto (oltre al nome della fibra), e perché nell'ordinazione industriale si preferisce l'uso di codici numerici o nomi di fantasia rispetto alla terminologia descrittiva tradizionale?"
-   },
-   {
-    "testo": "Come si definiscono i \"tessuti con effetti minuti\" (tipici della drapperia e della camiceria maschile) e quali caratteristiche strutturali e cromatiche distinguono il fil à fil, la grisaglia e l'occhio di pernice?"
-   },
-   {
-    "testo": "In che modo si differenziano le tipologie di tessuti rigati e scozzesi (come il bastoncino, il gessato, il vichy e il principe di Galles) in base alla tecnica di realizzazione, alla larghezza delle righe o dei quadri e alla loro tradizione d'uso?"
-   },
-   {
-    "testo": "Quali caratteristiche estetiche e strutturali definiscono i tessuti a pelo (come il velluto, il fustagno e la flanella), e quali differenze tecniche esistono tra un velluto riccio, un velluto rasato e un velluto a coste?"
-   },
-   {
-    "testo": "Come vengono classificati i tessuti leggeri (caratterizzati da un peso inferiore a 100 g/m² e diversi gradi di trasparenza) e quali peculiarità distinguono l'organza, il velo, la batista e la mussola?"
-   }
+   "Quali sono i principali metodi e criteri di denominazione utilizzati nell'industria tessile per classificare un tessuto (oltre al nome della fibra), e perché nell'ordinazione industriale si preferisce l'uso di codici numerici o nomi di fantasia rispetto alla terminologia descrittiva tradizionale?",
+   "Come si definiscono i \"tessuti con effetti minuti\" (tipici della drapperia e della camiceria maschile) e quali caratteristiche strutturali e cromatiche distinguono il fil à fil, la grisaglia e l'occhio di pernice?",
+   "In che modo si differenziano le tipologie di tessuti rigati e scozzesi (come il bastoncino, il gessato, il vichy e il principe di Galles) in base alla tecnica di realizzazione, alla larghezza delle righe o dei quadri e alla loro tradizione d'uso?",
+   "Quali caratteristiche estetiche e strutturali definiscono i tessuti a pelo (come il velluto, il fustagno e la flanella), e quali differenze tecniche esistono tra un velluto riccio, un velluto rasato e un velluto a coste?",
+   "Come vengono classificati i tessuti leggeri (caratterizzati da un peso inferiore a 100 g/m² e diversi gradi di trasparenza) e quali peculiarità distinguono l'organza, il velo, la batista e la mussola?"
   ]
  },
  "psicologia-I-II-lez01": {
@@ -2018,369 +1958,195 @@
   "materia": "Scienza e cultura dell’alimentazione",
   "titolo": "Il mondo vegetale",
   "esercizi": [
-   {
-    "testo": "Qual è il processo biologico fondamentale comune a tutte le piante verdi (organismi autotrofi) per la produzione autonoma del proprio nutrimento, e in che modo si classificano gli ortaggi in base alla parte della pianta consumata?"
-   },
-   {
-    "testo": "In che modo si suddividono gli ortaggi in base al grado di lavorazione industriale prima della vendita (dalle categorie della I gamma fino alla V gamma)?"
-   },
-   {
-    "testo": "Come si classifica la frutta dal punto di vista botanico (tra veri frutti, falsi frutti, frutti secchi e carnosi) e in base alla sua composizione prevalente (acidula, zuccherina, oleosa o amidacea)?"
-   },
-   {
-    "testo": "Quali sono le principali caratteristiche nutrizionali dei legumi (considerati la \"carne vegetale\" per il loro valore proteico), e perché si consiglia il consumo combinato con i cereali e l'esecuzione dell'ammollo preventivo?"
-   },
-   {
-    "testo": "Quali differenze biologiche e nutrizionali intercorrono tra i funghi (organismi eterotrofi e privi di clorofilla) e le piante verdi, e come si suddividono le erbe aromatiche e le spezie nelle loro funzioni culinarie e salutistiche?"
-   }
+   "Qual è il processo biologico fondamentale comune a tutte le piante verdi (organismi autotrofi) per la produzione autonoma del proprio nutrimento, e in che modo si classificano gli ortaggi in base alla parte della pianta consumata?",
+   "In che modo si suddividono gli ortaggi in base al grado di lavorazione industriale prima della vendita (dalle categorie della I gamma fino alla V gamma)?",
+   "Come si classifica la frutta dal punto di vista botanico (tra veri frutti, falsi frutti, frutti secchi e carnosi) e in base alla sua composizione prevalente (acidula, zuccherina, oleosa o amidacea)?",
+   "Quali sono le principali caratteristiche nutrizionali dei legumi (considerati la \"carne vegetale\" per il loro valore proteico), e perché si consiglia il consumo combinato con i cereali e l'esecuzione dell'ammollo preventivo?",
+   "Quali differenze biologiche e nutrizionali intercorrono tra i funghi (organismi eterotrofi e privi di clorofilla) e le piante verdi, e come si suddividono le erbe aromatiche e le spezie nelle loro funzioni culinarie e salutistiche?"
   ]
  },
  "alb-cucina-III-IV-lez01": {
   "materia": "Lezione in preparazione",
   "titolo": "Le carni",
   "esercizi": [
-   {
-    "testo": "Qual è la classificazione fondamentale delle carni in base al colore della massa muscolare e in che modo questa distinzione influisce sul sistema e sui tempi di cottura?"
-   },
-   {
-    "testo": "Che cos'è la frollatura e quali sono le differenze principali tra la maturazione tradizionale e la tecnica della dry aged meat (frollatura a secco)?"
-   },
-   {
-    "testo": "Come si suddividono i tagli bovini in base alla loro qualità e al tessuto connettivo, e quale legame esiste tra la categoria merceologica e la scelta del metodo di cottura?"
-   },
-   {
-    "testo": "Quali sono le principali frattaglie che compongono il cosiddetto \"quinto quarto\" (distinte tra organi interni e parti esterne) e quali trattamenti preliminari richiedono alcune di esse prima della cottura?"
-   },
-   {
-    "testo": "In cosa consiste la reazione di Maillard e quali sono i principali metodi di cottura delle carni suddivisi nelle tre grandi famiglie?"
-   }
+   "Qual è la classificazione fondamentale delle carni in base al colore della massa muscolare e in che modo questa distinzione influisce sul sistema e sui tempi di cottura?",
+   "Che cos'è la frollatura e quali sono le differenze principali tra la maturazione tradizionale e la tecnica della dry aged meat (frollatura a secco)?",
+   "Come si suddividono i tagli bovini in base alla loro qualità e al tessuto connettivo, e quale legame esiste tra la categoria merceologica e la scelta del metodo di cottura?",
+   "Quali sono le principali frattaglie che compongono il cosiddetto \"quinto quarto\" (distinte tra organi interni e parti esterne) e quali trattamenti preliminari richiedono alcune di esse prima della cottura?",
+   "In cosa consiste la reazione di Maillard e quali sono i principali metodi di cottura delle carni suddivisi nelle tre grandi famiglie?"
   ]
  },
  "alb-cucina-III-IV-lez02": {
   "materia": "Lezione in preparazione",
   "titolo": "Prodotti ittici",
   "esercizi": [
-   {
-    "testo": "Qual è la classificazione fondamentale dei prodotti ittici in base alla specie di appartenenza e come vengono suddivisi i pesci in base al contenuto di grassi nelle loro carni?"
-   },
-   {
-    "testo": "Quali sono le principali caratteristiche organolettiche e visive che un cuoco deve analizzare per riconoscere con sicurezza la freschezza di un pesce intero?"
-   },
-   {
-    "testo": "Quali sono i rischi legati alla presenza del parassita Anisakis nei prodotti ittici e quali trattamenti preventivi (termici o di abbattimento) la legge e la sicurezza alimentare impongono per il consumo sicuro?"
-   },
-   {
-    "testo": "Quali passaggi preliminari e tecniche specifiche si utilizzano per pulire, eviscerare e sfilettare correttamente un pesce affusolato (come il branzino) rispetto a un pesce piatto (come la sogliola)?"
-   },
-   {
-    "testo": "Come si differenziano le tecniche di pulizia e svisceratura per i molluschi cefalopodi (come i calamari) rispetto alla preparazione dei molluschi bivalvi (come cozze e vongole) e dei crostacei?"
-   }
+   "Qual è la classificazione fondamentale dei prodotti ittici in base alla specie di appartenenza e come vengono suddivisi i pesci in base al contenuto di grassi nelle loro carni?",
+   "Quali sono le principali caratteristiche organolettiche e visive che un cuoco deve analizzare per riconoscere con sicurezza la freschezza di un pesce intero?",
+   "Quali sono i rischi legati alla presenza del parassita Anisakis nei prodotti ittici e quali trattamenti preventivi (termici o di abbattimento) la legge e la sicurezza alimentare impongono per il consumo sicuro?",
+   "Quali passaggi preliminari e tecniche specifiche si utilizzano per pulire, eviscerare e sfilettare correttamente un pesce affusolato (come il branzino) rispetto a un pesce piatto (come la sogliola)?",
+   "Come si differenziano le tecniche di pulizia e svisceratura per i molluschi cefalopodi (come i calamari) rispetto alla preparazione dei molluschi bivalvi (come cozze e vongole) e dei crostacei?"
   ]
  },
  "alb-cucina-III-IV-lez03": {
   "materia": "Lezione in preparazione",
   "titolo": "Pasticceria",
   "esercizi": [
-   {
-    "testo": "Quali sono le principali categorie in cui si suddividono gli impasti di base in pasticceria (distinguendo tra impasti montati, friabili, sfogliati e lievitati) e in che cosa differiscono la pasta brisée, la pasta sablé e la pasta frolla per quanto riguarda l'ordine di lavorazione degli ingredienti?"
-   },
-   {
-    "testo": "Come si differenzia la tecnica di preparazione e cottura della pasta choux rispetto ad altri impasti, e quali prodotti classici (sia dolci che salati) si possono realizzare con questa base?"
-   },
-   {
-    "testo": "Quali sono le fasi principali e i fattori determinanti per la corretta esecuzione del temperaggio del cioccolato, e quali caratteristiche fondamentali garantisce questo processo al prodotto finito?"
-   },
-   {
-    "testo": "In che modo vengono classificate le farine di grano tenero in base al grado d'abburattamento (dalla tipo 00 all'integrale) e come si definisce la \"forza (W)\" della farina in relazione alla sua capacità di resistere alla lievitazione?"
-   },
-   {
-    "testo": "Quali sono i principi fondamentali e le regole etiche che guidano il commercio equo e solidale (Fair Trade) e in che modo l'utilizzo di materie prime certificate può arricchire l'offerta gastronomica e dolciaria?"
-   }
+   "Quali sono le principali categorie in cui si suddividono gli impasti di base in pasticceria (distinguendo tra impasti montati, friabili, sfogliati e lievitati) e in che cosa differiscono la pasta brisée, la pasta sablé e la pasta frolla per quanto riguarda l'ordine di lavorazione degli ingredienti?",
+   "Come si differenzia la tecnica di preparazione e cottura della pasta choux rispetto ad altri impasti, e quali prodotti classici (sia dolci che salati) si possono realizzare con questa base?",
+   "Quali sono le fasi principali e i fattori determinanti per la corretta esecuzione del temperaggio del cioccolato, e quali caratteristiche fondamentali garantisce questo processo al prodotto finito?",
+   "In che modo vengono classificate le farine di grano tenero in base al grado d'abburattamento (dalla tipo 00 all'integrale) e come si definisce la \"forza (W)\" della farina in relazione alla sua capacità di resistere alla lievitazione?",
+   "Quali sono i principi fondamentali e le regole etiche che guidano il commercio equo e solidale (Fair Trade) e in che modo l'utilizzo di materie prime certificate può arricchire l'offerta gastronomica e dolciaria?"
   ]
  },
  "alb-cucina-III-IV-lez04": {
   "materia": "Lezione in preparazione",
   "titolo": "Gastronomia internazionale",
   "esercizi": [
-   {
-    "testo": "Quali sono le principali macroaree in cui viene suddiviso il continente europeo dal punto di vista gastronomico e quali caratteristiche contraddistinguono l'area Iberico-Atlantica rispetto all'area Mediterranea?"
-   },
-   {
-    "testo": "Quali sono gli ingredienti e i piatti simbolo della cucina spagnola (con particolare riferimento al ruolo delle tapas, della paella e del jamón ibérico) e di quella portoghese (dove il bacalhau è l'ingrediente principe)?"
-   },
-   {
-    "testo": "In che modo la cucina cinese e la cucina giapponese si differenziano nella filosofia e nella manipolazione delle materie prime (tra l'uso del wok e la classificazione Yin-Yang da un lato, e il rispetto della naturalità del Washoku e del sushi dall'altro)?"
-   },
-   {
-    "testo": "Quali sono le caratteristiche principali della cucina nordamericana (compresa la cucina creola, cajun e tex-mex) e quali prodotti autoctoni o piatti iconici ne definiscono l'identità?"
-   },
-   {
-    "testo": "Quali fattori storici e geografici accomunano la gastronomia dell'area Latino-Americana (dal Messico al Brasile e all'Argentina), e quali sono i piatti e gli ingredienti cardine di questa tradizione?"
-   }
+   "Quali sono le principali macroaree in cui viene suddiviso il continente europeo dal punto di vista gastronomico e quali caratteristiche contraddistinguono l'area Iberico-Atlantica rispetto all'area Mediterranea?",
+   "Quali sono gli ingredienti e i piatti simbolo della cucina spagnola (con particolare riferimento al ruolo delle tapas, della paella e del jamón ibérico) e di quella portoghese (dove il bacalhau è l'ingrediente principe)?",
+   "In che modo la cucina cinese e la cucina giapponese si differenziano nella filosofia e nella manipolazione delle materie prime (tra l'uso del wok e la classificazione Yin-Yang da un lato, e il rispetto della naturalità del Washoku e del sushi dall'altro)?",
+   "Quali sono le caratteristiche principali della cucina nordamericana (compresa la cucina creola, cajun e tex-mex) e quali prodotti autoctoni o piatti iconici ne definiscono l'identità?",
+   "Quali fattori storici e geografici accomunano la gastronomia dell'area Latino-Americana (dal Messico al Brasile e all'Argentina), e quali sono i piatti e gli ingredienti cardine di questa tradizione?"
   ]
  },
  "alb-cucina-III-IV-lez05": {
   "materia": "Lezione in preparazione",
   "titolo": "Made in Italy",
   "esercizi": [
-   {
-    "testo": "Quali fattori storici, politici, geografici e climatici hanno determinato la ricca frammentazione dell'identità gastronomica italiana in identità regionali e locali, anziché in un unico modello nazionale?"
-   },
-   {
-    "testo": "In che modo la Costituzione italiana (Articolo 9) e i marchi di qualità dell'Unione Europea (DOP, IGP e STG) tutelano il patrimonio enogastronomico del Made in Italy?"
-   },
-   {
-    "testo": "Cos'è il fenomeno dell' Italian sounding e quali strategie vengono adottate per contrastare questa pratica ingannevole e proteggere l'economia della filiera agroalimentare italiana?"
-   },
-   {
-    "testo": "Quali sono le principali peculiarità gastronomiche, i prodotti tipici e le specialità tradizionali che caratterizzano le regioni dell'arco alpino e del Nord Italia (come Valle d'Aosta, Piemonte, Liguria e Lombardia)?"
-   },
-   {
-    "testo": "In che modo le regioni del Sud Italia e le grandi isole (Campania, Puglia, Sicilia e Sardegna) esprimono la propria identità culinaria attraverso prodotti iconici, eredità storiche e tradizioni agroalimentari?"
-   }
+   "Quali fattori storici, politici, geografici e climatici hanno determinato la ricca frammentazione dell'identità gastronomica italiana in identità regionali e locali, anziché in un unico modello nazionale?",
+   "In che modo la Costituzione italiana (Articolo 9) e i marchi di qualità dell'Unione Europea (DOP, IGP e STG) tutelano il patrimonio enogastronomico del Made in Italy?",
+   "Cos'è il fenomeno dell' Italian sounding e quali strategie vengono adottate per contrastare questa pratica ingannevole e proteggere l'economia della filiera agroalimentare italiana?",
+   "Quali sono le principali peculiarità gastronomiche, i prodotti tipici e le specialità tradizionali che caratterizzano le regioni dell'arco alpino e del Nord Italia (come Valle d'Aosta, Piemonte, Liguria e Lombardia)?",
+   "In che modo le regioni del Sud Italia e le grandi isole (Campania, Puglia, Sicilia e Sardegna) esprimono la propria identità culinaria attraverso prodotti iconici, eredità storiche e tradizioni agroalimentari?"
   ]
  },
  "alb-cucina-III-IV-lez06": {
   "materia": "Lezione in preparazione",
   "titolo": "Qualità",
   "esercizi": [
-   {
-    "testo": "Quali sono le differenze tra le cinque gamme alimentari basate sul grado di lavorazione e conservazione, e quali vantaggi operativi offrono i prodotti ready to eat nella ristorazione?"
-   },
-   {
-    "testo": "Come si definisce la qualità legale nel settore alimentare e in che modo il fenomeno delle agromafie e dell'agropirateria minacciano la sicurezza e il patrimonio enogastronomico?"
-   },
-   {
-    "testo": "Quali sono le indicazioni obbligatorie che devono essere riportate in etichetta secondo il regolamento UE n. 1169/2011, e come la normativa tutela i soggetti affetti da allergie o intolleranze (inclusa la celiachia)?"
-   },
-   {
-    "testo": "Cosa si intende per \"tipicità\" di un alimento o di una ricetta, e quali sono i principali marchi di qualità e riconoscimento (come DOP, IGP, STG, PAT e DE.CO.) istituiti per proteggere queste eccellenze?"
-   },
-   {
-    "testo": "Quali sono le cinque fasi preliminari e i sette principi fondamentali su cui si basa l'applicazione del sistema di autocontrollo HACCP all'interno di un'azienda alimentare o di ristorazione?"
-   }
+   "Quali sono le differenze tra le cinque gamme alimentari basate sul grado di lavorazione e conservazione, e quali vantaggi operativi offrono i prodotti ready to eat nella ristorazione?",
+   "Come si definisce la qualità legale nel settore alimentare e in che modo il fenomeno delle agromafie e dell'agropirateria minacciano la sicurezza e il patrimonio enogastronomico?",
+   "Quali sono le indicazioni obbligatorie che devono essere riportate in etichetta secondo il regolamento UE n. 1169/2011, e come la normativa tutela i soggetti affetti da allergie o intolleranze (inclusa la celiachia)?",
+   "Cosa si intende per \"tipicità\" di un alimento o di una ricetta, e quali sono i principali marchi di qualità e riconoscimento (come DOP, IGP, STG, PAT e DE.CO.) istituiti per proteggere queste eccellenze?",
+   "Quali sono le cinque fasi preliminari e i sette principi fondamentali su cui si basa l'applicazione del sistema di autocontrollo HACCP all'interno di un'azienda alimentare o di ristorazione?"
   ]
  },
  "alb-cucina-III-IV-lez07": {
   "materia": "Lezione in preparazione",
   "titolo": "Offerta gastronomica",
   "esercizi": [
-   {
-    "testo": "Quali sono le principali macro-categorie in cui si suddividono le tipologie di cucina e gli stili alimentari nella società contemporanea (dalle cucine tradizionali alle cucine scientifiche, globali ed etiche)?"
-   },
-   {
-    "testo": "In che modo si differenziano la cucina classica, la cucina moderna (ispirata dalla nouvelle cuisine) e la cucina rivisitata rispetto ai metodi di preparazione e all'apporto calorico?"
-   },
-   {
-    "testo": "Quali sono le caratteristiche principali della cucina scientifica e sperimentale (distinguendo tra cucina destrutturata e cucina molecolare o modernista), e quali attrezzature o tecniche innovative impiegano?"
-   },
-   {
-    "testo": "Quali sono le principali tipologie di diete vegetariane (come la latto-ovo-vegetariana, la vegana e la crudista) e su quali principi filosofici e nutrizionali si fonda la cucina macrobiotica?"
-   },
-   {
-    "testo": "In che modo la legge n. 166/2016 e le strategie di pianificazione, conservazione e rigenero degli alimenti contribuiscono concretamente alla lotta contro lo spreco alimentare in ambito domestico e professionale?"
-   }
+   "Quali sono le principali macro-categorie in cui si suddividono le tipologie di cucina e gli stili alimentari nella società contemporanea (dalle cucine tradizionali alle cucine scientifiche, globali ed etiche)?",
+   "In che modo si differenziano la cucina classica, la cucina moderna (ispirata dalla nouvelle cuisine) e la cucina rivisitata rispetto ai metodi di preparazione e all'apporto calorico?",
+   "Quali sono le caratteristiche principali della cucina scientifica e sperimentale (distinguendo tra cucina destrutturata e cucina molecolare o modernista), e quali attrezzature o tecniche innovative impiegano?",
+   "Quali sono le principali tipologie di diete vegetariane (come la latto-ovo-vegetariana, la vegana e la crudista) e su quali principi filosofici e nutrizionali si fonda la cucina macrobiotica?",
+   "In che modo la legge n. 166/2016 e le strategie di pianificazione, conservazione e rigenero degli alimenti contribuiscono concretamente alla lotta contro lo spreco alimentare in ambito domestico e professionale?"
   ]
  },
  "alb-cucina-III-IV-lez08": {
   "materia": "Lezione in preparazione",
   "titolo": "Menù",
   "esercizi": [
-   {
-    "testo": "Quali sono le funzioni fondamentali che il menu riveste all'interno di un'azienda di ristorazione (da strumento di comunicazione e vendita a contratto giuridico), e come si suddividono le principali tipologie di carte offerte alla clientela?"
-   },
-   {
-    "testo": "In che modo si differenziano il menu à la grande carte, il menu à la carte, il menu del giorno e il menu degustazione, e quali vantaggi operativi offrono nella gestione della brigata di cucina?"
-   },
-   {
-    "testo": "Quali sono i fattori strategici ed economici (come l'analisi delle aree calde di consultazione del foglio) da considerare nella progettazione grafica e psicologica del menu per ottimizzare le vendite e i profitti?"
-   },
-   {
-    "testo": "Quali regole stilistiche e grammaticali rigorose devono essere rispettate nella stesura testuale delle pietanze (riguardo a maiuscole, articoli, preposizioni e specificità) per garantire professionalità e chiarezza?"
-   },
-   {
-    "testo": "Quali esigenze specifiche legate a disabilità, bambini o regimi dietetici (come intolleranze e allergie) devono essere gestite dalla struttura ristorativa per assicurare un'accoglienza inclusiva e sicura?"
-   }
+   "Quali sono le funzioni fondamentali che il menu riveste all'interno di un'azienda di ristorazione (da strumento di comunicazione e vendita a contratto giuridico), e come si suddividono le principali tipologie di carte offerte alla clientela?",
+   "In che modo si differenziano il menu à la grande carte, il menu à la carte, il menu del giorno e il menu degustazione, e quali vantaggi operativi offrono nella gestione della brigata di cucina?",
+   "Quali sono i fattori strategici ed economici (come l'analisi delle aree calde di consultazione del foglio) da considerare nella progettazione grafica e psicologica del menu per ottimizzare le vendite e i profitti?",
+   "Quali regole stilistiche e grammaticali rigorose devono essere rispettate nella stesura testuale delle pietanze (riguardo a maiuscole, articoli, preposizioni e specificità) per garantire professionalità e chiarezza?",
+   "Quali esigenze specifiche legate a disabilità, bambini o regimi dietetici (come intolleranze e allergie) devono essere gestite dalla struttura ristorativa per assicurare un'accoglienza inclusiva e sicura?"
   ]
  },
  "alb-cucina-III-IV-lez09": {
   "materia": "Lezione in preparazione",
   "titolo": "La ristorazione",
   "esercizi": [
-   {
-    "testo": "Qual è la classificazione fondamentale dei pubblici esercizi in Italia secondo la legge 287/1991, e quali differenze sostanziali intercorrono tra la ristorazione commerciale e la ristorazione collettiva?"
-   },
-   {
-    "testo": "Quali sono i principali sistemi di produzione e distribuzione utilizzati nella ristorazione collettiva (come il legame fresco-caldo, il cook & chill o il cook & freeze), e perché è fondamentale rispettare la catena del caldo e del freddo?"
-   },
-   {
-    "testo": "Come si articolano le diverse tipologie di ristorazione collettiva (dalla ristorazione aziendale e scolastica fino a quella socio-sanitaria e viaggiante), e quali requisiti specifici richiede la gestione delle mense scolastiche o ospedaliere?"
-   },
-   {
-    "testo": "Quali differenze organizzative e gestionali caratterizzano il servizio di catering rispetto al banqueting (distinguendo tra inside e outside banqueting), e quali fasi compongono l'organizzazione tecnica e operativa di un evento?"
-   },
-   {
-    "testo": "Quali sono le regole estetiche e funzionali per l'allestimento di un servizio a buffet (distinguendo tra buffet freddi, caldi o misti e tra le diverse disposizioni dei tavoli come il free-flow o il buffet con posti a sedere), e quali varianti caratterizzano la prima colazione continentale rispetto a quella anglosassone?"
-   }
+   "Qual è la classificazione fondamentale dei pubblici esercizi in Italia secondo la legge 287/1991, e quali differenze sostanziali intercorrono tra la ristorazione commerciale e la ristorazione collettiva?",
+   "Quali sono i principali sistemi di produzione e distribuzione utilizzati nella ristorazione collettiva (come il legame fresco-caldo, il cook & chill o il cook & freeze), e perché è fondamentale rispettare la catena del caldo e del freddo?",
+   "Come si articolano le diverse tipologie di ristorazione collettiva (dalla ristorazione aziendale e scolastica fino a quella socio-sanitaria e viaggiante), e quali requisiti specifici richiede la gestione delle mense scolastiche o ospedaliere?",
+   "Quali differenze organizzative e gestionali caratterizzano il servizio di catering rispetto al banqueting (distinguendo tra inside e outside banqueting), e quali fasi compongono l'organizzazione tecnica e operativa di un evento?",
+   "Quali sono le regole estetiche e funzionali per l'allestimento di un servizio a buffet (distinguendo tra buffet freddi, caldi o misti e tra le diverse disposizioni dei tavoli come il free-flow o il buffet con posti a sedere), e quali varianti caratterizzano la prima colazione continentale rispetto a quella anglosassone?"
   ]
  },
  "alb-cucina-III-IV-lez10": {
   "materia": "Laboratori di servizi enogastronomici – settore cucina",
   "titolo": "Il ristorante",
   "esercizi": [
-   {
-    "testo": "Quali sono i pilastri fondamentali del modello di \"gestione per regole\" e del Total Quality Management, e in cosa consiste il modello delle 6C nella gestione della qualità totale?"
-   },
-   {
-    "testo": "Quali sono le principali criticità e i fattori di rischio legati alla sicurezza e alla salute sul lavoro nel settore ristorativo, e quali obblighi prevede il Testo Unico sulla Sicurezza (D.Lgs. n. 81/2008) per il datore di lavoro?"
-   },
-   {
-    "testo": "In che modo si differenziano i metodi di calcolo del prezzo di vendita (coefficiente fisso e coefficiente variabile) e che cos'è il food cost, quale percentuale media dovrebbe coprire in un bilancio equilibrato?"
-   },
-   {
-    "testo": "Quali sono le differenze operative e organizzative tra i sistemi di produzione e distribuzione della ristorazione moderna come il Cook & serve, il Cook & hold, il Cook & chill e il Cook & freeze?"
-   },
-   {
-    "testo": "In cosa consiste la tecnica della cottura a bassa temperatura (CBT) o cottura sottovuoto, e quali principali vantaggi economici e qualitativi apporta alla gestione della cucina moderna?"
-   }
+   "Quali sono i pilastri fondamentali del modello di \"gestione per regole\" e del Total Quality Management, e in cosa consiste il modello delle 6C nella gestione della qualità totale?",
+   "Quali sono le principali criticità e i fattori di rischio legati alla sicurezza e alla salute sul lavoro nel settore ristorativo, e quali obblighi prevede il Testo Unico sulla Sicurezza (D.Lgs. n. 81/2008) per il datore di lavoro?",
+   "In che modo si differenziano i metodi di calcolo del prezzo di vendita (coefficiente fisso e coefficiente variabile) e che cos'è il food cost, quale percentuale media dovrebbe coprire in un bilancio equilibrato?",
+   "Quali sono le differenze operative e organizzative tra i sistemi di produzione e distribuzione della ristorazione moderna come il Cook & serve, il Cook & hold, il Cook & chill e il Cook & freeze?",
+   "In cosa consiste la tecnica della cottura a bassa temperatura (CBT) o cottura sottovuoto, e quali principali vantaggi economici e qualitativi apporta alla gestione della cucina moderna?"
   ]
  },
  "moda-tecnologie-III-lez02": {
   "materia": "Lezione in preparazione",
   "titolo": "Preparazione parte II",
   "esercizi": [
-   {
-    "testo": "Quali sono le principali parti della pianta da cui si ricavano le fibre naturali di origine vegetale, e quale polimero comune ne costituisce la componente fondamentale?"
-   },
-   {
-    "testo": "In che modo si sviluppa la fibra di cotone all'interno della capsula durante la maturazione, e quali differenze qualitative e industriali esistono tra i linter e i lint?"
-   },
-   {
-    "testo": "Quali passaggi fondamentali comprende il ciclo di lavorazione del lino (dalla raccolta alla stigliatura e pettinatura), e quali sono i fattori che ne determinano il valore commerciale?"
-   },
-   {
-    "testo": "Con quale procedimento chimico e fisico (tramite l'uso di filiere e processi di filatura primaria come la fusione, l'umido o il secco) vengono prodotte le fibre chimiche o man-made, e come si distinguono le fibre artificiali da quelle sintetiche?"
-   },
-   {
-    "testo": "Quali metodologie di analisi diretta e chimica (come l'osservazione al microscopio, il comportamento alla combustione e la dissoluzione con reattivi come l'acetone o la potassa caustica) vengono impiegate nei laboratori tessili per identificare la composizione dei filati?"
-   }
+   "Quali sono le principali parti della pianta da cui si ricavano le fibre naturali di origine vegetale, e quale polimero comune ne costituisce la componente fondamentale?",
+   "In che modo si sviluppa la fibra di cotone all'interno della capsula durante la maturazione, e quali differenze qualitative e industriali esistono tra i linter e i lint?",
+   "Quali passaggi fondamentali comprende il ciclo di lavorazione del lino (dalla raccolta alla stigliatura e pettinatura), e quali sono i fattori che ne determinano il valore commerciale?",
+   "Con quale procedimento chimico e fisico (tramite l'uso di filiere e processi di filatura primaria come la fusione, l'umido o il secco) vengono prodotte le fibre chimiche o man-made, e come si distinguono le fibre artificiali da quelle sintetiche?",
+   "Quali metodologie di analisi diretta e chimica (come l'osservazione al microscopio, il comportamento alla combustione e la dissoluzione con reattivi come l'acetone o la potassa caustica) vengono impiegate nei laboratori tessili per identificare la composizione dei filati?"
   ]
  },
  "moda-tecnologie-III-lez03": {
   "materia": "Lezione in preparazione",
   "titolo": "Filatura",
   "esercizi": [
-   {
-    "testo": "Qual è la differenza fondamentale tra il ciclo di filatura cardata e il ciclo di filatura pettinata, e quali macchinari vengono impiegati per la lavorazione delle fibre corte rispetto a quelle più lunghe?"
-   },
-   {
-    "testo": "Come si differenziano le caratteristiche tecnologiche e produttive dei principali filatoi industriali (il filatoio intermittente o self-acting, il filatoio ad anello o ring, e il filatoio Open End)?"
-   },
-   {
-    "testo": "Quali sono le principali operazioni di finissaggio e nobilitazione applicate al filato dopo la filatura (come la stribbiatura, la paraffinatura, la gasatura e il vaporissaggio) e a cosa servono?"
-   },
-   {
-    "testo": "Come si classificano i filati a fantasia in base alla torsione e agli effetti strutturali (distinguendo l'anima, l'effetto e la legatura in tipologie come l'ondulato, l'anellato o la ciniglia)?"
-   },
-   {
-    "testo": "In che cosa consistono i sistemi di titolazione dei filati (differenziando i metodi diretti come il Tex e i Denari dai metodi indiretti come l'Inglese Cotone e il sistema metrico) e come si comportano all'aumentare del valore numerico?"
-   }
+   "Qual è la differenza fondamentale tra il ciclo di filatura cardata e il ciclo di filatura pettinata, e quali macchinari vengono impiegati per la lavorazione delle fibre corte rispetto a quelle più lunghe?",
+   "Come si differenziano le caratteristiche tecnologiche e produttive dei principali filatoi industriali (il filatoio intermittente o self-acting, il filatoio ad anello o ring, e il filatoio Open End)?",
+   "Quali sono le principali operazioni di finissaggio e nobilitazione applicate al filato dopo la filatura (come la stribbiatura, la paraffinatura, la gasatura e il vaporissaggio) e a cosa servono?",
+   "Come si classificano i filati a fantasia in base alla torsione e agli effetti strutturali (distinguendo l'anima, l'effetto e la legatura in tipologie come l'ondulato, l'anellato o la ciniglia)?",
+   "In che cosa consistono i sistemi di titolazione dei filati (differenziando i metodi diretti come il Tex e i Denari dai metodi indiretti come l'Inglese Cotone e il sistema metrico) e come si comportano all'aumentare del valore numerico?"
   ]
  },
  "moda-laboratori-III-IV-lez03": {
   "materia": "Laboratori tecnologici ed esercitazioni",
   "titolo": "Gonna",
   "esercizi": [
-   {
-    "testo": "Come vengono classificate le gonne in base alla lunghezza utilizzando il sistema dell'unità antropometrica (UA)?"
-   },
-   {
-    "testo": "Descrivi le caratteristiche principali della gonna base a tubo e spiega perché rappresenta il modello di riferimento per le trasformazioni successive."
-   },
-   {
-    "testo": "Quali trasformazioni permettono di ottenere una gonna con piccola svasatura e una gonna con grande svasatura partendo dalla gonna base?"
-   },
-   {
-    "testo": "Scegli due modelli di gonna tra portafoglio, gonna a pieghe, gonna a ruota, gonna jeans, gonna a sirena o gonna pantalone e descrivine le principali caratteristiche costruttive."
-   }
+   "Come vengono classificate le gonne in base alla lunghezza utilizzando il sistema dell'unità antropometrica (UA)?",
+   "Descrivi le caratteristiche principali della gonna base a tubo e spiega perché rappresenta il modello di riferimento per le trasformazioni successive.",
+   "Quali trasformazioni permettono di ottenere una gonna con piccola svasatura e una gonna con grande svasatura partendo dalla gonna base?",
+   "Scegli due modelli di gonna tra portafoglio, gonna a pieghe, gonna a ruota, gonna jeans, gonna a sirena o gonna pantalone e descrivine le principali caratteristiche costruttive."
   ]
  },
  "moda-laboratori-III-IV-lez04": {
   "materia": "Laboratori tecnologici ed esercitazioni",
   "titolo": "Pantalone",
   "esercizi": [
-   {
-    "testo": "Come vengono classificati i pantaloni in base alla lunghezza utilizzando il sistema dell'unità antropometrica (UA)?"
-   },
-   {
-    "testo": "Descrivi le caratteristiche principali del pantalone base e spiega il ruolo della vestibilità nella progettazione del modello."
-   },
-   {
-    "testo": "Quali differenze esistono tra pantaloni con pinces, pantaloni a zampa di elefante e pantaloni palazzo?"
-   },
-   {
-    "testo": "Scegli un modello corto (bermuda, Capri, pinocchietto o shorts) e un modello fantasia (jeans, tasca a imbuto, odalisca o alla turca) e descrivine le principali caratteristiche costruttive."
-   }
+   "Come vengono classificati i pantaloni in base alla lunghezza utilizzando il sistema dell'unità antropometrica (UA)?",
+   "Descrivi le caratteristiche principali del pantalone base e spiega il ruolo della vestibilità nella progettazione del modello.",
+   "Quali differenze esistono tra pantaloni con pinces, pantaloni a zampa di elefante e pantaloni palazzo?",
+   "Scegli un modello corto (bermuda, Capri, pinocchietto o shorts) e un modello fantasia (jeans, tasca a imbuto, odalisca o alla turca) e descrivine le principali caratteristiche costruttive."
   ]
  },
  "moda-laboratori-III-IV-lez5": {
   "materia": "Laboratori tecnologici ed esercitazioni",
   "titolo": "Industrializzazione",
   "esercizi": [
-   {
-    "testo": "Che cosa si intende per ciclo industriale dell’abbigliamento e quali sono le principali fasi che lo compongono?"
-   },
-   {
-    "testo": "Perché la codifica dei modelli e delle sagome è importante nella produzione industriale e quali vantaggi offre?"
-   },
-   {
-    "testo": "Quali funzioni svolgono tacche, fori di riferimento e dime nell’industrializzazione del prodotto?"
-   },
-   {
-    "testo": "Che cos'è la scheda tecnica del capo e quali informazioni fondamentali deve contenere per garantire una corretta produzione in serie?"
-   }
+   "Che cosa si intende per ciclo industriale dell’abbigliamento e quali sono le principali fasi che lo compongono?",
+   "Perché la codifica dei modelli e delle sagome è importante nella produzione industriale e quali vantaggi offre?",
+   "Quali funzioni svolgono tacche, fori di riferimento e dime nell’industrializzazione del prodotto?",
+   "Che cos'è la scheda tecnica del capo e quali informazioni fondamentali deve contenere per garantire una corretta produzione in serie?"
   ]
  },
  "alb-alimentazione-III-IV-lez01": {
   "materia": "Scienza e cultura dell’alimentazione",
   "titolo": "Il mondo dell’alimentazione",
   "esercizi": [
-   {
-    "testo": "Quali sono le differenze fondamentali tra l'atto dell'alimentazione e il processo biologico della nutrizione, e in che modo l'organismo umano (organismo eterotrofo) utilizza i macronutrienti e i micronutrienti per alimentare il metabolismo energetico tra catabolismo e anabolismo?"
-   },
-   {
-    "testo": "Quali sono state le tappe storiche ed evolutive più importanti descritte nel documento, dal passaggio dell'uomo da raccoglitore a produttore nel Neolitico fino alle grandi scoperte della Rivoluzione Industriale e scientifica (tra cui i contributi di Galileo, Lavoisier, Pasteur e la Legge del minimo di Liebig)?"
-   },
-   {
-    "testo": "Quali requisiti fondamentali deve possedere un alimento per essere considerato tale, e come vengono classificati gli alimenti secondo la suddivisione merceologica (origine) e la funzione prevalente (energetica, plastica e regolatrice-protettiva)?"
-   },
-   {
-    "testo": "In che modo si calcola l'Indice di Massa Corporea (IMC) e come viene determinato il Fabbisogno Energetico Giornaliero (FE) attraverso l'interazione tra il Metabolismo Basale (MB) e il Livello di Attività Fisica (LAF)?"
-   },
-   {
-    "testo": "Quali sono le direttive principali e i quattro blocchi tematici che compongono le \"Linee Guida per una sana alimentazione\" del CREA, e quali caratteristiche nutrizionali e sanitarie rendono la Dieta Mediterranea un modello di riferimento globale?"
-   }
+   "Quali sono le differenze fondamentali tra l'atto dell'alimentazione e il processo biologico della nutrizione, e in che modo l'organismo umano (organismo eterotrofo) utilizza i macronutrienti e i micronutrienti per alimentare il metabolismo energetico tra catabolismo e anabolismo?",
+   "Quali sono state le tappe storiche ed evolutive più importanti descritte nel documento, dal passaggio dell'uomo da raccoglitore a produttore nel Neolitico fino alle grandi scoperte della Rivoluzione Industriale e scientifica (tra cui i contributi di Galileo, Lavoisier, Pasteur e la Legge del minimo di Liebig)?",
+   "Quali requisiti fondamentali deve possedere un alimento per essere considerato tale, e come vengono classificati gli alimenti secondo la suddivisione merceologica (origine) e la funzione prevalente (energetica, plastica e regolatrice-protettiva)?",
+   "In che modo si calcola l'Indice di Massa Corporea (IMC) e come viene determinato il Fabbisogno Energetico Giornaliero (FE) attraverso l'interazione tra il Metabolismo Basale (MB) e il Livello di Attività Fisica (LAF)?",
+   "Quali sono le direttive principali e i quattro blocchi tematici che compongono le \"Linee Guida per una sana alimentazione\" del CREA, e quali caratteristiche nutrizionali e sanitarie rendono la Dieta Mediterranea un modello di riferimento globale?"
   ]
  },
  "alb-alimentazione-III-IV-lez02": {
   "materia": "Scienza e cultura dell’alimentazione",
   "titolo": "Sicurezza alimentare",
   "esercizi": [
-   {
-    "testo": "Qual è la differenza fondamentale tra food security e food safety, e quali obblighi specifici prevede la normativa vigente (come il Reg. CE 178/2002) per gli operatori del settore alimentare (OSA) riguardo alla salubrità e alla gestione delle derrate?"
-   },
-   {
-    "testo": "In che modo si differenziano la tracciabilità e la rintracciabilità lungo la filiera agroalimentare (dalla fattoria alla forchetta), e quali sono i vantaggi ambientali ed economici di una filiera corta rispetto a una filiera lunga?"
-   },
-   {
-    "testo": "Quali caratteristiche e differenze contraddistinguono i principali marchi di qualità e tutela dell'Unione Europea, ovvero DOP, IGP e STG, rispetto ad altre denominazioni come i PAT, i prodotti De.C.O. o i Presìdi Slow Food?"
-   },
-   {
-    "testo": "Quali sono le differenze strutturali e normative tra l'agricoltura biologica (caratterizzata dal logo europeo euro-leaf) e l'agricoltura integrata, e quali requisiti specifici regolano la produzione biologica?"
-   },
-   {
-    "testo": "In che modo si suddividono le frodi alimentari in ambito sanitario (distinguendo tra alterazione, adulterazione e sofisticazione) e commerciale, e quali organi istituzionali (come i NAS) vigilano sulla tutela della salute pubblica?"
-   }
+   "Qual è la differenza fondamentale tra food security e food safety, e quali obblighi specifici prevede la normativa vigente (come il Reg. CE 178/2002) per gli operatori del settore alimentare (OSA) riguardo alla salubrità e alla gestione delle derrate?",
+   "In che modo si differenziano la tracciabilità e la rintracciabilità lungo la filiera agroalimentare (dalla fattoria alla forchetta), e quali sono i vantaggi ambientali ed economici di una filiera corta rispetto a una filiera lunga?",
+   "Quali caratteristiche e differenze contraddistinguono i principali marchi di qualità e tutela dell'Unione Europea, ovvero DOP, IGP e STG, rispetto ad altre denominazioni come i PAT, i prodotti De.C.O. o i Presìdi Slow Food?",
+   "Quali sono le differenze strutturali e normative tra l'agricoltura biologica (caratterizzata dal logo europeo euro-leaf) e l'agricoltura integrata, e quali requisiti specifici regolano la produzione biologica?",
+   "In che modo si suddividono le frodi alimentari in ambito sanitario (distinguendo tra alterazione, adulterazione e sofisticazione) e commerciale, e quali organi istituzionali (come i NAS) vigilano sulla tutela della salute pubblica?"
   ]
  },
  "alb-alimentazione-III-IV-lez05": {
@@ -2392,6 +2158,60 @@
    "Quali sono le principali differenze chimico-fisiche e microbiologiche tra i metodi di conservazione a freddo (refrigerazione e congelamento) e i trattamenti a caldo o a lungo termine come l'inscatolamento e la produzione di salumi (tramite l'uso di sale, nitriti e nitrati)?",
    "Come si classificano i prodotti ittici in base allo scheletro, all'ambiente di vita e al tenore lipidico (da magrissimi a grassi), e qual è l'importanza delle zone di pesca FAO e dell'etichettatura per la tracciabilità e la sostenibilità?",
    "Quali sono le tre macro-categorie in cui si suddividono i molluschi (cefalopodi, gasteropodi e lamellibranchi o bivalvi) e i crostacei (macruri, brachiuri e stomatopodi), e quali particolari cautele igienico-sanitarie e di freschezza richiedono?"
+  ]
+ },
+ "alb-alimentazione-III-IV-lez09": {
+  "materia": "Scienza e cultura dell'alimentazione",
+  "titolo": "Bevande",
+  "esercizi": [
+   "In che modo vengono classificate le acque minerali naturali in base al residuo fisso (ad esempio da minimamente mineralizzate a ricche di sali minerali), e quali differenze sussistono rispetto all'acqua potabile e alle acque trattate?",
+   "Quali sono le principali specie della pianta del caffè (Coffea arabica e Coffea robusta), e attraverso quali fasi (dalla raccolta e i metodi di estrazione a secco o in umido fino alla torrefazione) si ottiene il prodotto commercializzabile?",
+   "Qual è la differenza fondamentale nel processo produttivo tra il tè verde e il tè nero (in merito al grado di ossidazione e fermentazione enzimatica delle foglie), e quali composti bioattivi caratterizzano la bevanda?",
+   "Quali sono le fasi principali della vinificazione (distinguendo tra vinificazione in rosso e in bianco) e come si differenziano i due principali metodi per la produzione dei vini spumanti, ovvero il metodo classico e il metodo Charmat (o Martinotti)?",
+   "Quali sono le materie prime essenziali per la produzione della birra e attraverso quali fasi (dal maltaggio e l'ammostamento fino al luppolamento e ai diversi tipi di fermentazione, bassa o alta) si arriva al prodotto finito?"
+  ]
+ },
+ "moda-ideazione-III-IV-lez03": {
+  "materia": "Ideazione, progettazione e industrializzazione dei prodotti di moda",
+  "titolo": "Il costume semitico",
+  "esercizi": [
+   "Quali erano le materie prime tessili utilizzate dagli ebrei e cosa stabiliva la legge religiosa in merito all'accoppiamento delle fibre e alla rappresentazione della figura umana?",
+   "Quali elementi caratterizzavano l'abbigliamento del sommo sacerdote ebraico, con particolare riferimento all'efod e al pettorale hoshen?",
+   "Quale origine ha il nome \"Fenici\" e per quale celebre invenzione legata al colore e alla tintura tessile erano universalmente riconosciuti nel Mediterraneo?",
+   "Come si configurava l'abbigliamento maschile e femminile fenicio, e quali influenze culturali esterne rifletteva?",
+   "Quali erano le acconciature e i copricapi femminili più elaborati della civiltà fenicia, e cosa rappresenta la celebre Dama di Elche?"
+  ]
+ },
+ "moda-ideazione-III-IV-lez04": {
+  "materia": "Ideazione, progettazione e industrializzazione dei prodotti di moda",
+  "titolo": "Il costume egeo",
+  "esercizi": [
+   "Quali erano le caratteristiche principali dell'abbigliamento maschile minoico e in che modo l'astuccio penico e il perizoma o gonnellino venivano configurati funzionalmente?",
+   "Come si componeva il costume femminile cretese e quali erano le principali linee di sviluppo della gonna e del corpetto aderente?",
+   "Quali elementi strutturali e iconografici caratterizzano la celebre statuetta votiva della \"Dea dei serpenti\" rinvenuta a Creta?",
+   "In che modo la civiltà micenea assimilò e modificò la moda cretese, e quali erano le differenze principali tra l'abbigliamento delle due culture?",
+   "Quali componenti formavano l'equipaggiamento militare dei soldati micenei, come documentato anche dal celebre Vaso dei guerrieri?"
+  ]
+ },
+ "moda-ideazione-III-IV-lez14": {
+  "materia": "Ideazione, progettazione e industrializzazione dei prodotti di moda",
+  "titolo": "Il ’500 italiano",
+  "esercizi": [
+   "Quali furono i fattori storici, culturali ed estetici che segnarono il passaggio dal Rinascimento classico al Manierismo nel Cinquecento, e in che modo nacque ufficialmente il concetto moderno di \"moda\"?",
+   "Come si strutturava l'abbigliamento maschile del XVI secolo sotto l'influenza della severità spagnola, con particolare riferimento al giuppone (o farsetto), alle braghesse e alle sopravvesti per l'uscita?",
+   "Quali costrittive strutture di sostegno e indumenti di supporto (come il busto con stecche e il verducato o faldiglia) venivano impiegati nell'abbigliamento femminile per ottenere la tipica silhouette geometrica a campana?",
+   "Qual era l'importanza estetica e simbolica della camicia e delle maniche nel guardaroba femminile del Cinquecento, e quali tipologie di maniche e baragoni si diffusero nel corso del secolo?",
+   "Quali tipologie di copricapi, acconciature (come la capigliara o il balzo) e ornamenti di lusso (tra cui lo zibellino da mano e le vertiginose pianelle o calcagnini) completavano l'eleganza della donna nel Cinquecento?"
+  ]
+ },
+ "moda-laboratori-III-IV-lez16": {
+  "materia": "Laboratori tecnologici ed esercitazioni",
+  "titolo": "Lavorazione",
+  "esercizi": [
+   "Che cosa si intende per standardizzazione dei processi nell'industria dell'abbigliamento? Spiega i vantaggi della standardizzazione e il ruolo dei cicli di confezione nella produzione industriale.",
+   "Descrivi le principali tipologie di allacciature e di colletti, evidenziandone caratteristiche, modalità costruttive e differenze tra camiceria e capospalla.",
+   "Analizza la progettazione e la confezione di maniche e polsini, illustrando: principali tipologie di maniche; differenze tra maniche da camiceria e da capospalla; caratteristiche e ciclo di confezione dei polsini.",
+   "Descrivi le caratteristiche, l'industrializzazione e la confezione di spacchi e tasche, soffermandoti sulle diverse tipologie e sulle tecniche utilizzate per garantirne qualità e funzionalità."
   ]
  }
 }
