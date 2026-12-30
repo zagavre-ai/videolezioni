@@ -37,3 +37,24 @@ Strumento: `dispense/strumento/dispensa.py` (video finale + timeline + scheda_pu
 
 ## Storia dell'arte V
 - Fatte (da approvare): lezioni 2, 3, 5, 6, 7, 8, 9, 10, 13, 15, 16, 18. Altre lezioni: da verificare se ne esistono.
+
+
+## Stato al 30/12 (PDF consegnati su videolezioni, ramo dispense-29-12)
+- Chimica: 7 Parti
+- Economia: 13 Parti
+- Ideazione: 22 Parti
+- Laboratori: 25 Parti
+- Laboratorio: 12 Parti
+- Letteratura: 14 Parti
+- Psicologia: 18 Parti
+- Scienza: 22 Parti
+- Scienze: 23 Parti
+- Storia: 23 Parti
+- Tecnologie: 13 Parti
+
+## Da fare / bloccate
+- Ideazione 19: video non presente sui rami.
+- Psicologia 13: timeline in formato nuovo («clip», t0/t1), serve adattare lo strumento.
+- Storia V 4, 5, 6, 7: mancano timeline e scheda (7: manca anche il video).
+- Cucina 6, Laboratori 12, Tecnologie 1, Diritto 4222: timeline o scheda non complete.
+- Letteratura V: 13 lezioni in attesa del video (1, 2, 3, 4, 6, 10, 11, 15, 17, 21, 22, 24, 26).

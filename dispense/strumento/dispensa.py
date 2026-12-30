@@ -579,11 +579,12 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
     piede(c, a.materia, 2)
     c.bookmarkPage("p2"); c.addOutlineEntry(nome_indice, "p2", 0)
     c.showPage()
-    ancore = {pos: j for j, (_, pos) in enumerate(voci)}
+    ancore = {}
+    for j, (_, pos) in enumerate(voci):
+        ancore.setdefault(pos, []).append(j)
     for q, p in enumerate(corpo):
         pos = q   # posizione 0-based nel corpo
-        if pos in ancore:
-            j = ancore[pos]
+        for j in ancore.get(pos, []):
             c.bookmarkPage("voce%d" % j); c.addOutlineEntry(voci[j][0], "voce%d" % j, 0)
         schermata(p, q + 3)
         c.showPage()
