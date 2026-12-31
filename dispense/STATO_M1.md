@@ -39,3 +39,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez26-p1 | OK · lez26_Parte1_Italo_Calvino_dispensa.pdf | 70p 3p |
 | storia-arte-V-lez01-p2 | OK · lez01_Parte2_Il_Neoclassicismo_dispensa.pdf | 52p 6p |
 | storia-arte-V-lez02-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  2 ['RIQUADRO_DOCENTE']  volti da guardare [] |
+| storia-arte-V-lez02-p2 | OK · lez02_Parte2_Il_Romanticismo_dispensa.pdf | 34p 3p |
