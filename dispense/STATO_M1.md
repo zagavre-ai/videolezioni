@@ -27,3 +27,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez13-p1 | OK · lez13_Parte1_Italo_Svevo_dispensa.pdf | 98p |
 | letteratura-V-lez13-p2 | OK · lez13_Parte2_Italo_Svevo_dispensa.pdf | 131p 3p |
 | letteratura-V-lez16-p1 | OK · lez16_Parte1_Umberto_Saba_dispensa.pdf | 74p 3p |
+| letteratura-V-lez17-p1 | OK · lez17_Parte1_Giuseppe_Ungaretti_e_l_Ermetismo_dispensa.pdf | 99p 4p |
