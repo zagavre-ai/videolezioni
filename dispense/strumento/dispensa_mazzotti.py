@@ -904,7 +904,15 @@ def main():
         if any(len(w0 & _parole(m[1])) >= 0.7 * len(w0) and len(_parole(m[1])) > len(w0) for m in mappe[q + 1:]):
             continue
         tieni.append(q)
-    voci_mappe = [(voci_mappe[q][0], n_) for n_, q in enumerate(tieni)]
+    # la stessa mappa ripetuta più avanti (ripasso finale): resta una volta sola, la prima
+    t2 = []
+    for q in tieni:
+        w0 = _parole(mappe[q][1])
+        if any(len(w0 & _parole(mappe[r][1])) >= 0.85 * max(len(w0), 1) for r in t2):
+            continue
+        t2.append(q)
+    tieni = t2
+    voci_mappe = [(voci_mappe[q][0] or "Ripasso della Parte precedente", n_) for n_, q in enumerate(tieni)]
     mappe = [mappe[q] for q in tieni]
     if sum(1 for v in voci_mappe if v[0] == "Mappa della lezione") > 1:
         j_ = 0
