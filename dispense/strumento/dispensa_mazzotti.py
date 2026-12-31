@@ -243,7 +243,7 @@ def scegli(tl, fs, copertina=None):
         a, z = int(s), min(int(s + dur), n - 1)
         da = a
         if k == "COPERTINA":
-            scelte.append((a + 1.5, "C", k))    # copertina: prima che compaia l'elenco degli argomenti
+            scelte.append((s + 1.5, "C", k))    # tempo esatto (non arrotondato): la copertina scelta dalla timeline    # copertina: prima che compaia l'elenco degli argomenti
             continue
         if k == "SIGLA" and ha_cop:
             continue
@@ -307,6 +307,13 @@ def riquadro_docente(im):
     gi = (zona[..., 0] > 200) & (zona[..., 1] > 175) & (zona[..., 2] < 120)
     if gi.sum() < 15000:
         return None
+    from scipy import ndimage      # solo il blocco giallo più grande (non i bordi delle card accese lì vicino)
+    lab, nl = ndimage.label(gi)
+    if nl > 1:
+        dim = ndimage.sum(gi, lab, range(1, nl + 1))
+        gi = lab == (int(np.argmax(dim)) + 1)
+        if gi.sum() < 15000:
+            return None
     ys, xs = np.where(gi)
     x0, x1 = int(np.percentile(xs, 1)) + 1380, int(np.percentile(xs, 99)) + 1380
     y0, y1 = int(np.percentile(ys, 1)) + 300, int(np.percentile(ys, 99)) + 300
@@ -633,7 +640,7 @@ def main():
         if ty == "TI":
             ancora = True; continue
         raw = None; riserva = None
-        for dt in (0, -1, -2, 1, -3, 2):     # se la schermata è sbiadita o vuota, si prova un secondo vicino
+        for dt in ((0, 1, 2, 3) if ty == "C" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             if difetto(prepara(r_, "C", False)) is None:
