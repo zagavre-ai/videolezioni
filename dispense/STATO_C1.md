@@ -7,7 +7,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 
 | Parte | Esito | Note | Minuti |
 |---|---|---|---|
-| alb-alimentazione-III-IV-lez01-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte1_Il_mondo_dell_alimentazione_dispensa.pdf  pagine 62  bloccanti 3 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte1_Il_mondo_dell_alimentazione_dispensa_MAPPE.pdf  pagine 16  bloccanti 0 []  volti da guardare [] | 20.8 |
+| alb-alimentazione-III-IV-lez01-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez01-p2 | da fare | | |
 | alb-alimentazione-III-IV-lez02-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez03-p1 | da fare | | |
@@ -31,7 +31,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-alimentazione-III-IV-lez14-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez15-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez16-p1 | da fare | | |
-| alb-cucina-III-IV-lez01-p1 | da fare | | |
+| alb-cucina-III-IV-lez01-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte1_Le_carni_dispensa.pdf  pagine 76  bloccanti 3 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte1_Le_carni_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 27.9 |
 | alb-cucina-III-IV-lez01-p2 | da fare | | |
 | alb-cucina-III-IV-lez02-p1 | da fare | | |
 | alb-cucina-III-IV-lez02-p2 | da fare | | |

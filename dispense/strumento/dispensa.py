@@ -604,7 +604,7 @@ def main():
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
-        if ty != "M" and ("concetto centrale" in testo or "mappa del professore" in testo or "mappa della lezione" in testo or "legenda" in testo or ("date e sequenze" in testo and "parole chiave" in testo)):     # mappa riconosciuta dalla legenda
+        if ty != "M" and ("concetto centrale" in testo.replace(" ", "").replace("concettocentrale", "concetto centrale") or "mappa del professore" in testo or "mappa della lezione" in testo or "legenda" in testo or ("dateesequenze" in testo.replace(" ", "") and "esempieopere" in testo.replace(" ", ""))):     # mappa riconosciuta dalla legenda
             ty = "M"
             im = prepara(raw, ty, False); righe = ocr_pagina(ocr, im)
         norm = re.sub(r"[^a-z0-9]", "", testo)
@@ -667,6 +667,8 @@ def main():
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
         if ty == "M" or k == "MAPFIN":
+            if any(p[4] and difflib.SequenceMatcher(None, p[4], q[4]).ratio() >= 0.9 for q in mappe):
+                print("   mappa doppia (già nel PDF MAPPE):", k, flush=True); continue
             mappe.append(p)
             voci_mappe.append(("Mappa della lezione" if k == "MAPFIN" else corrente, len(mappe) - 1))
         else:
