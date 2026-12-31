@@ -788,6 +788,9 @@ def main():
             im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
             righe = [x for x in righe if min(p[1] for p in x[0]) < yb]
         testo = " ".join(x[1] for x in righe).lower()
+        if re.search(r"\bprof\.?(ssa)?\b|mazzotti", testo):
+            # nome del docente ancora leggibile (fotogramma in dissolvenza col riquadro sbiadito): pagina scartata
+            print("   scartata (nome del docente visibile, dissolvenza):", k, t); continue
         nero = (np.asarray(raw.convert("RGB").resize((192, 108))).max(2) < 22).mean()
         if ty not in ("C",) and nero > 0.6:
             print("   scartata (sigla, fondo nero):", k, t); continue
