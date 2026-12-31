@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 DOCENTE = re.compile(r"\bprof\.?(ssa)?\b|mazzotti|caputi", re.I)
-NUMLEZ = re.compile(r"\blez(ione|\.)?\s*\d+", re.I)
+NUMLEZ = re.compile(r"\blez(ione|\.)?[ \t]*\d+", re.I)   # stessa riga: «della lezione» + a capo + «1 · …» non è un numero di lezione
 QUIZ = re.compile(r"verifica finale|almeno l'?80|80\s?%.*domand|domande.*80\s?%", re.I)
 
 try:
