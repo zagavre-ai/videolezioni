@@ -2,3 +2,4 @@
 
 | Parte | Esito |
 |---|---|
+| storia-V-lez01-p1 | OK · pagine (dispensa, MAPPE): 78 3 |
