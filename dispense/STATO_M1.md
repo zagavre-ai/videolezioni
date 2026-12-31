@@ -49,3 +49,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez06-p1 | OK · lez06_Parte1_Simbolismo_e_Art_Nouveau_dispensa.pdf | 60p 9p |
 | storia-arte-V-lez07-p1 | OK · lez07_Parte1_Le_Avanguardie_dispensa.pdf | 50p 5p |
 | storia-arte-V-lez08-p1 | OK · lez08_Parte1_L_Espressionismo_nordico_dispensa.pdf | 49p |
+| storia-arte-V-lez08-p2 | OK · lez08_Parte2_L_Espressionismo_nordico_dispensa.pdf | 38p 4p |
