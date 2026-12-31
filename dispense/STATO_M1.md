@@ -12,3 +12,4 @@
 | letteratura-V-lez02-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['NUMERO_LEZIONE']  volti da guardare [] |
 | letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 46p 3p |
 | letteratura-V-lez08-p2 | PROBLEMA · controllo duro: DA_CORREGGERE  4 ['NUMERO_LEZIONE']  volti da guardare [] |
+| letteratura-V-lez09-p1 | OK · lez09_Parte1_Giovanni_Pascoli_dispensa.pdf | 81p 5p |
