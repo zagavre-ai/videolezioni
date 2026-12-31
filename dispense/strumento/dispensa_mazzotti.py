@@ -665,16 +665,22 @@ def main():
         for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
-            if difetto(prepara(r_, "C", False)) is None and (ty in ("C", "T", "M") or difetto(prepara(r_, ty, True)) is None):
-                if ty in ("C", "T") or fermo(fs, tt):
-                    raw = r_; t = tt; break
-                if riserva is None:
-                    riserva = (r_, tt)
+            if not (ty in ("C", "T") or fermo(fs, tt)) and riserva is not None:
+                continue        # in movimento e c'è già una riserva: inutile preparare la pagina
+            if difetto(prepara(r_, "C", False)) is not None:
+                continue
+            pr = prepara(r_, ty, True)
+            if ty not in ("C", "T", "M") and difetto(pr) is not None:
+                continue
+            if ty in ("C", "T") or fermo(fs, tt):
+                raw = r_; t = tt; pronta = pr; break
+            if riserva is None:
+                riserva = (r_, tt, pr)
         if raw is None and riserva is not None:      # animazione che non si ferma mai: il primo fotogramma pulito
-            raw, t = riserva
+            raw, t, pronta = riserva
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
-        im = prepara(raw, ty, True)
+        im = pronta
         # doppione evidente (stessa immagine della pagina prima): si scarta senza OCR (che è la parte lenta)
         picc = np.asarray(im.convert("L").resize((192, 108)), dtype=np.float32)
         if pagine and ty not in ("T", "C", "M") and pagine[-1][2] not in ("C",) and ultima_picc is not None \
