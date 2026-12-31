@@ -52,3 +52,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez08-p2 | OK · lez08_Parte2_L_Espressionismo_nordico_dispensa.pdf | 38p 4p |
 | storia-arte-V-lez09-p1 | OK · lez09_Parte1_Italia_dal_Divisionismo_al_Futurismo_dispensa.pdf | 88p 4p |
 | storia-arte-V-lez10-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  2 ['FASCIA_GIALLA', 'RIQUADRO_DOCENTE']  volti da guardare [] |
+| storia-arte-V-lez11-p1 | OK · lez11_Parte1_I_maestri_dell_architettura_moderna_dispensa.pdf | 40p 3p |
