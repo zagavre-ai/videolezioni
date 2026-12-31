@@ -48,7 +48,7 @@ def trova(tag):
     nomi = elenco(tag)
     video = {}
     for n in nomi:
-        m = re.match(r"(.*?\.mp4)\.(part[e]?[-_]?\d+|parti?\d*)$", n)
+        m = re.match(r"(.*?\.mp4)\.(part[e]?[-_]?\d+|parti?\d*|\d+\.part)$", n)
         if not m or "Preparazione" in n:
             continue
         pm = re.search(r"_Parte(\d+)", os.path.basename(n))

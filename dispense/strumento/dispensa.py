@@ -10,6 +10,7 @@ Una schermata per pagina, tutta larghezza (277x156 mm su A4 orizzontale), piè d
 materia e «Pagina N», testo invisibile (OCR) sopra ogni schermata, indice cliccabile e segnalibri.
 Nessun nome del docente, nessun numero di lezione.
 """
+import re
 import difflib
 import argparse, io, json, os, re, subprocess, sys, glob
 import numpy as np
@@ -318,12 +319,50 @@ def riquadro_docente(im):
     return (COL_X, y0 + 100 - 8, 1920, fine + 100 + 8)
 
 
+NOMI_DOCENTE = re.compile(r"prof|caputi|piera|mazzotti|giorgio", re.I)
+
+
+def riquadro_da_ocr(im, ocr):
+    """Se la forma geometrica non basta (tondo piccolo, sfondi illustrati): cerco col testo l'etichetta col
+    nome («Prof.ssa Piera Caputi», «Giorgio Mazzotti») e tolgo tondo sopra e materia sotto."""
+    cr = im.crop((1380, 90, 1920, 800))
+    res, _ = ocr(np.asarray(cr))
+    for box, txt, _sc in (res or []):
+        if NOMI_DOCENTE.search(txt) and not txt.lower().startswith("la prof"):
+            xs = [p[0] for p in box]; ys = [p[1] for p in box]
+            cx = 1380 + (min(xs) + max(xs)) / 2
+            top, bot = 90 + min(ys), 90 + max(ys)
+            if not (150 < top < 800):
+                continue
+            return (int(max(cx - 150, 1380)), int(max(top - 205, 100)), int(min(cx + 150, 1920)), int(bot + 120))
+    return None
+
+
+def riquadro_etichetta(im, ocr):
+    """Prima scelta per la Caputi: trovo l'etichetta «Prof.ssa Piera Caputi» col testo (OCR) e tolgo tondo e materia.
+    Per Mazzotti (foto grande) si usa la forma del riquadro."""
+    cr = im.crop((1380, 90, 1920, 800))
+    res, _ = ocr(np.asarray(cr))
+    for box, txt, _sc in (res or []):
+        t = txt.lower()
+        if ("caputi" in t or "piera" in t or t.startswith("prof.ssa") or t.startswith("prof ssa")):
+            xs = [p[0] for p in box]; ys = [p[1] for p in box]
+            cx = 1380 + (min(xs) + max(xs)) / 2
+            top, bot = 90 + min(ys), 90 + max(ys)
+            if 150 < top < 800:
+                return (int(max(cx - 215, 1380)), int(max(top - 215, 100)), int(min(cx + 215, 1920)), int(bot + 92))
+    return None
+
+
 def riempi_fondo(im, rq):
     """Cancella il rettangolo rq col colore di fondo della pagina (campionato sopra e sotto, sfumato):
     bianco sulle slide chiare, blu notte/gradiente sulle schede scure."""
     a = np.asarray(im.convert("RGB")).astype(np.float32)
     x0, y0, x1, y1 = rq
     x1 = min(x1, a.shape[1]); y1 = min(y1, a.shape[0])
+    if a[:, :1200].mean() > 200:   # slide chiara: bianco
+        a[y0:y1, x0:x1] = 255
+        return Image.fromarray(a.astype(np.uint8))
     sopra = a[max(y0 - 5, 0):max(y0 - 1, 1), x0:x1].mean(0) if y0 > 6 else None
     sotto = a[y1 + 2:y1 + 6, x0:x1].mean(0) if y1 + 6 < a.shape[0] else None
     if sopra is None and sotto is None:
@@ -538,7 +577,7 @@ def main():
         if normalizza and ty not in ("C", "T", "M"):
             im = card_uguali(im)
         if ty not in ("C", "T", "M"):
-            rq = a.togli_docente or riquadro_docente(im)   # niente riquadro del docente né fascia col nome
+            rq = a.togli_docente or riquadro_etichetta(im, ocr) or riquadro_docente(im)   # niente riquadro del docente né fascia col nome
             if rq:
                 im = riempi_fondo(im, rq)
         im = im.crop((0, 0, im.width, round(im.height * (1080 - CROP_BASSO) / 1080)))
