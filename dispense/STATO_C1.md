@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 4 · altre: 137
+Parti: 141 · OK: 5 · altre: 136
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -34,7 +34,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez01-p1 | OK | OK · 76 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 67-69 RIQUADRO_DOCENTE = illustrazione delle frattaglie (approfondimento quinto quarto), nessuna docente | 27.9 |
 | alb-cucina-III-IV-lez01-p2 | OK | OK · 96 pag., 2 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 3, 40-42 RIQUADRO_DOCENTE = illustrazioni di carni e salumi, nessuna docente | 28.1 |
 | alb-cucina-III-IV-lez02-p1 | OK | OK · 56 pag., 3 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 24.8 |
-| alb-cucina-III-IV-lez02-p2 | da fare | | |
+| alb-cucina-III-IV-lez02-p2 | OK | OK · 64 pag., 5 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 30.6 |
 | alb-cucina-III-IV-lez03-p1 | da fare | | |
 | alb-cucina-III-IV-lez03-p2 | da fare | | |
 | alb-cucina-III-IV-lez04-p1 | da fare | | |
