@@ -233,11 +233,49 @@ def scegli(tl, fs, copertina=None):
 COL_X = 1415   # la colonna destra (docente, fascia, parole chiave) comincia dopo questa x
 
 
+def pagina_sbiadita(im):
+    """True se la schermata è vuota o presa durante una dissolvenza (grigia, slavata)."""
+    a = np.asarray(im.convert("RGB").resize((384, 216)), dtype=np.float32)
+    lum = a.mean(2)
+    if lum.std() < 6:
+        return True
+    sat = (a.max(2) - a.min(2)).mean()
+    return bool(100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10)
+
+
+def _riquadro_da_foto(a):
+    zona = a[100:520, 1480:1900]
+    scuro = (zona.mean(2) < 110).mean(1) > 0.25
+    run = best = 0; fine = -1
+    for i, v in enumerate(scuro):
+        run = run + 1 if v else 0
+        if run > best:
+            best, fine = run, i
+    if best < 110 or fine - best + 1 > 230:
+        return None
+    ini = fine - best + 1
+    f = zona[ini:fine + 1]
+    r_, g_, b_ = f[..., 0], f[..., 1], f[..., 2]
+    pelle = ((r_ > 110) & (g_ > 60) & (b_ > 40) & (r_ > g_) & (g_ > b_) & ((r_ - g_) > 12) & ((r_ - g_) < 75) & ((g_ - b_) < 55) & ((r_ - b_) > 25)).sum()
+    if pelle < 300:
+        return None
+    # estendo a tutto il riquadro (foto + etichetta col nome): righe «piene» contigue attorno alla foto
+    piena = (np.abs(a[100:620, 1500:1830] - 255).sum(2) > 24).mean(1) > 0.5
+    u = d_ = (ini + fine) // 2
+    while u > 0 and piena[max(u - 3, 0):u + 1].any():
+        u -= 1
+    while d_ < len(piena) - 1 and piena[d_:d_ + 4].any():
+        d_ += 1
+    return (COL_X, 100 + max(u, 0) - 8, 1920, 100 + d_ + 14)
+
+
 def riquadro_docente(im):
     """Trova riquadro/tondo del docente + fascia gialla col nome: il primo blocco della colonna destra
     che contiene una grande fascia gialla. Se non c'è (altre schermate) non tocca niente."""
     a = np.asarray(im.convert("RGB")).astype(np.int16)
-    reg = (np.abs(a[:, COL_X:] - 255).sum(2) > 12)[100:760]
+    scura = a[100:760, COL_X:].mean() < 140
+    ref = np.median(a[:, -6:-2], axis=1)[:, None, :] if scura else np.full((a.shape[0], 1, 3), 255, np.int16)   # fondo
+    reg = (np.abs(a[:, COL_X:] - ref).sum(2) > 24)[100:760]
     righe = np.where(reg.any(1))[0]
     if len(righe) == 0:
         return None
@@ -247,14 +285,54 @@ def riquadro_docente(im):
             blocchi.append((ini, prec)); ini = y
         prec = y
     blocchi.append((ini, prec))
+    while len(blocchi) > 1 and blocchi[0][1] - blocchi[0][0] < 20:     # filetto sotto l'intestazione
+        blocchi = blocchi[1:]
     y0, y1 = blocchi[0]
-    if y1 - y0 < 150:
+    if y1 - y0 > 560 and y0 <= 330:      # il riquadro è attaccato ad altro contenuto: lo cerco dalla foto scura
+        return _riquadro_da_foto(a)
+    if y1 - y0 < 150 or y1 - y0 > 560 or y0 > 330:
         return None
     blk = a[100 + y0:100 + y1 + 1, COL_X:]
     gialli = ((blk[..., 0] > 225) & (blk[..., 1] > 195) & (blk[..., 2] < 90)).sum()
-    if gialli < 3000:      # niente fascia gialla: non è il riquadro del docente
+    lum = blk.mean(2)
+    scuri = (lum < 110).sum()       # tondo / riquadro con la persona
+    chiaro = float(ref.mean()) > 200
+    r_, g_, b_ = blk[..., 0], blk[..., 1], blk[..., 2]
+    pelle = ((r_ > 110) & (g_ > 60) & (b_ > 40) & (r_ > g_) & (g_ > b_) & ((r_ - g_) > 12) & ((r_ - g_) < 75) & ((g_ - b_) < 55) & ((r_ - b_) > 25)).sum()
+    gial = (blk[..., 0] > 225) & (blk[..., 1] > 195) & (blk[..., 2] < 90)
+    fascia = int((gial.sum(1) >= 150).sum()) >= 25      # fascia gialla piena col nome, non un'evidenziazione
+    # etichetta col nome e nome della materia, centrati sotto il tondo: fanno parte del riquadro
+    xs = np.where(reg[y0:y1 + 1].any(0))[0]
+    cx = (xs.min() + xs.max()) / 2
+    fine = y1
+    for b0, b1 in (blocchi[1:3] if y1 - y0 < 330 else []):
+        if b0 - fine > 60 or b1 - b0 > 170:
+            break
+        xb = np.where(reg[b0:b1 + 1].any(0))[0]
+        if abs((xb.min() + xb.max()) / 2 - cx) > 60 or xb.max() - xb.min() < 110:
+            break
+        fine = b1
+    tondo = chiaro and scuri >= 9000 and fine > y1 and (xs.max() - xs.min()) <= 470   # tondo scuro + etichetta sotto
+    if not (fascia or tondo or (pelle >= 500 and (gialli >= 3000 or (chiaro and scuri >= 9000)))):
         return None
-    return (COL_X, y0 + 100 - 8, 1920, y1 + 100 + 8)
+    return (COL_X, y0 + 100 - 8, 1920, fine + 100 + 8)
+
+
+def riempi_fondo(im, rq):
+    """Cancella il rettangolo rq col colore di fondo della pagina (campionato sopra e sotto, sfumato):
+    bianco sulle slide chiare, blu notte/gradiente sulle schede scure."""
+    a = np.asarray(im.convert("RGB")).astype(np.float32)
+    x0, y0, x1, y1 = rq
+    x1 = min(x1, a.shape[1]); y1 = min(y1, a.shape[0])
+    sopra = a[max(y0 - 5, 0):max(y0 - 1, 1), x0:x1].mean(0) if y0 > 6 else None
+    sotto = a[y1 + 2:y1 + 6, x0:x1].mean(0) if y1 + 6 < a.shape[0] else None
+    if sopra is None and sotto is None:
+        return im
+    if sopra is None: sopra = sotto
+    if sotto is None: sotto = sopra
+    t = np.linspace(0, 1, y1 - y0)[:, None, None]
+    a[y0:y1, x0:x1] = sopra[None] * (1 - t) + sotto[None] * t
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def _lunghe(maschera, minimo=200):
@@ -280,7 +358,7 @@ def card_accesa_come_le_altre(a):
     gruppi = []
     for y, x0, x1 in sorted(tratti):
         for gr in gruppi:
-            if y - gr["y1"] <= 3 and abs(x0 - gr["x0"]) < 8 and abs(x1 - gr["x1"]) < 8:
+            if y - gr["y1"] <= 3 and abs(x0 - gr["x0"]) < 30 and abs(x1 - gr["x1"]) < 30:
                 gr["y1"] = y; break
         else:
             gruppi.append({"y0": y, "y1": y, "x0": x0, "x1": x1})
@@ -290,7 +368,7 @@ def card_accesa_come_le_altre(a):
         for k, bo in enumerate(gruppi):
             if k <= i or i in usati or k in usati:
                 continue
-            if abs(t["x0"] - bo["x0"]) < 8 and abs(t["x1"] - bo["x1"]) < 8 and bo["y0"] - t["y1"] > 18:
+            if abs(t["x0"] - bo["x0"]) < 30 and abs(t["x1"] - bo["x1"]) < 30 and bo["y0"] - t["y1"] > 18:
                 usati.update((i, k))
                 x0, x1, y0, y1 = t["x0"], t["x1"], t["y0"], bo["y1"]
                 # rettangolo «vero» della card (come le altre: un poco più grande del bordo blu)
@@ -462,7 +540,7 @@ def main():
         if ty not in ("C", "T", "M"):
             rq = a.togli_docente or riquadro_docente(im)   # niente riquadro del docente né fascia col nome
             if rq:
-                ImageDraw.Draw(im).rectangle(rq, fill=(255, 255, 255))
+                im = riempi_fondo(im, rq)
         im = im.crop((0, 0, im.width, round(im.height * (1080 - CROP_BASSO) / 1080)))
         if im.width > JPG_W:
             im = im.resize((JPG_W, round(JPG_W * im.height / im.width)), Image.LANCZOS)
@@ -471,8 +549,14 @@ def main():
     for t, ty, k in sc:
         if ty == "TI":
             ancora = True; continue
-        raw = frame_alta(a.video, t, "%s/hi/%07.2f.png" % (a.lavoro, t))
-        im = prepara(raw, ty, True)
+        for dt in ((0, 1, 2, 3) if ty == "C" else (0, -1, -2)):
+            tt = max(0.0, t + dt)
+            raw = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
+            im = prepara(raw, ty, True)
+            if not pagina_sbiadita(im):
+                break
+        else:
+            print("   scartata (vuota/sbiadita):", k, t); continue
         righe = ocr_pagina(ocr, im)
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):

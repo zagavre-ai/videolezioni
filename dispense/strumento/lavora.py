@@ -9,6 +9,14 @@ Prima va fatto: git fetch --filter=blob:none origin '+refs/heads/revisione-*:ref
 import argparse, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CARTELLE = {"letteratura-V": "Letteratura italiana V anno", "storia-V": "Storia V anno", "storia-III": "Storia III anno",
+    "storia-arte-V": "Storia dell'arte V anno", "psicologia-I-II": "Psicologia I + II anno", "scienze-umane-III-V": "Scienze umane - triennio",
+    "moda-chimica-III-IV": "Chimica applicata e nobilitazione dei materiali per i prodotti della moda",
+    "moda-tecnologie-III": "Tecnologie dei materiali e dei processi produttivi e organizzativi della moda",
+    "moda-economia-III-IV": "Economia e marketing delle aziende della moda", "moda-laboratori-III-IV": "Laboratori tecnologici ed esercitazione",
+    "moda-ideazione-III-IV": "Ideazione, progettazione e industrializzazione dei prodotti di moda",
+    "alb-cucina-III-IV": "Laboratori dei servizi enogastronomici - settore cucina",
+    "alb-alimentazione-III-IV": "Scienza e cultura dell'alimentazione", "diritto-4222": "Diritto"}
 GITDIR = os.environ.get("DISPENSE_GITDIR", "/home/user/rv")
 DEST = os.environ.get("DISPENSE_DEST", "/home/user/dp")
 STRUM = os.path.join(REPO, "dispense", "strumento", "dispensa.py")
@@ -105,9 +113,10 @@ def main():
         S = json.load(open(wp + "/scheda.json"))
         materia = S["materia"]
         titolo = re.sub(r"\s*·\s*Parte\s*\d+\s*$", "", S["titolo"]).strip()
-        cart = os.path.join(DEST, "dispense", pulisci(materia.split(" ")[0]))
+        mt = re.match(r"(.*)-lez(\d+)", a.tag)
+        cart = os.path.join(DEST, "dispense", CARTELLE.get(mt.group(1), pulisci(materia.split(" ")[0])))
         os.makedirs(cart, exist_ok=True)
-        nome = "%s_%s_Parte%d" % (pulisci(materia.split(" ")[0]), pulisci(titolo), parte)
+        nome = "lez%02d_Parte%d_%s" % (int(mt.group(2)), parte, pulisci(titolo))
         out = os.path.join(cart, nome + "_dispensa.pdf"); outm = os.path.join(cart, nome + "_dispensa_MAPPE.pdf")
         r = subprocess.run([sys.executable, "-I", STRUM, "--video", vid, "--timeline", wp + "/timeline.json",
                             "--scheda", wp + "/scheda.json", "--materia", materia, "--titolo", titolo,
@@ -117,6 +126,14 @@ def main():
         print("Parte", parte, "rc", r.returncode, os.path.basename(out), "|", (r.stdout.strip().split("\n") or [""])[-1][:120])
         if r.returncode:
             print(r.stderr[-600:]); esito = 4
+        else:      # controllo duro obbligatorio: senza OK il PDF non si consegna
+            ctrl = os.path.join(os.path.dirname(__file__), "controllo_dispensa.py")
+            for f in (out, outm):
+                c = subprocess.run([sys.executable, ctrl, f, "--foglio", os.path.join(DEST, "fogli")], capture_output=True, text=True)
+                print("CONTROLLO", c.stdout.strip().split("\n")[-1][:200])
+                if c.returncode:
+                    ko = os.path.join(DEST, "da_correggere"); os.makedirs(ko, exist_ok=True)
+                    shutil.move(f, os.path.join(ko, os.path.basename(f))); esito = 5
         if not a.tieni:
             shutil.rmtree(wp, ignore_errors=True) if r.returncode == 0 else None
     return esito
