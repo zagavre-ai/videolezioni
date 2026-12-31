@@ -57,3 +57,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez13-p1 | OK · lez13_Parte1_Arte_e_architettura_in_Italia_dispensa.pdf | 73p 5p |
 | storia-arte-V-lez14-p1 | OK · lez14_Parte1_I_nuovi_realismi_dispensa.pdf | 55p 5p |
 | storia-arte-V-lez15-p1 | OK · lez15_Parte1_Arte_Informale_ed_Espressionismo_astratto_dispensa.pdf | 58p 6p |
+| storia-arte-V-lez16-p1 | OK · lez16_Parte1_Neodadaismo_e_Pop_Art_dispensa.pdf | 57p 6p |
