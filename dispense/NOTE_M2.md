@@ -102,3 +102,6 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     piene (a, n, o). Ora il pallino deve essere isolato (niente giallo entro 14 px a destra e a sinistra).
     Riga gialla piena di tabella (senza bordi arrotondati): il testo scuro spezzava i tratti gialli; ora si chiudono
     i buchi (chiusura orizzontale 61 px) prima di cercare i bordi.
+21. `togli_evidenziatore` su scheda scura: le grandi scritte gialle (es. «FINALE» di «Riepilogo finale») venivano
+    prese per evidenziatori e rovinate. Ora su fondo scuro un evidenziatore deve avere pieni di giallo i bordi
+    sopra e sotto del suo riquadro.

@@ -610,6 +610,9 @@ def card_gialla_come_le_altre(a):
             xx = np.arange(box.shape[1])[None, :, None]
             col = np.where(xx < confine, np.array((150, 185, 245), np.float32), np.array((255, 255, 255), np.float32))
             box[:] = fc * (1 - al[..., None]) + col * al[..., None]
+            ez = a[max(Y0 - 4, 0):Y1 + 5, max(X0 - 10, 0):min(X1 + 11, 1919)]      # resti gialli ai lati (angoli)
+            gz = (ez[..., 0] > 150) & (ez[..., 0] - ez[..., 2] > 60)
+            ez[gz] = fc
             from PIL import Image as _I, ImageDraw as _D
             ya2, yb2, xa2, xb2 = max(Y0 - 2, 0), Y1 + 3, max(X0 - 2, 0), min(X1 + 3, 1919)
             tmp = _I.fromarray(np.clip(a[ya2:yb2, xa2:xb2], 0, 255).astype(np.uint8))
@@ -717,6 +720,11 @@ def togli_evidenziatore(a, rq):
         _int = np.concatenate([a[max(_ya - 6, 0):_ya - 2, _xa:_xb].reshape(-1, 3), a[_yb + 2:_yb + 6, _xa:_xb].reshape(-1, 3)])
         if len(_int) and np.median(_int, axis=0).mean() < 128 and gi[sl].mean() < 0.6:
             continue
+        # M2: su scheda scura un evidenziatore vero ha i bordi gialli pieni (sopra e sotto); le grandi scritte gialle no
+        if len(_int) and np.median(_int, axis=0).mean() < 128:
+            gsl = gi[sl]
+            if min(gsl[:3].mean(), gsl[-3:].mean()) < 0.7:
+                continue
         ya, yb, xa, xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
         intorno = np.concatenate([a[max(ya - 6, 0):ya - 2, xa:xb].reshape(-1, 3), a[yb + 2:yb + 6, xa:xb].reshape(-1, 3)])
         fondo = np.median(intorno, axis=0) if len(intorno) else np.array((247, 248, 251), np.float32)
