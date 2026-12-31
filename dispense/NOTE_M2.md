@@ -45,3 +45,12 @@ accetta anche `--video FILE` per usare un video già scaricato).
 **Controllo (30/12, sera):** M2 usa il `controllo_dispensa.py` aggiornato dalla master, con due aggiunte più severe:
 il modello dei volti preso dalla copia locale se opencv non ce l'ha (altrimenti VOLTO non si controlla affatto)
 e la pagina SBIADITA su scheda scura (punto 7).
+
+**30/12 notte:** M2 è passata allo strumento veloce di M1 (fotogrammi di analisi 960 px) con sopra le correzioni M2
+ancora mancanti (punti 5–10 e copertina). In più:
+11. **Parti senza copertina nel video** (le Parti 2 e 3 di Storia V cominciano con sigla e spiegone): la
+    «copertina» trovata era il primo fotogramma dello spiegone. Ora, se la prima pagina non contiene il titolo della
+    lezione, la copertina si disegna con la grafica delle slide (logo, «MATERIA · VIDEOLEZIONE», titolo, trattino
+    blu), senza argomenti, e il falso fotogramma si toglie.
+12. **Controllo:** rimessa l'esclusione dei riquadri pastello dalla «pelle» (falso RIQUADRO_DOCENTE su «+50%»
+    e su una vignetta d'epoca in Storia V, pagine guardate a occhio).

@@ -35,6 +35,19 @@ NOMI = {"T": "Titolo", "D": "Lezione", "A": "Approfondimento", "M": "Mappa", "R"
 EPS_CAMBIO = 5.0     # differenza media (0-255) sulla fascia del titolo = cambio di slide
 FONT_DIR_CAND = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 _CAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "caratteri")
+
+from functools import lru_cache
+
+
+@lru_cache(maxsize=24)
+def apri(path):
+    """Fotogramma di analisi (1 fps). Può essere estratto ridotto (960x540, più veloce): si riporta a 1920x1080
+    perché tutte le misure sono in pixel a 1920. Le pagine della dispensa NON usano questi fotogrammi
+    (si estraggono a piena risoluzione dal video, solo quelli scelti)."""
+    im = Image.open(path)
+    im.load()
+    return im if im.width == 1920 else im.convert("RGB").resize((1920, 1080), Image.BILINEAR)
+
 def _reg(nome, file, riserva):
     try:
         pdfmetrics.registerFont(TTFont(nome, os.path.join(_CAR, file))); return nome
@@ -58,7 +71,7 @@ def estrai_1fps(video, d):
 
 def banda_titolo(path):
     # fascia alta della schermata (titolo), senza il tondo del docente: serve a vedere i cambi di slide
-    im = Image.open(path).convert("L").crop((0, 30, 1400, 190)).resize((140, 16))
+    im = apri(path).convert("L").crop((0, 30, 1400, 190)).resize((140, 16))
     return np.asarray(im, dtype=np.float32)
 
 
@@ -71,8 +84,8 @@ def trova_copertina(fs):
     from rapidocr_onnxruntime import RapidOCR
     ocr = RapidOCR()
     for t in range(10, min(80, len(fs) - 1), 2):
-        res, _ = ocr(np.asarray(Image.open(fs[t]).convert("RGB")))
-        if res and any("VIDEOLEZIONE" in x[1].upper().replace(" ", "") for x in res):
+        res, _ = ocr(np.asarray(apri(fs[t]).convert("RGB")))
+        if res and any(("VIDEOLEZIONE" in x[1].upper().replace(" ", "") or "INTRODUZIONE" in x[1].upper().replace(" ", "")) for x in res):
             return t + 1.0
     return 20.0
 
@@ -81,7 +94,7 @@ def scheda_titolo(fs, i0, i1):
     """La scheda di titolo (blu scuro) tra i0 e i1: il secondo più scuro e fermo."""
     n = len(fs)
     def g(i):
-        return np.asarray(Image.open(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
+        return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
     cand = []
     for i in range(i0, i1 + 1):
         m = float(g(i).mean())
@@ -94,7 +107,7 @@ def stabile(fs, i0, i1):
     """Il secondo più fermo tra i0 e i1 (fuori dalle dissolvenze)."""
     n = len(fs)
     def g(i):
-        return np.asarray(Image.open(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
+        return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
     best, bs = i0, 1e9
     for i in range(i0, i1 + 1):
         sc = float(np.abs(g(i) - g(i - 1)).mean() + np.abs(g(i) - g(i + 1)).mean())
@@ -108,7 +121,7 @@ def trova_crop(fs, ocr=None):
     si cerca, in basso, l'ultimo gruppo di righe con scritte."""
     tops = []
     for fr in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):
-        a = np.asarray(Image.open(fs[int(len(fs) * fr)]).convert("L")).astype(int)
+        a = np.asarray(apri(fs[int(len(fs) * fr)]).convert("L")).astype(int)
         diff = (np.abs(a[900:, :] - a[900:, 5:6]) > 10).sum(1)
         righe = np.where(diff > 15)[0]
         if len(righe) == 0:
@@ -144,7 +157,7 @@ def normalizza_timeline(tl, n):
 
 def contenuto(path):
     """Maschera piccola del contenuto (non sfondo) della parte sinistra, per vedere se sparisce roba."""
-    im = np.asarray(Image.open(path).convert("L").crop((0, 200, COL_X, 1040)).resize((142, 84)), dtype=np.float32)
+    im = np.asarray(apri(path).convert("L").crop((0, 200, COL_X, 960)).resize((284, 152)), dtype=np.float32)
     bg = float(np.median(im))
     return np.abs(im - bg) > 25
 
@@ -156,7 +169,7 @@ def nitido(fs, tt, start):
         return tt
     sd = {}
     for j in js:
-        sd[j] = float(np.asarray(Image.open(fs[j]).convert("L").crop((0, 200, COL_X, 1040)).resize((192, 112)), dtype=np.float32).std())
+        sd[j] = float(np.asarray(apri(fs[j]).convert("L").crop((0, 200, COL_X, 1040)).resize((192, 112)), dtype=np.float32).std())
     mx = max(sd.values())
     buoni = [j for j in js if sd[j] >= 0.93 * mx]
     return max(buoni)
@@ -167,7 +180,7 @@ def mappa_intera(fs, a, z):
     meno giallo (nessun riquadro acceso). Scarta i fotogrammi in dissolvenza (poco bianco)."""
     best, bk = max(a, z - 2), None
     for i in range(max(a, z - 8), max(a + 1, z)):
-        x = np.asarray(Image.open(fs[i]).convert("RGB").resize((320, 180)), dtype=np.int16)
+        x = np.asarray(apri(fs[i]).convert("RGB").resize((320, 180)), dtype=np.int16)
         mx, mn = x.max(2), x.min(2)
         bianco = (mn > 235).mean()
         if bianco < 0.25:
@@ -178,6 +191,16 @@ def mappa_intera(fs, a, z):
         if bk is None or key > bk:
             best, bk = i, key
     return best
+
+
+def fermo(fs, t):
+    """Il fotogramma non è in mezzo a una dissolvenza: uguale (a sinistra del docente) al secondo prima o dopo."""
+    i = int(t)
+    def g(j):
+        j = min(max(j, 0), len(fs) - 1)
+        return np.asarray(apri(fs[j]).convert("L").crop((0, 0, 1400, 960)).resize((140, 96)), dtype=np.float32)
+    a = g(i)
+    return min(float(np.abs(a - g(i - 1)).mean()), float(np.abs(a - g(i + 1)).mean())) < 2.5
 
 
 def mappa_migliore(fs, t):
@@ -238,14 +261,52 @@ def mappa_da_dissolvenza(best, fade):
     return Image.fromarray(out.astype(np.uint8))
 
 
+def copertina_sintetica(materia, titolo, logo_da):
+    """M2: Parte senza copertina nel video (le Parti 2 e 3 cominciano con lo spiegone): copertina con la stessa
+    grafica di quella delle slide (logo, «MATERIA · VIDEOLEZIONE», titolo, trattino blu), senza argomenti."""
+    from PIL import ImageDraw, ImageFont
+    im = Image.new("RGB", (1920, 1080), (255, 255, 255))
+    if logo_da is not None:
+        lg = np.asarray(logo_da.convert("RGB").resize((1920, 1080)))[0:135, 0:700].copy()
+        # solo il logo: tutto ciò che è a destra dell'ultimo pixel scuro del logo resta bianco
+        im.paste(Image.fromarray(lg), (0, 0))
+    d = ImageDraw.Draw(im)
+    fb = ImageFont.truetype(os.path.join(_CAR, "Figtree-Bold.ttf"), 26)
+    ft = ImageFont.truetype(os.path.join(_CAR, "BricolageGrotesque-ExtraBold.ttf"), 88)
+    lab = (materia.upper() + "  ·  VIDEOLEZIONE")
+    x = 80
+    for ch in lab:
+        d.text((x, 245), ch, font=fb, fill=(32, 96, 175)); x += d.textlength(ch, font=fb) + 3
+    tt = titolo if materia.lower().startswith("storia v") else titolo.upper()
+    righe, cur = [], ""
+    for w in tt.split():
+        prova = (cur + " " + w).strip()
+        if d.textlength(prova, font=ft) > 1240 and cur:
+            righe.append(cur); cur = w
+        else:
+            cur = prova
+    righe.append(cur)
+    y = 300
+    for r in righe:
+        d.text((80, y), r, font=ft, fill=(11, 21, 48)); y += 104
+    d.rectangle((80, y + 30, 160, y + 36), fill=(32, 96, 175))
+    return im
+
+
 def difetto(im):
     """Stessi criteri del controllo duro: pagina vuota o presa in dissolvenza (sbiadita)."""
     s = np.asarray(im.convert("RGB").resize((480, 255)), dtype=np.int16)
     lum = s.mean(axis=2)
     if lum.std() < 6:
         return "vuota"
+    f = np.asarray(im.convert("RGB"), dtype=np.int16)
+    if f.shape[1] == 1920:
+        bz = f[475:575, 1450:1820]
+        gial = (bz[..., 0] > 185) & (bz[..., 1] > 160) & (bz[..., 2] < 200) & (bz[..., 0] - bz[..., 2] > 60)
+        if gial.mean() > 0.6:
+            return "docente (dissolvenza)"
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
-    if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
+    if 95 < lum.mean() < 228 and (lum > 235).mean() < 0.35 and sat < 14:     # un po' più severo del controllo
         return "sbiadita"
     if lum.mean() < 100 and np.percentile(lum, 99.9) < 140:     # M2: dissolvenza su scheda scura
         return "sbiadita"
@@ -268,8 +329,16 @@ def scegli(tl, fs, copertina=None):
     def cambio_slide(i):
         if float(np.abs(b(i) - b(i - 1)).mean()) > EPS_CAMBIO:
             return True
-        p = c(i - 1); tot = p.sum()
-        return tot > 60 and (p & ~c(i)).sum() / tot > 0.3     # il contenuto di prima è sparito
+        p = c(i - 1); tot = p.sum(); q = c(i)
+        if tot > 240 and (p & ~q).sum() / tot > 0.3:     # il contenuto di prima è sparito
+            return True
+        # una sola card cambia (es. sotto un'immagine): si guarda zona per zona (griglia 4x4)
+        for ys in range(0, 152, 38):
+            for xs in range(0, 284, 71):
+                pc = p[ys:ys + 38, xs:xs + 71]; n_ = pc.sum()
+                if n_ > 120 and (pc & ~q[ys:ys + 38, xs:xs + 71]).sum() / n_ > 0.45:
+                    return True
+        return False
     scelte = []
     ha_cop = any(k == "COPERTINA" for k, _, _ in tl)
     for k, s, dur in tl:
@@ -279,7 +348,7 @@ def scegli(tl, fs, copertina=None):
         a, z = int(s), min(int(s + dur), n - 1)
         da = a
         if k == "COPERTINA":
-            scelte.append((a + 1.5, "C", k))    # copertina: prima che compaia l'elenco degli argomenti
+            scelte.append((s + 1.5, "C", k))    # tempo esatto (non arrotondato): la copertina scelta dalla timeline    # copertina: prima che compaia l'elenco degli argomenti
             continue
         if k == "SIGLA" and ha_cop:
             continue
@@ -301,7 +370,7 @@ def scegli(tl, fs, copertina=None):
                 continue
             da = a + 4
             t = "D"
-        if k in ("MAPFIN",) or t == "M":   # mappa: l'immagine intera (fine del pezzo, senza evidenziazione)
+        if k.startswith("MAPFIN") or t == "M":   # mappa: l'immagine intera (fine del pezzo, senza evidenziazione)
             scelte.append((mappa_intera(fs, a, z), "M", k)); continue
         # una schermata per slide (l'ultima prima del cambio)
         start = da
@@ -309,12 +378,12 @@ def scegli(tl, fs, copertina=None):
             cambio = i == z or cambio_slide(i)
             if cambio:
                 fine = i - 1 if i < z else z - 1
-                tt = min(fine, i - 2 if i < z else z - 1)   # 1,2 s prima, fuori dalla dissolvenza
+                tt = min(fine, i - 2 if i < z else z - 3)   # 1-3 s prima, fuori dalla dissolvenza
                 if tt - start >= 3:
                     scelte.append((nitido(fs, max(tt, start), start), t if k not in ("GLOSS", "RIPFIN", "COMPITI", "QV") else k, k))
                     start = i
                 elif i == z and not any(x[2] == k and x[0] is not None and x[0] >= start for x in scelte):
-                    scelte.append((max(start, z - 2), t, k))
+                    scelte.append((max(start, z - 3), t, k))
                 else:
                     start = i if i < z else start
     # scarta doppioni quasi identici (si confronta solo la parte sinistra: il docente si muove)
@@ -323,7 +392,7 @@ def scegli(tl, fs, copertina=None):
         if ty == "TI":
             ris.append((None, ty, k)); continue
         t = max(0, min(n - 1, t))
-        im = np.asarray(Image.open(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
+        im = np.asarray(apri(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
         if prev is not None and float(np.abs(im - prev).mean()) < 1.0:
             continue
         ris.append((t, ty, k)); prev = im
@@ -343,35 +412,21 @@ def riquadro_docente(im):
     gi = (zona[..., 0] > 200) & (zona[..., 1] > 175) & (zona[..., 2] < 120)
     if gi.sum() < 15000:
         return None
+    from scipy import ndimage      # solo il blocco giallo più grande (non i bordi delle card accese lì vicino)
+    lab, nl = ndimage.label(gi)
+    if nl > 1:
+        dim = ndimage.sum(gi, lab, range(1, nl + 1))
+        gi = lab == (int(np.argmax(dim)) + 1)
+        if gi.sum() < 15000:
+            return None
     ys, xs = np.where(gi)
     x0, x1 = int(np.percentile(xs, 1)) + 1380, int(np.percentile(xs, 99)) + 1380
     y0, y1 = int(np.percentile(ys, 1)) + 300, int(np.percentile(ys, 99)) + 300
-    ok = (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220)
-    if ok:
-        ok = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean() >= 0.45
-    if not ok:
-        # M2: altro giallo nella colonna (parole chiave, bordo di card): la fascia è il blocco più alto
-        # di righe con almeno 150 px gialli
-        righe = gi.sum(1) >= 150
-        blocchi, y = [], 0
-        while y < len(righe):
-            if righe[y]:
-                z = y
-                while z + 1 < len(righe) and righe[z + 1]:
-                    z += 1
-                blocchi.append((z - y, y, z)); y = z + 1
-            else:
-                y += 1
-        if not blocchi:
-            return None
-        _, by0, by1 = max(blocchi)
-        xs = np.where(gi[by0:by1 + 1].any(0))[0]
-        x0, x1 = int(np.percentile(np.where(gi[by0:by1 + 1])[1], 1)) + 1380, int(np.percentile(np.where(gi[by0:by1 + 1])[1], 99)) + 1380
-        y0, y1 = by0 + 300, by1 + 300
-        if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 40 <= y1 - y0 <= 220):
-            return None
-        if gi[by0:by1 + 1, x0 - 1380:x1 - 1380 + 1].mean() < 0.45:
-            return None
+    if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
+        return None
+    pieno = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean()
+    if pieno < 0.45:
+        return None
     return (1394, 130, min(1919, x1 + 50), min(1000, y1 + 36))
 
 
@@ -525,6 +580,8 @@ def togli_evidenziatore(a, rq):
         ya, yb, xa, xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
         intorno = np.concatenate([a[max(ya - 6, 0):ya - 2, xa:xb].reshape(-1, 3), a[yb + 2:yb + 6, xa:xb].reshape(-1, 3)])
         fondo = np.median(intorno, axis=0) if len(intorno) else np.array((247, 248, 251), np.float32)
+        if len(intorno) and float(np.abs(intorno - fondo).max(1).mean()) > 25:
+            continue        # attorno non c'è un fondo uniforme: è una foto o un dipinto, non un evidenziatore
         scuro = fondo.mean() < 128
         parola = np.array((150, 185, 245) if scuro else (32, 96, 175), np.float32)
         # quanto ogni pixel è «testo» (scuro) invece che giallo
@@ -547,32 +604,41 @@ def card_uguali(im):
     lum = reg.mean(2)
     chiaro = float(np.median(lum)) > 150
     out = reg.copy()
+    # foto e dipinti non si toccano: zone dove quasi niente è colore di fondo (finestra 41 px)
+    from scipy.ndimage import uniform_filter
+    _med = np.median(reg.reshape(-1, 3), axis=0)
+    if chiaro:
+        _fondo = (np.abs(reg - _med).max(2) < 28) | (reg.min(2) > 235)
+    else:   # schede scure: fondo sfumato, si schiarisce tutto in modo uniforme (come prima)
+        _fondo = np.ones(reg.shape[:2], bool)
+    foto = uniform_filter(_fondo.astype(np.float32), size=41) < 0.3
     if chiaro:
         full = np.asarray(im).astype(np.float32)
         full = card_accesa_come_le_altre(full)
         reg = full[200:, :].copy(); out = reg.copy(); mx, mn = reg.max(2), reg.min(2)
         giallo = (reg[..., 0] > 200) & (reg[..., 1] > 170) & (reg[..., 2] < 140) & (mx - mn > 80)
-        grigio = (mx - mn < 30) & (mx < 225)
+        grigio = (mx - mn < 30) & (mx < 225) & ~foto
+        giallo &= ~foto
         v = reg[..., 0]
         scuro = v * (v / 225.0) ** 1.6
         for ch in range(3):
             out[..., ch] = np.where(grigio, scuro, reg[..., ch])
         fill = (203, 210, 222)
     else:
-        w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85          # schiarisce il testo attenuato
+        w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85 * (~foto)          # schiarisce il testo attenuato
         for ch in range(3):
             out[..., ch] = reg[..., ch] + (255 - reg[..., ch]) * w
         fill = (70, 86, 124)
         # M2: il testo giallo della riga in corso diventa bianco come le altre (prima restava «vuoto»)
-        gtxt = (reg[..., 0] - reg[..., 2] > 50) & (reg[..., 0] > 90)
+        gtxt = (reg[..., 0] - reg[..., 2] > 50) & (reg[..., 0] > 90) & ~foto
         mxrg = np.maximum(reg[..., 0], reg[..., 1])
         for ch in range(3):
             out[..., ch] = np.where(gtxt, np.maximum(mxrg, out[..., ch]), out[..., ch])
         giallo = np.zeros_like(giallo)
     if rq is not None:     # non toccare il riquadro del docente: sparisce comunque
         r0, r1 = max(rq[1] - 200, 0), max(rq[3] - 200, 0)
-        out[r0:r1, rq[0] + 22:] = reg[r0:r1, rq[0] + 22:]     # M2: +22, il bordo delle card larghe si uniforma
-        giallo[r0:r1, rq[0] + 22:] = False
+        out[r0:r1, rq[0]:] = reg[r0:r1, rq[0]:]
+        giallo[r0:r1, rq[0]:] = False
     for ch, val in enumerate(fill):
         out[..., ch] = np.where(giallo, val, out[..., ch])
     a[200:, :] = out
@@ -673,15 +739,14 @@ def main():
     def da_scartare(testo):
         t = testo.replace("’", "'")
         tn = re.sub(r"\s+", "", t)
-        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verifica finale" in t
+        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verificafinale" in tn or "almenol'80" in tn
                 or "percontinuarealmeno" in tn or "rispondialledomande" in tn     # M2: scheda del quiz
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
-        rq = a.togli_docente or riquadro_docente(im)   # il docente non compare MAI (regola di Sara)
-        if normalizza and ty not in ("C", "T", "M"):     # M2: riquadro cercato PRIMA di togliere il giallo
+        if normalizza and ty not in ("C", "T", "M"):
             im = card_uguali(im)
-            rq = rq or riquadro_docente(im)
+        rq = a.togli_docente or riquadro_docente(im)   # il docente non compare MAI (regola di Sara)
         if rq:
             im = togli_docente(im, rq)
         im = togli_piede(im)
@@ -692,23 +757,17 @@ def main():
     for t, ty, k in sc:
         if ty == "TI":
             ancora = True; continue
-        raw = None
-        primo = None
-        # M2: oltre a sbiadita/vuota si scarta il fotogramma in dissolvenza incrociata (cambia in 0,4 s)
-        prove = (0, 1, 2, -1, 3, 4, -2, 5, 6) if ty == "C" else (0, -1, -2, 1, -3, 2)
-        for dt in prove:
+        raw = None; riserva = None
+        for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             if difetto(prepara(r_, "C", False)) is None:
-                r2 = frame_alta(a.video, tt + 0.4, "%s/hi/s%07.2f.png" % (a.lavoro, tt))
-                g1 = np.asarray(r_.convert("L").resize((160, 90)), dtype=np.float32)
-                g2 = np.asarray(r2.convert("L").resize((160, 90)), dtype=np.float32)
-                if np.abs(g1 - g2).mean() <= 4:
+                if ty in ("C", "T") or fermo(fs, tt):
                     raw = r_; t = tt; break
-                if primo is None:
-                    primo = (r_, tt)
-        if raw is None and primo is not None:
-            raw, t = primo
+                if riserva is None:
+                    riserva = (r_, tt)
+        if raw is None and riserva is not None:      # animazione che non si ferma mai: il primo fotogramma pulito
+            raw, t = riserva
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = prepara(raw, ty, True)
@@ -717,8 +776,7 @@ def main():
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
         if ty not in ("C", "T") and re.search(r"\bprof\b\.?|mazzotti|giorgio mazz", testo):
-            # M2: il docente non compare mai: se il suo nome resta nel testo è un fotogramma di passaggio
-            # (dissolvenza con la schermata del docente) o un riquadro non tolto: la pagina non si usa
+            # M2: il docente non compare mai: se il suo nome resta nel testo è un passaggio: pagina scartata
             print("   scartata (nome del docente nel fotogramma):", k, t); continue
         tns = re.sub(r"\s+", "", testo)   # M2: l'OCR a volte attacca le parole («concettocentrale»)
         if ty != "M" and ("concettocentrale" in tns or ("dateesequenze" in tns and "esempieopere" in tns)
@@ -739,9 +797,12 @@ def main():
     pulite = []
     for p_ in pagine:
         if pulite and p_[2] == "M" and pulite[-1][2] == "M":
-            prima = {re.sub(r"\W", "", x[1].lower()) for x in pulite[-1][1]} - {""}
-            ora = {re.sub(r"\W", "", x[1].lower()) for x in p_[1]} - {""}
-            stessa = p_[3] == pulite[-1][3] or (prima and len(prima & ora) >= 0.7 * len(prima))
+            def _parole(r):     # le righe della mappa senza legenda e intestazione
+                out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
+                return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
+                        "esempieopere", "conseguenze", "mappadel", "legenda", "centrostudi", "telesio"))}
+            prima, ora = _parole(pulite[-1][1]), _parole(p_[1])
+            stessa = (p_[3] == pulite[-1][3] and not p_[3].startswith("MAPFIN")) or (prima and len(prima & ora) >= 0.7 * len(prima))
             if stessa:      # la stessa mappa costruita ramo per ramo: resta la più completa
                 if len(p_[1]) >= len(pulite[-1][1]):
                     pulite[-1] = p_
@@ -800,6 +861,30 @@ def main():
                 pagine.pop(j)
                 break
 
+    # M2: la prima pagina è davvero la copertina? (il titolo della lezione deve esserci)
+    def _parole(x):
+        return [w for w in re.sub(r"[^a-z0-9àèéìòù ]", " ", x.lower().replace("’", "'").replace("'", " ")).split() if len(w) > 3]
+    pt = _parole(a.titolo)
+    def _e_copertina(p_):
+        if not p_ or p_[2] != "C":
+            return False
+        tx = " ".join(_parole(" ".join(x[1] for x in p_[1])))
+        tx2 = tx.replace(" ", "")
+        return not pt or sum(1 for w in pt if w in tx2) >= 0.6 * len(pt)
+    if not pagine or not _e_copertina(pagine[0]):
+        logo = next((p_[0] for p_ in pagine if p_[2] == "D"), None)
+        cim = copertina_sintetica(a.materia, a.titolo, logo)
+        if cim.width > JPG_W:
+            cim = cim.resize((JPG_W, round(JPG_W * cim.height / cim.width)), Image.LANCZOS)
+        crr = ocr_pagina(ocr, cim)
+        if pagine and pagine[0][2] == "C":
+            # la falsa copertina è il primo fotogramma dello spiegone (una card sola, ancora accesa):
+            # le schermate dopo lo contengono già, si toglie
+            print("   tolta la falsa copertina:", pagine[0][3])
+            pagine.pop(0)
+        pagine.insert(0, (cim, crr, "C", "COPERTINA", "", False))
+        print("   copertina: nel video non c'è, fatta con la grafica delle slide")
+
     # indice: i titoli degli argomenti sono le schede T (testo OCR della scheda)
     arg = []
     for i, (im, r, ty, k, _n, anc) in enumerate(pagine):
@@ -819,11 +904,18 @@ def main():
         ty, k = p[2], p[3]
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
-        if ty == "M" or k == "MAPFIN":
+        if ty == "M" or k.startswith("MAPFIN"):
             mappe.append(p)
-            voci_mappe.append(("Mappa della lezione" if k == "MAPFIN" else corrente, len(mappe) - 1))
+            voci_mappe.append(("Mappa della lezione" if k.startswith("MAPFIN") else (corrente or "Ripasso della parte precedente"), len(mappe) - 1))
         else:
             dispensa.append(p)
+    if sum(1 for v in voci_mappe if v[0] == "Mappa della lezione") > 1:
+        j_ = 0
+        for i_, v in enumerate(voci_mappe):
+            if v[0] == "Mappa della lezione":
+                j_ += 1
+                ordn = ["Prima", "Seconda", "Terza", "Quarta", "Quinta", "Sesta"][min(j_ - 1, 5)]
+                voci_mappe[i_] = ("%s mappa della lezione" % ordn, v[1])    # mai «lezione N»
     pos_disp = {id(p): max(n - 1, 0) for n, p in enumerate(dispensa)}   # posizione nel corpo (la copertina è la 0)
     voci_disp = [(titolo_di[i], pos_disp[id(pagine[i])]) for i, _ in arg if id(pagine[i]) in pos_disp]
 
@@ -860,8 +952,8 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
         xr = x0 + SW * 1840 / 1920
         yb = y0 + SH - SH * 330 / (1080 - CROP_BASSO)
         c.drawRightString(xr, yb, etichetta)
-        c.setFillColorRGB(1, 0.9, 0)
-        c.rect(xr - 40 * mm, yb - 5 * mm, 40 * mm, 2.2 * mm, stroke=0, fill=1)
+        c.setFillColorRGB(*BLU)      # sottolineatura blu (una barra gialla qui sembrerebbe la fascia del docente)
+        c.rect(xr - 14 * mm, yb - 5 * mm, 14 * mm, 1.6 * mm, stroke=0, fill=1)
     c.bookmarkPage("p1"); c.addOutlineEntry("Copertina", "p1", 0)
     c.showPage()
     c.setFillColorRGB(*BLU); c.setFont(FONT_TITOLI, 30)
