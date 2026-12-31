@@ -72,7 +72,12 @@ def analizza(img, mappa=False):
     if not mappa and giallo.mean() > 0.012 and scritte:
         # fascia piena: almeno una riga lunga di giallo
         righe = giallo.mean(axis=1)
-        if (righe > 0.35).sum() >= 3:
+        # (M1) fascia PIENA: almeno 3 righe di seguito (i bordi gialli sottili delle card sono righe isolate)
+        run_ = best_ = 0
+        for v_ in (righe > 0.35):
+            run_ = run_ + 1 if v_ else 0
+            best_ = max(best_, run_)
+        if best_ >= 3:
             err.append("FASCIA_GIALLA")
     sinistra = lum[:, : int(sw * .70)]
     if sinistra.mean() < 100:
