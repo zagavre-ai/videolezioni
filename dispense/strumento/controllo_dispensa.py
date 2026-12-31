@@ -69,6 +69,12 @@ def analizza(img, mappa=False):
         cg = np.where(giallo[righe_g].any(axis=0))[0]
         box_ = col[righe_g.min():righe_g.max() + 1, cg.min():cg.max() + 1]
         scritte = (box_.max(axis=2) < 110).mean() > 0.03
+        # (M1) sopra la fascia del docente c'è sempre il suo riquadro (foto): se sopra è fondo uniforme è un
+        # riquadro giallo di un'animazione, non la fascia
+        y0_ = righe_g.min(); h_ = int(sh * .15)
+        sopra = col[max(0, y0_ - h_):max(0, y0_ - 3), cg.min():cg.max() + 1]
+        if sopra.size == 0 or sopra.mean(axis=2).std() < 18 or (sopra.min(axis=2) < 225).mean() < 0.5:
+            scritte = False
     if not mappa and giallo.mean() > 0.012 and scritte:
         # fascia piena: almeno una riga lunga di giallo
         righe = giallo.mean(axis=1)
