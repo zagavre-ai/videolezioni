@@ -561,8 +561,7 @@ def card_gialla_come_le_altre(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     gi = (r > 200) & (g > 165) & (b < 140) & (a.max(2) - a.min(2) > 80)
     gi[:200] = False
-    gi[:, 1400:] = False
-    tratti = _lunghe(gi, 300)
+    tratti = [t_ for t_ in _lunghe(gi, 300) if t_[1] < 400]     # bordi di card (cominciano a sinistra), non la fascia
     righe = sorted({y for y, _, _ in tratti})
     if not righe:
         return a
@@ -627,6 +626,31 @@ def card_gialla_come_le_altre(a):
             if 10 <= h <= 40 and 10 <= w <= 40 and abs(h - w) <= 8 and sl[1].stop < 60 and \
                     np.abs(centro - interno).max() > 20:
                 z[max(sl[0].start - 2, 0):sl[0].stop + 2, max(sl[1].start - 2, 0):sl[1].stop + 2] = interno
+        if interno.mean() <= 128 and Y0 > 260:
+            # scheda scura: la riga accesa ha il fondo più chiaro e niente pallino; prende fondo e pallino della card sopra
+            sopra = a[Y0 - 60:Y0 - 22, X0 + 60:min(X0 + 700, X1)].reshape(-1, 3)
+            sopra = sopra[(sopra.mean(1) < 100) & ((sopra.max(1) - sopra.min(1)) < 50)]
+            if len(sopra) > 50:
+                fc = np.percentile(sopra, 30, axis=0)
+                box = a[Y0 + 1:Y1, X0 + 1:X1]
+                w_ = np.clip((box.mean(2) - 110) / 90.0, 0, 1)[..., None]     # testo chiaro resta
+                box[:] = box * w_ + fc * (1 - w_)
+                # pallino della card sopra
+                zs = a[max(Y0 - 140, 0):Y0 - 10, X0 + 5:X0 + 70]
+                lab_, n_ = ndimage.label(zs.min(2) > 75)
+                obj = [o_ for o_ in ndimage.find_objects(lab_) if o_ is not None and
+                       6 <= o_[0].stop - o_[0].start <= 24 and 6 <= o_[1].stop - o_[1].start <= 24]
+                if obj:
+                    o_ = obj[-1]
+                    patch = zs[max(o_[0].start - 3, 0):o_[0].stop + 3, max(o_[1].start - 3, 0):o_[1].stop + 3].copy()
+                    righe_t = np.where((a[Y0 + 4:Y1 - 4, X0 + 60:X1].min(2) > 200).sum(1) > 15)[0]
+                    if len(righe_t):
+                        r0 = righe_t[0]; r1 = r0
+                        while r1 + 1 in set(righe_t) and r1 - r0 < 60:
+                            r1 += 1
+                        cy = Y0 + 4 + (r0 + r1) // 2
+                        py = cy - patch.shape[0] // 2; px = X0 + 5 + max(o_[1].start - 3, 0)
+                        a[py:py + patch.shape[0], px:px + patch.shape[1]] = patch
     return a
 
 
@@ -715,6 +739,7 @@ def card_uguali(im):
         fill = (203, 210, 222)
     else:
         w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85 * (~foto)          # schiarisce il testo attenuato
+        w = w * np.clip((115 - (mx - mn)) / 30.0, 0, 1)      # M2: solo il testo grigio, non i bagliori blu dello sfondo
         for ch in range(3):
             out[..., ch] = reg[..., ch] + (255 - reg[..., ch]) * w
         fill = (70, 86, 124)

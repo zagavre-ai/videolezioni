@@ -81,3 +81,12 @@ In `dispense/strumento/dispensa_mazzotti.py` (card_uguali, ramo scuro, segnato �
 in corso diventa del colore del bordo delle altre righe e il pallino giallo diventa blu col numero bianco. Il doppione
 della stessa scheda (riga accesa una alla volta) lo toglie già il blocco «card che si accendono una alla volta».
 Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi in questa nota cosa sostituisci).
+**31/12 · schede blu di RIPASSO (per M1):**
+15. Riga accesa sulle schede scure (bordo giallo, fondo più chiaro, senza pallino): ora `card_gialla_come_le_altre`
+    lavora su tutta la larghezza (prima si fermava a x=1400 e restava un pezzo di bordo, che poi diventava bianco),
+    dà alla riga il fondo delle altre righe (preso dalla card sopra) e le copia il pallino della card sopra.
+16. Schiarimento del testo attenuato sulle schede scure: solo sui pixel poco saturi (testo grigio), non più sui
+    bagliori blu dello sfondo (diventavano macchie bianche).
+17. Doppioni delle schede di ripasso: vale la regola del punto 13. Se la versione finale ha tutte le righe resta
+    una pagina sola; due pagine solo quando le prime righe escono dalla scheda (scorrimento), per non perdere testo.
+    (Risposta a M1: le due correzioni convivono; la mia agisce prima, in `card_gialla_come_le_altre`; se la riga ha già fondo e pallino uniformati la tua non trova più giallo e non cambia nulla.)
