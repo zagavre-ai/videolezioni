@@ -594,13 +594,16 @@ def card_gialla_come_le_altre(a):
         # alone giallo fuori dal bordo -> colore di fuori; bordo -> colore interno
         alone = ring & gi
         a[alone] = interno
-        mezzo = ring & ((a.max(2) - a.min(2)) > 25) & (a.min(2) > 120)
+        if interno.mean() > 128:
+            mezzo = ring & ((a.max(2) - a.min(2)) > 25) & (a.min(2) > 120)
+        else:   # scheda scura: resti del bordo (giallo sfumato nel blu) = pixel con rosso alto
+            mezzo = ring & (a[..., 0] > interno[0] + 40) & (a[..., 0] > a[..., 2])
         a[mezzo] = interno
         # fondo come quello delle altre card (grigio chiaro), se le altre lo hanno
         reg_ = a[200:1000, 40:1400]
         cand = (reg_.min(2) > 232) & (reg_.max(2) < 250) & ((reg_.max(2) - reg_.min(2)) < 12)
         cand[Y0 - 200:Y1 - 200 + 1, max(X0 - 40, 0):X1 - 40 + 1] = False
-        if cand.mean() > 0.04:
+        if interno.mean() > 128 and cand.mean() > 0.04:
             bgc = np.median(reg_[cand], axis=0)
             box = a[Y0 + 2:Y1 - 1, X0 + 2:X1 - 1]
             w_ = np.clip((box.min(2) - 200) / 50.0, 0, 1)[..., None]       # bianco -> fondo; testo resta
@@ -684,6 +687,10 @@ def card_uguali(im):
     giallo = (reg[..., 0] > 200) & (reg[..., 1] > 170) & (reg[..., 2] < 140) & (mx - mn > 80)
     lum = reg.mean(2)
     chiaro = float(np.median(lum)) > 150
+    if not chiaro:      # M2: anche sulle schede scure la card accesa (bordo e pallino gialli) diventa come le altre
+        a = card_gialla_come_le_altre(a)
+        reg = a[200:, :].copy(); mx, mn = reg.max(2), reg.min(2); lum = reg.mean(2)
+        giallo = (reg[..., 0] > 200) & (reg[..., 1] > 170) & (reg[..., 2] < 140) & (mx - mn > 80)
     out = reg.copy()
     # foto e dipinti non si toccano: zone dove quasi niente è colore di fondo (finestra 41 px)
     from scipy.ndimage import uniform_filter
