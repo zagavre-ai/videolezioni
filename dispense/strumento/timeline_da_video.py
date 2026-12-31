@@ -249,7 +249,7 @@ def main():
             add("Q%d" % i, lim, "Quiz")
             if i == len(tappe):
                 # dopo l'ultimo quiz: fine della lezione
-                coda(fs, cl, tl, lim, n, add, stops)
+                coda(fs, cl, tl, lim, n, add, stops, F)
     if a.scheda_out:
         json.dump({"argomenti": scheda}, open(a.scheda_out, "w"), ensure_ascii=False, indent=1)
     json.dump(tl, open(a.out, "w"), ensure_ascii=False, indent=0)
@@ -259,13 +259,18 @@ def main():
             print("  ", e)
 
 
-def coda(fs, cl, tl, lim, n, add, stops):
+LEGENDA = ("concetto centrale", "concettocentrale", "date e sequenze", "dateesequenze", "esempi e opere", "esempieopere")
+
+
+def coda(fs, cl, tl, lim, n, add, stops, F=None):
     """Dopo l'ultimo quiz: glossario, ripasso finale, mappa finale, verifica, sigla finale, compiti.
     Ogni corsa si etichetta con l'OCR dell'intestazione, ogni 2 s (le schede cambiano dentro la stessa corsa blu)."""
     def etichetta(t, k):
         if k == "K":
             return "SIGLAFIN"
-        tx = ocr_testa(fs[t], (0, 0, 1500, 800))
+        tx = ocr_testa(fs[t], (0, 0, 1920, 800))
+        if k in ("W", "P", "D") and (any(x in tx for x in LEGENDA) or "mappa" in tx):
+            return "MAPFIN"
         if "tutti i contenuti" in tx or "diritti" in tx:
             return "SIGLAFIN"
         if "grazie per l'attenzione" in tx.replace("’", "'") and k != "N":
@@ -276,7 +281,7 @@ def coda(fs, cl, tl, lim, n, add, stops):
             return "COMP"
         if "glossario" in tx or "parole chiave" in tx:
             return "GL"
-        if k == "P" or "mappa" in tx:
+        if k == "P":
             return "MAPFIN"
         if "quiz" in tx:
             return "Q"
@@ -305,6 +310,18 @@ def coda(fs, cl, tl, lim, n, add, stops):
                              "MAPFIN": "Mappa della lezione", "RF": "Ripasso finale", "QX": "Quiz",
                              "COMP": "Compiti"}.get(lab, lab))
                 ultimo = lab
+    # due o più mappe di seguito: una chiave per mappa (MAPFIN, MAPFIN2, ...)
+    if F is not None:
+        q = 0
+        while q < len(tl):
+            if tl[q][0] == "MAPFIN":
+                s0 = int(tl[q][1]); e0 = int(tl[q + 1][1]) if q + 1 < len(tl) else n
+                pezzi = spezza_mappe(F, s0, e0)
+                for j, (a1, _) in enumerate(pezzi[1:], 2):
+                    tl.insert(q + j - 1, ["MAPFIN%d" % j, float(a1), "Mappa della lezione"])
+                q += len(pezzi)
+            else:
+                q += 1
 
 
 if __name__ == "__main__":

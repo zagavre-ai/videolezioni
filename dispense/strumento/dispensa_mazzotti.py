@@ -255,7 +255,7 @@ def scegli(tl, fs, copertina=None):
                 continue
             da = a + 4
             t = "D"
-        if k in ("MAPFIN",) or t == "M":   # mappa: l'immagine intera (fine del pezzo, senza evidenziazione)
+        if k.startswith("MAPFIN") or t == "M":   # mappa: l'immagine intera (fine del pezzo, senza evidenziazione)
             scelte.append((mappa_intera(fs, a, z), "M", k)); continue
         # una schermata per slide (l'ultima prima del cambio)
         start = da
@@ -653,9 +653,12 @@ def main():
     pulite = []
     for p_ in pagine:
         if pulite and p_[2] == "M" and pulite[-1][2] == "M":
-            prima = {re.sub(r"\W", "", x[1].lower()) for x in pulite[-1][1]} - {""}
-            ora = {re.sub(r"\W", "", x[1].lower()) for x in p_[1]} - {""}
-            stessa = p_[3] == pulite[-1][3] or (prima and len(prima & ora) >= 0.7 * len(prima))
+            def _parole(r):     # le righe della mappa senza legenda e intestazione
+                out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
+                return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
+                        "esempieopere", "conseguenze", "mappadel", "legenda", "centrostudi", "telesio"))}
+            prima, ora = _parole(pulite[-1][1]), _parole(p_[1])
+            stessa = (p_[3] == pulite[-1][3] and not p_[3].startswith("MAPFIN")) or (prima and len(prima & ora) >= 0.7 * len(prima))
             if stessa:      # la stessa mappa costruita ramo per ramo: resta la più completa
                 if len(p_[1]) >= len(pulite[-1][1]):
                     pulite[-1] = p_
@@ -686,9 +689,9 @@ def main():
         ty, k = p[2], p[3]
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
-        if ty == "M" or k == "MAPFIN":
+        if ty == "M" or k.startswith("MAPFIN"):
             mappe.append(p)
-            voci_mappe.append(("Mappa della lezione" if k == "MAPFIN" else corrente, len(mappe) - 1))
+            voci_mappe.append(("Mappa della lezione" if k.startswith("MAPFIN") else corrente, len(mappe) - 1))
         else:
             dispensa.append(p)
     pos_disp = {id(p): max(n - 1, 0) for n, p in enumerate(dispensa)}   # posizione nel corpo (la copertina è la 0)

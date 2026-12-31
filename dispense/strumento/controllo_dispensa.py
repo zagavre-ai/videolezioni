@@ -110,6 +110,8 @@ def controlla(pdf, foglio=None, dpi=60):
         img = Image.open(f)
         e = analizza(img)
         t = tx[i] if i < len(tx) else ""
+        if re.search(r"concetto\s*centrale|date\s*e\s*sequenze", t, re.I) and "RIQUADRO_DOCENTE" in e:
+            e.remove("RIQUADRO_DOCENTE")     # mappa (c'è la legenda): i riquadri pesca/paglierino non sono il docente
         if DOCENTE.search(t):
             e.append("DOCENTE_NOME:" + DOCENTE.search(t).group(0))
         if (i == 0 or True) and NUMLEZ.search(t):
