@@ -48,7 +48,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez09-p2 | OK | OK · 58 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 47 RIQUADRO_DOCENTE = illustrazione del buffet e caselle arancio dello schema, nessuna docente | 27.0 |
 | alb-cucina-III-IV-lez10-p1 | da fare | | |
 | alb-cucina-III-IV-lez10-p2 | OK | OK · 72 pag., 7 pag. · video git v/revisione-alb-cucina-III-IV-lez10 | 14.6 |
-| moda-chimica-III-IV-lez01-p1 | da fare | | |
+| moda-chimica-III-IV-lez01-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte1_Le_fibre_dispensa.pdf  pagine 71  bloccanti 2 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte1_Le_fibre_dispensa_MAPPE.pdf  pagine 7  bloccanti 0 []  volti da guardare [] | 20.0 |
 | moda-chimica-III-IV-lez02-p1 | da fare | | |
 | moda-chimica-III-IV-lez03-p1 | da fare | | |
 | moda-chimica-III-IV-lez03-p2 | da fare | | |
