@@ -36,3 +36,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez23-p1 | OK · lez23_Parte1_Primo_Levi_dispensa.pdf | 104p 6p |
 | letteratura-V-lez24-p1 | OK · lez24_Parte1_Leonardo_Sciascia_dispensa.pdf | 74p 5p |
 | letteratura-V-lez25-p1 | OK · lez25_Parte1_Pier_Paolo_Pasolini_dispensa.pdf | 51p 3p |
+| letteratura-V-lez26-p1 | OK · lez26_Parte1_Italo_Calvino_dispensa.pdf | 70p 3p |
