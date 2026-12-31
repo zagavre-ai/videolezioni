@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 12 · altre: 129
+Parti: 141 · OK: 13 · altre: 128
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -42,8 +42,8 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez06-p1 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez06; controllo: falso positivo guardato sul foglio — pag. 1 e 3 RIQUADRO_DOCENTE = illustrazione di alimenti della copertina, nessuna docente | 24.8 |
 | alb-cucina-III-IV-lez06-p2 | OK | OK · 50 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez06 | 19.8 |
 | alb-cucina-III-IV-lez07-p1 | OK | OK · 109 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez07 | 30.1 |
-| alb-cucina-III-IV-lez08-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez08_Parte1_Menù_dispensa.pdf  pagine 72  bloccanti 1 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez08_Parte1_Menù_dispensa_MAPPE.pdf  pagine 4  bloccanti 0 []  volti da guardare [] | 25.1 |
-| alb-cucina-III-IV-lez08-p2 | da fare | | |
+| alb-cucina-III-IV-lez08-p1 | OK | OK · 72 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez08; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione della copertina (menù e piatto), nessuna docente | 25.1 |
+| alb-cucina-III-IV-lez08-p2 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez08_Parte2_Menù_dispensa.pdf  pagine 79  bloccanti 1 ['NUMERO_LEZIONE']  volti da guardare []; OK             lez08_Parte2_Menù_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 19.6 |
 | alb-cucina-III-IV-lez09-p1 | da fare | | |
 | alb-cucina-III-IV-lez09-p2 | da fare | | |
 | alb-cucina-III-IV-lez10-p1 | da fare | | |
