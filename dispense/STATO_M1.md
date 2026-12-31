@@ -1,5 +1,9 @@
 # STATO M1 · dispense Mazzotti (Letteratura italiana V, Storia dell'arte V, Psicologia)
 
+Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2): prima circa 11-14 min
+(838 s: download 4, fotogrammi 163, timeline 277, PDF 386, controllo 7); dopo la versione veloce circa 7 min
+(420 s: download 0 perché anticipato, fotogrammi 97, timeline 47, PDF 270, controllo 4).
+
 | Parte | Esito |
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
