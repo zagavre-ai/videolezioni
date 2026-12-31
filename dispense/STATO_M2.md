@@ -26,3 +26,4 @@
 | storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
 | storia-V-lez13-p1 | DA RIFARE (copertina col riquadro della webcam senza fascia: corretto) |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
+| storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
