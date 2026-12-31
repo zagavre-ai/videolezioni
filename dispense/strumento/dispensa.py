@@ -505,6 +505,8 @@ def testo_invisibile(c, righe, x0, y0, w, h, iw, ih):
                 continue
         except Exception:
             pass
+        if re.search(r"lezione\s*$", txt, re.I):     # «Le parole della lezione» + «4C…» non diventi «lezione 4» (C1)
+            txt = txt.rstrip() + "."
         xs = [p[0] for p in box]; ys = [p[1] for p in box]
         bx, bw = min(xs), max(xs) - min(xs)
         by, bh = min(ys), max(ys) - min(ys)
