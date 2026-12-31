@@ -41,3 +41,7 @@ Difetti trovati sulla prima Parte (Scienze umane lez01) e corretti nella copia d
 
 La copia corretta è in `dispense/strumento_M2/` (`dispensa_mazzotti.py`, `fai_parte.py`, `controllo_dispensa.py`; `fai_parte.py` di M2
 accetta anche `--video FILE` per usare un video già scaricato).
+
+**Controllo (30/12, sera):** M2 usa il `controllo_dispensa.py` aggiornato dalla master, con due aggiunte più severe:
+il modello dei volti preso dalla copia locale se opencv non ce l'ha (altrimenti VOLTO non si controlla affatto)
+e la pagina SBIADITA su scheda scura (punto 7).
