@@ -61,3 +61,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez17-p1 | OK · lez17_Parte1_Le_ricerche_minimaliste_e_concettuali_dispensa.pdf | 67p 5p |
 | storia-arte-V-lez18-p1 | OK · lez18_Parte1_Postmodernità_e_globalizzazione_dispensa.pdf | 129p 5p |
 | psicologia-I-II-lez02-p1 | OK · lez02_Parte1_La_psicologia_nascita_e_sviluppi_dispensa.pdf | 38p 5p |
+| psicologia-I-II-lez02-p2 | OK · lez02_Parte2_La_psicologia_nascita_e_sviluppi_dispensa.pdf | 30p 10p |
