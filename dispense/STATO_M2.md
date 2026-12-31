@@ -16,3 +16,4 @@
 | storia-V-lez06-p1 | OK · pagine (dispensa, MAPPE): 75 5 · 12 min |
 | storia-V-lez07-p1 | OK · pagine (dispensa, MAPPE): 89 5 · OK al controllo corretto (prima: falso RIQUADRO_DOCENTE sul riquadro pastello «+50%», guardato) |
 | storia-V-lez08-p1 | OK · pagine (dispensa, MAPPE): 73 3 · 7 min |
+| storia-V-lez08-p2 | OK · pagine (dispensa, MAPPE): 94 6 · 13 min |
