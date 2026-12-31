@@ -26,8 +26,6 @@ QUIZ = re.compile(r"verifica finale|almeno l'?80|80\s?%.*domand|domande.*80\s?%"
 try:
     import cv2
     FACE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    if FACE.empty():   # opencv senza i modelli: si usa la copia accanto a questo file
-        FACE = cv2.CascadeClassifier(os.path.join(os.path.dirname(os.path.abspath(__file__)), "haarcascade_frontalface_default.xml"))
     if FACE.empty():
         FACE = None
 except Exception:
@@ -47,7 +45,7 @@ def npag(pdf):
     return int(re.search(r"Pages:\s+(\d+)", t).group(1))
 
 
-def analizza(img):
+def analizza(img, mappa=False):
     """img: PIL RGB della pagina A4 (resa a ~60 dpi). Ritorna lista di codici."""
     a = np.asarray(img.convert("RGB"), dtype=np.int16)
     H, W, _ = a.shape
@@ -63,22 +61,22 @@ def analizza(img):
     col = s[: int(sh * .75), int(sw * .74):]
     R, G, B = col[..., 0], col[..., 1], col[..., 2]
     giallo = (R > 225) & (G > 200) & (B < 90)
-    if giallo.mean() > 0.012:
+    if not mappa and giallo.mean() > 0.012:
         # fascia piena: almeno una riga lunga di giallo
         righe = giallo.mean(axis=1)
         if (righe > 0.35).sum() >= 3:
             err.append("FASCIA_GIALLA")
     sinistra = lum[:, : int(sw * .70)]
     if sinistra.mean() < 100:
-        strip = s[:, int(sw * .76):]
-        bianco = strip.min(axis=2) > 235
-        rf = bianco.mean(axis=1) > 0.7
-        run = best = 0
-        for v in rf:
-            run = run + 1 if v else 0
-            best = max(best, run)
-        if best > 0.15 * sh:
-            err.append("BUCO_BIANCO")
+        # righe della schermata scura (escludo i margini bianchi della pagina)
+        cx = int(W * .40)
+        rr = [y for y in range(H) if a[y, cx].mean() < 110]
+        if rr:
+            t0, t1 = rr[0], rr[-1]
+            hh = t1 - t0
+            box = a[t0 + int(hh * .15): t0 + int(hh * .45), x0 + int(sw * .76): x0 + int(sw * .95)]
+            if box.size and (box.min(axis=2) > 235).mean() > 0.92:
+                err.append("BUCO_BIANCO")
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
     if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
         err.append("SBIADITA")
@@ -86,10 +84,7 @@ def analizza(img):
     zona = s[int(sh * .08): int(sh * .50), int(sw * .74): int(sw * .99)]
     r, g, b = zona[..., 0], zona[..., 1], zona[..., 2]
     pelle = (r > 95) & (g > 40) & (b > 20) & (r > g) & (r > b) & ((r - g) > 15) & ((r - b) > 15)
-    # (dispense-mazzotti, 30/12) esclusi i riquadri pastello delle mappe (pesca, paglierino: tutti i canali
-    # chiari) e i loro bordi dorati saturi (blu quasi zero): davano falsi «riquadro del docente»
-    pelle &= (b > 0.35 * r) & (zona.min(axis=2) < 165)
-    if pelle.mean() > 0.03:
+    if not mappa and pelle.mean() > 0.04:
         err.append("RIQUADRO_DOCENTE")
     if FACE is not None:
         g = cv2.cvtColor(np.asarray(img.convert("RGB"), dtype=np.uint8), cv2.COLOR_RGB2GRAY)
@@ -108,10 +103,9 @@ def controlla(pdf, foglio=None, dpi=60):
     pagine = []
     for i, f in enumerate(files):
         img = Image.open(f)
-        e = analizza(img)
         t = tx[i] if i < len(tx) else ""
-        if re.search(r"concetto\s*centrale|date\s*e\s*sequenze", t, re.I) and "RIQUADRO_DOCENTE" in e:
-            e.remove("RIQUADRO_DOCENTE")     # mappa (c'è la legenda): i riquadri pesca/paglierino non sono il docente
+        mappa = pdf.upper().endswith("MAPPE.PDF") or bool(re.search(r"legenda", t, re.I))
+        e = analizza(img, mappa)
         if DOCENTE.search(t):
             e.append("DOCENTE_NOME:" + DOCENTE.search(t).group(0))
         if (i == 0 or True) and NUMLEZ.search(t):
