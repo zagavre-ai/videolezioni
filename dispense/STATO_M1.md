@@ -21,3 +21,4 @@
 | letteratura-V-lez13-p2 | PROBLEMA · dispensa di 30.6 MB (oltre 30) |
 | letteratura-V-lez14-p1 | OK · lez14_Parte1_Pirandello_dispensa.pdf | 48p |
 | letteratura-V-lez14-p2 | OK · lez14_Parte2_Pirandello_dispensa.pdf | 77p 6p |
+| letteratura-V-lez15-p1 | OK · lez15_Parte1_La_narrativa_tra_le_due_guerre_dispensa.pdf | 99p 3p |
