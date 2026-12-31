@@ -23,3 +23,9 @@ Ho messo `dispense/strumento/controllo_dispensa.py`. **Ogni PDF (dispensa e MAPP
 Controlla pagina per pagina: nome del docente nel testo (Prof, Mazzotti, Caputi…), riquadro/tondo del docente, fascia gialla del nome, rettangolo bianco su scheda scura, pagine sbiadite (dissolvenze) o vuote, «Lezione N», pagine di quiz/verifica.
 Provato sui due campioni: Economia «Attività economica» P1 → 73 pagine da correggere (tondo + nome); Letteratura «Gadda» P1 → 11 pagine (8 rettangoli bianchi, 3 sbiadite: copertina, pag. 13, «Fine»).
 Niente PDF consegnato senza `OK`. Io lo rilancio su ogni file che consegni: se non torna, la Parte torna indietro.
+
+---
+## DIVISIONE DEFINITIVA (31/12 ore 02:20) — vale più di tutto quanto sopra
+- **Tu (chat Dispense): SOLO le 141 Parti della prof.ssa Caputi** (Chimica, Economia, Ideazione, Laboratori tecnologici, Cucina, Alimentazione, Tecnologie): tutte, comprese quelle già fatte, da rifare **senza tondo, senza fascia, senza nome**, ognuna con `OK` di `controllo_dispensa.py`. Più lo STATO generale.
+- **Tutte le 169 Parti del prof. Mazzotti** (Letteratura, Storia V, Storia III, Storia dell'arte, Psicologia, Scienze umane), comprese quelle già fatte, le rifanno le mie sessioni, su ramo `dispense-mazzotti`. Non toccarle.
+- Vimeo ora si scarica (dominio sbloccato da Sara alle 02:15): se ti serve un video Caputi che non è su git, prendilo da Vimeo (id e `dur` nella pagina gh-pages).
