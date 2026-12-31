@@ -2,7 +2,6 @@
 
 | Parte | Esito |
 |---|---|
-| storia-V-lez05-p2 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez06-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez07-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez08-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
@@ -23,3 +22,4 @@
 | storia-V-lez04-p2 | DA RIFARE (righe gialle piene del glossario rovinate, corretto) |
 | storia-V-lez04-p3 | OK · pagine (dispensa, MAPPE): 46 5 · 12 min |
 | storia-V-lez05-p1 | OK · pagine (dispensa, MAPPE): 47 4 · 9 min |
+| storia-V-lez05-p2 | OK · pagine (dispensa, MAPPE): 49 4 · 11 min |
