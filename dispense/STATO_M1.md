@@ -35,3 +35,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez22-p1 | OK · lez22_Parte1_Elsa_Morante_dispensa.pdf | 93p |
 | letteratura-V-lez23-p1 | OK · lez23_Parte1_Primo_Levi_dispensa.pdf | 104p 6p |
 | letteratura-V-lez24-p1 | OK · lez24_Parte1_Leonardo_Sciascia_dispensa.pdf | 74p 5p |
+| letteratura-V-lez25-p1 | OK · lez25_Parte1_Pier_Paolo_Pasolini_dispensa.pdf | 51p 3p |
