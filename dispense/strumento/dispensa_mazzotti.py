@@ -216,7 +216,7 @@ def difetto(im):
         if gial.mean() > 0.6:
             return "docente (dissolvenza)"
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
-    if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
+    if 95 < lum.mean() < 228 and (lum > 235).mean() < 0.35 and sat < 14:     # un po' più severo del controllo
         return "sbiadita"
     return None
 
@@ -653,7 +653,7 @@ def main():
         if ty == "TI":
             ancora = True; continue
         raw = None; riserva = None
-        for dt in ((0, 1, 2, 3) if ty == "C" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
+        for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             if difetto(prepara(r_, "C", False)) is None:
