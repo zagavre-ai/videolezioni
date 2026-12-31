@@ -819,7 +819,9 @@ def main():
         if q + 1 < len(pagine) and p_[2] not in ("T", "C", "M") and pagine[q + 1][2] not in ("T", "C", "M") \
                 and not pagine[q + 1][5]:
             A, B = _righe(p_[1]), _righe(pagine[q + 1][1])
-            if A and len(A & B) >= 0.85 * len(A):
+            # una riga «c'è» anche se l'OCR ci ha attaccato il pallino davanti («o Realismo…»): basta il contenimento
+            dentro = sum(1 for x in A if x in B or any((x in y or y in x) for y in B if min(len(x), len(y)) >= 6))
+            if A and dentro >= 0.85 * len(A):
                 if p_[5]:       # era la prima pagina dell'argomento: il segnalibro passa alla pagina dopo
                     pagine[q + 1] = pagine[q + 1][:5] + (True,)
                 tolte += 1; continue
