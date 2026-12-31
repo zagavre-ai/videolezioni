@@ -190,8 +190,8 @@ def main():
         tc, t0 = cop[0], cop[1]
         ref = np.asarray(Image.open(fs[tc]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
         for k, s, z in cs:
-            if k == "K" and s < 3:
-                add("SIGLA", s, "Sigla")
+            if k == "K":
+                add("SIGLA", s, "Sigla")        # la sigla (fondo nero) può venire anche dopo la copertina
             elif s < t0:
                 add("SP", s, "Spiegone")
         add("COPERTINA", tc - 1.5, "Copertina")
@@ -203,6 +203,8 @@ def main():
                 continue
             im = np.asarray(Image.open(fs[t]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
             lab = "D00" if float(np.abs(im - ref).mean()) > 6 else "D0"
+            if cl[t] == "K":
+                lab = "SIGLA"
             if lab != ultimo:
                 add(lab, t if t > tc else t, "Introduzione"); ultimo = lab
 
