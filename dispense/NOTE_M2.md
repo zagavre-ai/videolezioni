@@ -14,4 +14,17 @@ Difetti trovati sulla prima Parte (Scienze umane lez01) e corretti nella copia d
    «svuotato» (lettere cave, rettangoli bianchi su alcune sillabe). Ora su scheda scura il testo giallo non è un
    evidenziatore (soglia di riempimento 0,6) e diventa bianco come le altre righe.
 
-Inoltre `fai_parte.py` di M2 accetta `--video FILE` per usare un video già scaricato.
+4. **Docente non tolto (Scienze umane lez02):** sotto la fascia gialla c'era altro giallo (bordo della card accesa,
+   parole chiave) e il riconoscimento della fascia falliva; poi `card_uguali` rendeva grigia la fascia e il docente
+   restava nella pagina (con nome e volto). Ora il riquadro si cerca sul fotogramma originale PRIMA di togliere il
+   giallo, e se il primo criterio fallisce la fascia è il blocco più alto di righe con almeno 150 px gialli.
+5. **Card larghe tagliate:** in alcune Parti le card arrivano fino a x≈1410; il riempimento cominciava a x=1394 e
+   tagliava il loro bordo destro. Ora il riempimento comincia dopo il bordo della card (se c'è).
+6. **Mappe a metà o con un riquadro ancora giallo nel PDF MAPPE:** i pezzi M della timeline a volte finiscono
+   prima che la mappa sia intera. Ora per ogni mappa si cercano, attorno al suo tempo, i fotogrammi con la stessa
+   domanda in alto e si prende quello con più riquadri pastello e meno giallo pieno; se il giallo resta fino alla
+   dissolvenza, si usa il fotogramma della dissolvenza riportato alla luminosità piena (colore vero del riquadro).
+   Poi si tolgono le mappe rimaste doppie.
+
+La copia corretta è in `dispense/strumento_M2/` (`dispensa_mazzotti.py`, `fai_parte.py`; `fai_parte.py` di M2
+accetta anche `--video FILE` per usare un video già scaricato).

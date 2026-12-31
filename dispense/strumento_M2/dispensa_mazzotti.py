@@ -180,6 +180,64 @@ def mappa_intera(fs, a, z):
     return best
 
 
+def mappa_migliore(fs, t):
+    """M2: tra i fotogrammi 1 fps vicini a t con la stessa domanda in alto (la stessa mappa), quello con più
+    riquadri pastello e meno giallo acceso; scarta le dissolvenze. None se non trova nulla."""
+    def car(i):
+        x = np.asarray(Image.open(fs[i]).convert("RGB").resize((320, 180)), dtype=np.int16)
+        mx, mn = x.max(2), x.min(2)
+        return x, (mn > 235).mean(), ((x[..., 0] > 230) & (x[..., 1] > 200) & (x[..., 2] < 70)).mean(), \
+            ((mx - mn > 18) & (mn > 150)).mean()
+    n = len(fs); c = min(max(int(round(t)), 0), n - 1)
+    ref = car(c)[0][3:24, :215].astype(np.float32)
+    cand = []
+    for verso in (-1, 1):
+        fuori = 0
+        i = c
+        while 0 <= i < n and abs(i - c) <= 40:
+            x, bianco, gi, pa = car(i)
+            stessa = np.abs(x[3:24, :215] - ref).mean() < 6
+            if not stessa or bianco < 0.25:
+                fuori += 1
+                if fuori >= 2:
+                    break
+            else:
+                fuori = 0
+                cand.append((pa, gi, i))
+            i += verso
+    if not cand:
+        return None
+    mx = max(c_[0] for c_ in cand)
+    buoni = [c_ for c_ in cand if c_[0] >= 0.97 * mx]
+    return min(buoni, key=lambda c_: (round(c_[1], 3), -c_[2]))[2]
+
+
+def mappa_da_dissolvenza(best, fade):
+    """M2: se nella mappa intera resta un riquadro acceso in giallo fino alla dissolvenza, il fotogramma della
+    dissolvenza ha già il colore vero del riquadro: si riporta alla luminosità piena (per ogni canale
+    fade = A*best + B, stimati fuori dal giallo) e lo si usa. None se non torna."""
+    b = np.asarray(best.convert("RGB")).astype(np.float32); f = np.asarray(fade.convert("RGB")).astype(np.float32)
+    gi = (b[..., 0] > 230) & (b[..., 1] > 200) & (b[..., 2] < 70)      # riempimento giallo pieno
+    if gi.mean() < 0.002:
+        return None
+    from scipy.ndimage import binary_dilation
+    fuori = ~binary_dilation(gi, iterations=12)
+    out = np.zeros_like(f)
+    for ch in range(3):
+        x, y = b[..., ch][fuori][::7], f[..., ch][fuori][::7]
+        A, B = np.polyfit(x, y, 1)
+        if not (0.3 < A < 0.97):
+            return None
+        out[..., ch] = (f[..., ch] - B) / A
+        res = np.abs(A * x + B - y).mean()
+        if res > 6:
+            return None
+    out = np.clip(out, 0, 255)
+    if ((out[..., 0] > 230) & (out[..., 1] > 200) & (out[..., 2] < 70)).mean() > 0.2 * gi.mean():
+        return None      # il giallo c'è ancora: non è la mappa spenta
+    return Image.fromarray(out.astype(np.uint8))
+
+
 def difetto(im):
     """Stessi criteri del controllo duro: pagina vuota o presa in dissolvenza (sbiadita)."""
     s = np.asarray(im.convert("RGB").resize((480, 255)), dtype=np.int16)
@@ -286,11 +344,32 @@ def riquadro_docente(im):
     ys, xs = np.where(gi)
     x0, x1 = int(np.percentile(xs, 1)) + 1380, int(np.percentile(xs, 99)) + 1380
     y0, y1 = int(np.percentile(ys, 1)) + 300, int(np.percentile(ys, 99)) + 300
-    if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
-        return None
-    pieno = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean()
-    if pieno < 0.45:
-        return None
+    ok = (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220)
+    if ok:
+        ok = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean() >= 0.45
+    if not ok:
+        # M2: altro giallo nella colonna (parole chiave, bordo di card): la fascia è il blocco più alto
+        # di righe con almeno 150 px gialli
+        righe = gi.sum(1) >= 150
+        blocchi, y = [], 0
+        while y < len(righe):
+            if righe[y]:
+                z = y
+                while z + 1 < len(righe) and righe[z + 1]:
+                    z += 1
+                blocchi.append((z - y, y, z)); y = z + 1
+            else:
+                y += 1
+        if not blocchi:
+            return None
+        _, by0, by1 = max(blocchi)
+        xs = np.where(gi[by0:by1 + 1].any(0))[0]
+        x0, x1 = int(np.percentile(np.where(gi[by0:by1 + 1])[1], 1)) + 1380, int(np.percentile(np.where(gi[by0:by1 + 1])[1], 99)) + 1380
+        y0, y1 = by0 + 300, by1 + 300
+        if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 40 <= y1 - y0 <= 220):
+            return None
+        if gi[by0:by1 + 1, x0 - 1380:x1 - 1380 + 1].mean() < 0.45:
+            return None
     return (1394, 130, min(1919, x1 + 50), min(1000, y1 + 36))
 
 
@@ -325,6 +404,17 @@ def togli_docente(im, rq):
     colore appena a sinistra e quello sul bordo destro (bianco sulle slide, blu/gradiente sulle schede scure)."""
     a = np.asarray(im.convert("RGB")).astype(np.float32).copy()
     x0, y0, x1, y1 = rq
+    # M2: in alcune Parti le card arrivano fin quasi a x=1410: il riempimento comincia dopo il loro bordo
+    # (bordo = avvallamento di luminosità tra x=1396 e 1422 su molte righe; l'ombra del docente non ne ha)
+    if float(np.median(a[y0:y1, 1900:1915].mean(2))) > 200:
+        L = a[y0:y1, 1390:1428].mean(2)
+        xs_ = []
+        for r_ in L:
+            for x in range(6, 33):
+                if r_[x] < r_[x - 3] - 6 and r_[x] < r_[x + 3] - 3 and r_[x] < 248:
+                    xs_.append(x); break
+        if len(xs_) > 0.1 * len(L):
+            x0 = max(x0, min(1426, 1390 + int(np.percentile(xs_, 90)) + 4))
     sx = a[y0:y1, max(x0 - 14, 0):x0 - 2]
     dx = a[y0:y1, min(x1 + 2, 1917):1920] if x1 < 1917 else a[y0:y1, 1915:1920]
     sin = np.median(sx, axis=1); des = np.median(dx, axis=1)
@@ -479,8 +569,8 @@ def card_uguali(im):
         giallo = np.zeros_like(giallo)
     if rq is not None:     # non toccare il riquadro del docente: sparisce comunque
         r0, r1 = max(rq[1] - 200, 0), max(rq[3] - 200, 0)
-        out[r0:r1, rq[0]:] = reg[r0:r1, rq[0]:]
-        giallo[r0:r1, rq[0]:] = False
+        out[r0:r1, rq[0] + 22:] = reg[r0:r1, rq[0] + 22:]     # M2: +22, il bordo delle card larghe si uniforma
+        giallo[r0:r1, rq[0] + 22:] = False
     for ch, val in enumerate(fill):
         out[..., ch] = np.where(giallo, val, out[..., ch])
     a[200:, :] = out
@@ -575,6 +665,7 @@ def main():
     SH = SW * 1080 / 1920
     # argomenti: titolo di ogni sezione T -> pagina
     pagine = []   # (img, righe_ocr, tipo, chiave)
+    TEMPI = {}
     os.makedirs(a.lavoro + "/hi", exist_ok=True)
     from PIL import ImageDraw
     def da_scartare(testo):
@@ -583,9 +674,10 @@ def main():
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
-        if normalizza and ty not in ("C", "T", "M"):
-            im = card_uguali(im)
         rq = a.togli_docente or riquadro_docente(im)   # il docente non compare MAI (regola di Sara)
+        if normalizza and ty not in ("C", "T", "M"):     # M2: riquadro cercato PRIMA di togliere il giallo
+            im = card_uguali(im)
+            rq = rq or riquadro_docente(im)
         if rq:
             im = togli_docente(im, rq)
         im = togli_piede(im)
@@ -621,7 +713,7 @@ def main():
             ty_ancora, ancora = True, False
         else:
             ty_ancora = False
-        pagine.append((im, righe, ty, k, norm, ty_ancora))
+        pagine.append((im, righe, ty, k, norm, ty_ancora)); TEMPI[id(im)] = t
         print("  ", k, t, ty, len(righe), "righe", flush=True)
 
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
@@ -637,6 +729,38 @@ def main():
                 continue
         pulite.append(p_)
     pagine = pulite
+    # M2: per ogni mappa si cerca, attorno al suo tempo, il fotogramma con la mappa INTERA e senza riquadro
+    # acceso (stessa domanda in alto); poi si tolgono le mappe rimaste doppie
+    nuove = []
+    for p_ in pagine:
+        if p_[2] == "M" and id(p_[0]) in TEMPI:
+            i_best = mappa_migliore(fs, TEMPI[id(p_[0])])
+            if i_best is not None:
+                r_ = frame_alta(a.video, float(i_best), "%s/hi/m%07.2f.png" % (a.lavoro, float(i_best)))
+                _b = np.asarray(r_.convert("RGB"))
+                if ((_b[..., 0] > 230) & (_b[..., 1] > 200) & (_b[..., 2] < 70)).mean() >= 0.002:
+                    # riquadro ancora giallo fino alla fine: si cerca la dissolvenza nei secondi dopo
+                    for dtf in np.arange(0.5, 8.01, 0.4):
+                        tf = round(float(i_best) + float(dtf), 2)
+                        rf = frame_alta(a.video, tf, "%s/hi/f%07.2f.png" % (a.lavoro, tf))
+                        rest = mappa_da_dissolvenza(r_, rf)
+                        if rest is not None:
+                            print("   mappa senza giallo (dalla dissolvenza):", p_[3], tf)
+                            r_ = rest; break
+                        if np.asarray(rf.convert("L")).mean() < 60:
+                            break
+                if difetto(prepara(r_, "C", False)) is None:
+                    im2 = prepara(r_, "M", False); rr = ocr_pagina(ocr, im2)
+                    if len(rr) >= len(p_[1]) - 1:
+                        p_ = (im2, rr, "M", p_[3], re.sub(r"[^a-z0-9]", "", " ".join(x[1] for x in rr).lower()), p_[5])
+                        print("   mappa intera:", p_[3], i_best, len(rr), "righe")
+        if nuove and p_[2] == "M" and nuove[-1][2] == "M" and \
+                difflib.SequenceMatcher(None, p_[4], nuove[-1][4]).ratio() >= 0.9:
+            if len(p_[1]) > len(nuove[-1][1]):
+                nuove[-1] = p_
+            continue
+        nuove.append(p_)
+    pagine = nuove
     # la copertina va per prima anche se prima c'è lo spiegone
     ci = next((i for i, p_ in enumerate(pagine) if p_[2] == "C"), None)
     if ci:
