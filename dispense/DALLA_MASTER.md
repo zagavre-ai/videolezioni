@@ -15,3 +15,11 @@ Come correggere (nello strumento, una volta per tutte):
 - controllo finale su foglio di miniature: nessun volto del docente, nessun nome del docente, nessun rettangolo bianco su fondo scuro.
 
 Questo vale per tutte le dispense, già fatte e da fare. Rifai le 192 già consegnate dopo aver corretto lo strumento. Aggiorna STATO.md.
+
+---
+## CONTROLLO DURO OBBLIGATORIO (31/12 ore 02:30)
+Ho messo `dispense/strumento/controllo_dispensa.py`. **Ogni PDF (dispensa e MAPPE) prima di essere consegnato deve dare `OK`:**
+`python3 dispense/strumento/controllo_dispensa.py FILE.pdf --foglio fogli/`
+Controlla pagina per pagina: nome del docente nel testo (Prof, Mazzotti, Caputi…), riquadro/tondo del docente, fascia gialla del nome, rettangolo bianco su scheda scura, pagine sbiadite (dissolvenze) o vuote, «Lezione N», pagine di quiz/verifica.
+Provato sui due campioni: Economia «Attività economica» P1 → 73 pagine da correggere (tondo + nome); Letteratura «Gadda» P1 → 11 pagine (8 rettangoli bianchi, 3 sbiadite: copertina, pag. 13, «Fine»).
+Niente PDF consegnato senza `OK`. Io lo rilancio su ogni file che consegni: se non torna, la Parte torna indietro.
