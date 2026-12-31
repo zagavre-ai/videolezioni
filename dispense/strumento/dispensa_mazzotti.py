@@ -472,6 +472,19 @@ def togli_evidenziatore(a, rq):
         if sl is None:
             continue
         h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if h >= 40 and w >= 200 and gi[sl].mean() > 0.6:
+            # card intera riempita di giallo (card «in corso» su fondo scuro): diventa come le altre card
+            # (fondo chiaro), il testo scuro resta
+            ya, yb, xa, xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+            intorno = np.concatenate([a[max(ya - 8, 0):ya - 3, xa:xb].reshape(-1, 3), a[yb + 3:yb + 8, xa:xb].reshape(-1, 3)])
+            if len(intorno) and np.median(intorno, axis=0).mean() < 128:
+                box = a[sl]
+                d = np.clip((Y.mean() - box.mean(2)) / (Y.mean() - 25.0), 0, 1)[..., None]
+                giallo_px = (box[..., 0] > 150) & (box[..., 2] < 150) & (box[..., 0] - box[..., 2] > 60)
+                card = np.array((236, 238, 243), np.float32)
+                nuovo = card * (1 - d) + np.array((11, 21, 48), np.float32) * d
+                a[sl] = np.where((giallo_px | (d[..., 0] > 0.05))[..., None], nuovo, box)
+                continue
         if not (14 <= h <= 95 and w >= 1.8 * h and w >= 60):
             continue
         box = a[sl]

@@ -61,7 +61,15 @@ def analizza(img, mappa=False):
     col = s[: int(sh * .75), int(sw * .74):]
     R, G, B = col[..., 0], col[..., 1], col[..., 2]
     giallo = (R > 225) & (G > 200) & (B < 90)
-    if not mappa and giallo.mean() > 0.012:
+    # (M1, 31/12) la fascia del docente ha il nome scritto sopra (scritte scure dentro il giallo); un quadrato
+    # giallo pieno di un dipinto o di una grafica (es. Mondrian in copertina) non ha scritte
+    righe_g = np.where(giallo.mean(axis=1) > 0.35)[0]
+    scritte = False
+    if len(righe_g):
+        cg = np.where(giallo[righe_g].any(axis=0))[0]
+        box_ = col[righe_g.min():righe_g.max() + 1, cg.min():cg.max() + 1]
+        scritte = (box_.max(axis=2) < 110).mean() > 0.03
+    if not mappa and giallo.mean() > 0.012 and scritte:
         # fascia piena: almeno una riga lunga di giallo
         righe = giallo.mean(axis=1)
         if (righe > 0.35).sum() >= 3:
@@ -86,7 +94,7 @@ def analizza(img, mappa=False):
     pelle = (r > 95) & (g > 40) & (b > 20) & (r > g) & (r > b) & ((r - g) > 15) & ((r - b) > 15)
     # (M1, 31/12) il riquadro del docente ha sempre sotto la fascia gialla del nome: «pelle» nella colonna destra
     # senza nessuna traccia di fascia è un dipinto o una foto della lezione (es. Turner), non il docente
-    traccia_fascia = ((giallo.mean(axis=1) > 0.25).sum() >= 2)
+    traccia_fascia = ((giallo.mean(axis=1) > 0.25).sum() >= 2) and scritte
     if not mappa and pelle.mean() > 0.04 and traccia_fascia:
         err.append("RIQUADRO_DOCENTE")
     if FACE is not None:
