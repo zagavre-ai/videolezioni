@@ -671,7 +671,8 @@ def main():
                 continue
             if ty == "T":       # scheda di titolo: blu notte pieno, mai mentre sfuma sulla slide (col docente sotto)
                 x_ = np.asarray(r_.convert("RGB").resize((240, 135)), dtype=np.int16)
-                if ((x_[..., 2] - x_[..., 0] > 12) & (x_.max(2) < 90)).mean() < 0.5:
+                bl = (x_[..., 2] - x_[..., 0] > 0.4 * x_[..., 2]) & (x_[..., 2] > 35)    # blu saturo (notte o acceso)
+                if bl.mean() < 0.5:
                     continue
             pr = prepara(r_, ty, True)
             if ty not in ("C", "T", "M") and difetto(pr) is not None:
