@@ -144,10 +144,11 @@ if(MP4){var v=document.createElement('video');v.id='vid';v.src=MP4;v.playsInline
  var cur0=0,st0=0,vp=null;P.t=function(){return P.paused?cur0:cur0+(performance.now()-st0)/1000};
  P.seek=function(x){cur0=x;st0=performance.now();vp&&vp.setCurrentTime(x).catch(function(){})};P.play=function(){vp&&vp.play().catch(function(){})};P.pause=function(){vp&&vp.pause().catch(function(){})};
  document.documentElement.classList.add('yt');
+ function audioOk(){try{vp.setVolume(1).catch(function(){});vp.getMuted().then(function(m){if(!m)return;vp.setMuted(false).catch(function(){}).then(function(){return vp.getMuted()}).then(function(m2){if(m2)avvisoAudio()})}).catch(function(){})}catch(x){}}function avvisoAudio(){if(document.getElementById('avvaudio'))return;var a=document.createElement('a');a.id='avvaudio';a.href=location.href;a.target='_blank';a.rel='noopener';a.textContent='\uD83D\uDD0A Non senti l\u2019audio? Tocca qui: la lezione si apre in una nuova scheda con l\u2019audio.';a.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;background:#FFE600;color:#0B1530;font:700 18px Figtree,Arial,sans-serif;padding:12px 18px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none';document.body.appendChild(a)}
  var s2=document.createElement('script');s2.src='https://player.vimeo.com/api/player.js';s2.onload=function(){vp=new Vimeo.Player(fr);
   vp.ready().then(function(){P.ready=true;try{vp.disableTextTrack()}catch(x){}return vp.getDuration()}).then(function(d){if(d)P.dur=d;resume();draw()});
   vp.on('timeupdate',function(e){cur0=e.seconds;st0=performance.now()});
-  vp.on('play',function(){P.paused=false;st0=performance.now();$('big').style.display='none';$('poster').classList.remove('on');started=true;if(open){P.pause()}});
+  vp.on('play',function(){audioOk();P.paused=false;st0=performance.now();$('big').style.display='none';$('poster').classList.remove('on');started=true;if(open){P.pause()}});
   vp.on('pause',function(){P.paused=true});vp.on('seeked',function(e){cur0=e.seconds;st0=performance.now()});vp.on('ended',function(){P.paused=true;ended()})};document.head.appendChild(s2);
 }else{
  function nocc(){try{yt.unloadModule('captions');yt.unloadModule('cc')}catch(x){}}
