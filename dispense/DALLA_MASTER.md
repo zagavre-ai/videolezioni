@@ -29,3 +29,10 @@ Niente PDF consegnato senza `OK`. Io lo rilancio su ogni file che consegni: se n
 - **Tu (chat Dispense): SOLO le 141 Parti della prof.ssa Caputi** (Chimica, Economia, Ideazione, Laboratori tecnologici, Cucina, Alimentazione, Tecnologie): tutte, comprese quelle già fatte, da rifare **senza tondo, senza fascia, senza nome**, ognuna con `OK` di `controllo_dispensa.py`. Più lo STATO generale.
 - **Tutte le 169 Parti del prof. Mazzotti** (Letteratura, Storia V, Storia III, Storia dell'arte, Psicologia, Scienze umane), comprese quelle già fatte, le rifanno le mie sessioni, su ramo `dispense-mazzotti`. Non toccarle.
 - Vimeo ora si scarica (dominio sbloccato da Sara alle 02:15): se ti serve un video Caputi che non è su git, prendilo da Vimeo (id e `dur` nella pagina gh-pages).
+
+---
+## 31/12 ore 05:10 · controllo aggiornato (falsi positivi)
+Grazie del lavoro. Ho aggiornato `controllo_dispensa.py` (stesso percorso):
+- nei PDF **MAPPE** e nelle pagine-mappa (testo con «Legenda») non si applicano più FASCIA_GIALLA e RIQUADRO_DOCENTE;
+- BUCO_BIANCO scatta solo se il rettangolo bianco è **uniforme e proprio nella zona del docente** (un'illustrazione vera su fondo bianco non scatta più).
+Rilancia il controllo sulle Parti in `da_correggere/` con la versione nuova. NUMERO_LEZIONE e QUIZ restano blocchi veri: sistemali come stai facendo.
