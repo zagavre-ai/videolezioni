@@ -29,5 +29,5 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez16-p1 | OK · lez16_Parte1_Umberto_Saba_dispensa.pdf | 74p 3p |
 | letteratura-V-lez17-p1 | OK · lez17_Parte1_Giuseppe_Ungaretti_e_l_Ermetismo_dispensa.pdf | 99p 4p |
 | letteratura-V-lez18-p1 | OK · lez18_Parte1_Eugenio_Montale_dispensa.pdf | 104p 5p |
-| letteratura-V-lez19-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['DOCENTE_NOME']  volti da guardare [] |
 | letteratura-V-lez20-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  2 ['DOCENTE_NOME']  volti da guardare [] |
+| letteratura-V-lez19-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['DOCENTE_NOME']  volti da guardare [] |
