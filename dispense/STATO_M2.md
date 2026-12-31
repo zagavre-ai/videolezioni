@@ -22,4 +22,4 @@
 | storia-V-lez08-p2 | OK · pagine (dispensa, MAPPE): 61 6 · 26 min |
 | storia-V-lez09-p1 | OK · pagine (dispensa, MAPPE): 55 3 · 17 min |
 | storia-V-lez09-p2 | OK · pagine (dispensa, MAPPE): 67 6 · 18 min |
-| storia-V-lez10-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  3 ['RIQUADRO_DOCENTE']  volti da guardare [] |
+| storia-V-lez10-p1 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 35 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 21-23: è lo stemma d'epoca del partito nella colonna destra, nessun docente |
