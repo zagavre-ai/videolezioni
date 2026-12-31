@@ -347,6 +347,10 @@ def togli_docente(im, rq):
     sin[sin.min(1) > 247] = 255; des[des.min(1) > 247] = 255      # fondo bianco: bianco puro, niente aloni
     w = np.linspace(0, 1, x1 - x0)[None, :, None]
     a[y0:y1, x0:x1] = sin[:, None, :] * (1 - w) + des[:, None, :] * w
+    # M2: sulle slide bianche il bordo sinistro può cadere sull'alone della card accesa o sull'ombra:
+    # se il fondo a destra è bianco, la riga si riempie di bianco puro (niente fasce grigie)
+    bianche = des.min(1) > 240
+    a[y0:y1, x0:x1][bianche] = 255
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
@@ -435,9 +439,16 @@ def togli_evidenziatore(a, rq):
         box = a[sl]
         if gi[sl].mean() < 0.35:
             continue
+        # M2: su scheda scura una riga di testo GIALLO (pillola in corso) non è un evidenziatore
+        _ya, _yb, _xa, _xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+        _int = np.concatenate([a[max(_ya - 6, 0):_ya - 2, _xa:_xb].reshape(-1, 3), a[_yb + 2:_yb + 6, _xa:_xb].reshape(-1, 3)])
+        if len(_int) and np.median(_int, axis=0).mean() < 128 and gi[sl].mean() < 0.6:
+            continue
         ya, yb, xa, xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
         intorno = np.concatenate([a[max(ya - 6, 0):ya - 2, xa:xb].reshape(-1, 3), a[yb + 2:yb + 6, xa:xb].reshape(-1, 3)])
         fondo = np.median(intorno, axis=0) if len(intorno) else np.array((247, 248, 251), np.float32)
+        if len(intorno) and float(np.abs(intorno - fondo).max(1).mean()) > 25:
+            continue        # attorno non c'è un fondo uniforme: è una foto o un dipinto, non un evidenziatore
         scuro = fondo.mean() < 128
         parola = np.array((150, 185, 245) if scuro else (32, 96, 175), np.float32)
         # quanto ogni pixel è «testo» (scuro) invece che giallo
@@ -460,22 +471,37 @@ def card_uguali(im):
     lum = reg.mean(2)
     chiaro = float(np.median(lum)) > 150
     out = reg.copy()
+    # foto e dipinti non si toccano: zone dove quasi niente è colore di fondo (finestra 41 px)
+    from scipy.ndimage import uniform_filter
+    _med = np.median(reg.reshape(-1, 3), axis=0)
+    if chiaro:
+        _fondo = (np.abs(reg - _med).max(2) < 28) | (reg.min(2) > 235)
+    else:   # schede scure: fondo sfumato, si schiarisce tutto in modo uniforme (come prima)
+        _fondo = np.ones(reg.shape[:2], bool)
+    foto = uniform_filter(_fondo.astype(np.float32), size=41) < 0.3
     if chiaro:
         full = np.asarray(im).astype(np.float32)
         full = card_accesa_come_le_altre(full)
         reg = full[200:, :].copy(); out = reg.copy(); mx, mn = reg.max(2), reg.min(2)
         giallo = (reg[..., 0] > 200) & (reg[..., 1] > 170) & (reg[..., 2] < 140) & (mx - mn > 80)
-        grigio = (mx - mn < 30) & (mx < 225)
+        grigio = (mx - mn < 30) & (mx < 225) & ~foto
+        giallo &= ~foto
         v = reg[..., 0]
         scuro = v * (v / 225.0) ** 1.6
         for ch in range(3):
             out[..., ch] = np.where(grigio, scuro, reg[..., ch])
         fill = (203, 210, 222)
     else:
-        w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85          # schiarisce il testo attenuato
+        w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85 * (~foto)          # schiarisce il testo attenuato
         for ch in range(3):
             out[..., ch] = reg[..., ch] + (255 - reg[..., ch]) * w
         fill = (70, 86, 124)
+        # M2: il testo giallo della riga in corso diventa bianco come le altre (prima restava «vuoto»)
+        gtxt = (reg[..., 0] - reg[..., 2] > 50) & (reg[..., 0] > 90) & ~foto
+        mxrg = np.maximum(reg[..., 0], reg[..., 1])
+        for ch in range(3):
+            out[..., ch] = np.where(gtxt, np.maximum(mxrg, out[..., ch]), out[..., ch])
+        giallo = np.zeros_like(giallo)
     if rq is not None:     # non toccare il riquadro del docente: sparisce comunque
         r0, r1 = max(rq[1] - 200, 0), max(rq[3] - 200, 0)
         out[r0:r1, rq[0]:] = reg[r0:r1, rq[0]:]
@@ -608,7 +634,9 @@ def main():
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
-        if ty != "M" and ("concetto centrale" in testo or "mappa del professore" in testo or "mappa della lezione" in testo):     # mappa riconosciuta dalla legenda
+        tns = re.sub(r"\s+", "", testo)   # M2: l'OCR a volte attacca le parole («concettocentrale»)
+        if ty != "M" and ("concettocentrale" in tns or ("dateesequenze" in tns and "esempieopere" in tns)
+                          or "mappadelprofessore" in tns or "mappadellalezione" in tns):     # mappa riconosciuta dalla legenda
             ty = "M"
             im = prepara(raw, ty, False); righe = ocr_pagina(ocr, im)
         norm = re.sub(r"[^a-z0-9]", "", testo)

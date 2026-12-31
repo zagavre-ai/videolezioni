@@ -17,3 +17,10 @@ Una Parte, dall'inizio alla fine (scarica da Vimeo, timeline, impagina, controll
   si carica dalla copia locale se opencv non ce l'ha.
 - `--materia`: la materia esatta come compare nell'intestazione del video. Se manca, quella di Letteratura V,
   Storia dell'arte V, Psicologia.
+
+Aggiornamento 30/12 sera: dentro `dispensa_mazzotti.py` ci sono anche le tre correzioni di M2 (NOTE_M2.md) e in più:
+foto e dipinti non vengono più toccati dalla «normalizzazione» delle card (prima i grigi delle foto si scurivano),
+l'evidenziatore si toglie solo se attorno c'è un fondo uniforme, cambio di card riconosciuto zona per zona
+(es. card che cambia sotto un dipinto), pagine prese in dissolvenza col docente sostituite da un secondo vicino.
+In `timeline_da_video.py`: mappa solo se la scheda ha legenda/«mappa» (le slide con dipinti hanno colori pastello),
+copertina = fotogramma completo, fermo e senza evidenziatore (anche col docente, che poi viene tolto).
