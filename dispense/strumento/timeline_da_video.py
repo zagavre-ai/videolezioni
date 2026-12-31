@@ -40,6 +40,7 @@ def apri(path):
     im.load()
     return im if im.width == 1920 else im.convert("RGB").resize((1920, 1080), Image.BILINEAR)
 
+@lru_cache(maxsize=4096)
 def ocr_testa(path, box=(0, 0, 1500, 420)):
     """OCR dell'intestazione (in alto a sinistra), in minuscolo."""
     global _OCR
@@ -306,10 +307,16 @@ def coda(fs, cl, tl, lim, n, add, stops, F=None):
     while t < n and cl[t] == "N" and "quiz" in ocr_testa(fs[t]):
         t += 1
     ultimo = None
+    prec = None      # (fotogramma ridotto, etichetta): se la schermata non è cambiata non si rifà l'OCR
     for k, s, e in corse(cl[t:]):
         s, e = s + t, e + t
         for u in range(s, e, 2):
-            lab = etichetta(u, k)
+            im = np.asarray(Image.open(fs[u]).convert("L").resize((160, 90)), np.float32)
+            if prec is not None and prec[2] == k and float(np.abs(im - prec[0]).mean()) < 4:
+                lab = prec[1]
+            else:
+                lab = etichetta(u, k)
+            prec = (im, lab, k)
             if lab == "Q":
                 lab = "VE"
             if lab != ultimo:

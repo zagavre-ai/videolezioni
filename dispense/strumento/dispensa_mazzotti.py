@@ -649,6 +649,7 @@ def main():
             im = im.resize((JPG_W, round(JPG_W * im.height / im.width)), Image.LANCZOS)
         return im
     ancora = False
+    ultima_picc = None
     for t, ty, k in sc:
         if ty == "TI":
             ancora = True; continue
@@ -666,6 +667,11 @@ def main():
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = prepara(raw, ty, True)
+        # doppione evidente (stessa immagine della pagina prima): si scarta senza OCR (che è la parte lenta)
+        picc = np.asarray(im.convert("L").resize((192, 108)), dtype=np.float32)
+        if pagine and ty not in ("T", "C", "M") and pagine[-1][2] not in ("C",) and ultima_picc is not None \
+                and float(np.abs(picc - ultima_picc).mean()) < 0.8:
+            print("   doppione (immagine):", k, t); continue
         righe = ocr_pagina(ocr, im)
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
@@ -682,7 +688,7 @@ def main():
             ty_ancora, ancora = True, False
         else:
             ty_ancora = False
-        pagine.append((im, righe, ty, k, norm, ty_ancora))
+        pagine.append((im, righe, ty, k, norm, ty_ancora)); ultima_picc = picc
         print("  ", k, t, ty, len(righe), "righe", flush=True)
 
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
