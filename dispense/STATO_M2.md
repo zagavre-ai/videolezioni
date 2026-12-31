@@ -24,7 +24,7 @@
 | storia-V-lez11-p1 | OK · pagine (dispensa, MAPPE): 79 5 · 19 min |
 | storia-V-lez12-p1 | OK · pagine (dispensa, MAPPE): 31 4 · 15 min |
 | storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
-| storia-V-lez13-p1 | DA RIFARE (copertina col riquadro della webcam senza fascia: corretto) |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
 | storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
 | storia-V-lez14-p1 | DA RIFARE (resto di fascia inclinata; falsi FASCIA_GIALLA sull'etichetta APPROFONDIMENTO: corretti) |
+| storia-V-lez13-p1 | OK · pagine (dispensa, MAPPE): 72 4 · 18 min |
