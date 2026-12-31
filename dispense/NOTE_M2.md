@@ -106,3 +106,4 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     prese per evidenziatori e rovinate. Ora su fondo scuro un evidenziatore deve avere pieni di giallo i bordi
     sopra e sotto del suo riquadro.
 22. Slide ancora vuota (tabella con la sola intestazione) seguita dalla stessa slide piena: la pagina vuota si toglie.
+23. Card BIANCA con bordo giallo su scheda scura (glossario «Le parole chiave della lezione»): ora diventa scura come le altre, testo bianco.

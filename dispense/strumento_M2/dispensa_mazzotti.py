@@ -620,6 +620,28 @@ def card_gialla_come_le_altre(a):
             a[ya2:yb2, xa2:xb2] = np.asarray(tmp).astype(np.float32)
             continue
         interno = np.median(a[Y0 + t + 2:Y1 - t - 2, X0 + t + 4:X0 + t + 30].reshape(-1, 3), axis=0)
+        pag = float(np.median(a[200:1000:4, 40:1400:4].reshape(-1, 3), axis=0).mean())
+        if pag < 100 and interno.mean() > 200:
+            # M2: card BIANCA (bordo giallo) su scheda scura: diventa scura come le altre, testo bianco
+            amb = np.concatenate([a[Y1 + 25:Y1 + 60, X0 + 80:X1 - 30].reshape(-1, 3), a[max(Y0 - 60, 0):Y0 - 25, X0 + 80:X1 - 30].reshape(-1, 3)])
+            amb = amb[(amb.mean(1) < 90) & ((amb.max(1) - amb.min(1)) < 50)]
+            fc = np.percentile(amb, 60, axis=0) if len(amb) > 100 else np.array((14, 22, 45), np.float32)
+            ya, yb, xa, xb = max(Y0 - 6, 0), Y1 + 7, max(X0 - 14, 0), min(X1 + 15, 1919)
+            box = a[ya:yb, xa:xb]
+            gb = (box[..., 0] > 150) & (box[..., 0] - box[..., 2] > 60)        # bordo e alone gialli
+            lum_ = box.mean(2)
+            al = np.clip((interno.mean() - lum_) / (interno.mean() - 40), 0, 1)
+            nuovo = fc * (1 - al[..., None]) + 255 * al[..., None]
+            dentro = np.zeros(lum_.shape, bool)
+            dentro[Y0 - ya:Y1 - ya + 1, X0 - xa:X1 - xa + 1] = True
+            sel = dentro & ~gb
+            # il pallino (disco giallo col numero) resta: lo uniforma il passo «M1» delle schede scure
+            pz = np.zeros(lum_.shape, bool); pz[Y0 - ya:Y1 - ya + 1, X0 - xa + t:X0 - xa + t + 62] = True
+            disco = pz & ~gb & (box[..., 0] - box[..., 2] > 60)
+            sel &= ~disco
+            box[sel] = nuovo[sel]
+            box[gb & ~disco] = fc
+            continue
         fuori = np.median(a[max(Y0 - 14, 0):Y0 - 8, X0:X1].reshape(-1, 3), axis=0)
         ring = np.zeros(a.shape[:2], bool)
         ya, yb, xa, xb = max(Y0 - 4, 0), Y1 + 5, max(X0 - 16, 0), min(X1 + 17, 1919)
