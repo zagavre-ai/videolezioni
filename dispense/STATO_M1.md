@@ -63,3 +63,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez02-p1 | OK · lez02_Parte1_La_psicologia_nascita_e_sviluppi_dispensa.pdf | 38p 5p |
 | psicologia-I-II-lez02-p2 | OK · lez02_Parte2_La_psicologia_nascita_e_sviluppi_dispensa.pdf | 30p 10p |
 | psicologia-I-II-lez03-p1 | OK · lez03_Parte1_La_percezione_la_mente_e_la_realtà_dispensa.pdf | 55p 10p |
+| psicologia-I-II-lez04-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['FASCIA_GIALLA']  volti da guardare [] |
