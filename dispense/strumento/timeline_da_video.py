@@ -164,7 +164,7 @@ def main():
         if k in ("W", "D") and z - s >= 2:
             for t in range(s, min(z, s + 30), 2):
                 tx = ocr_testa(fs[min(t + 1, z - 1)])
-                if "videolezione" in tx.replace(" ", ""):
+                if "videolezione" in tx.replace(" ", "") or "introduzione" in tx.replace(" ", ""):
                     # la copertina completa: il fotogramma con più scritte (l'elenco degli argomenti può comparire
                     # dopo) e senza evidenziatore giallo, prima che arrivi il docente
                     best, bk = min(t + 1, z - 1), None

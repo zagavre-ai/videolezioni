@@ -72,7 +72,7 @@ def trova_copertina(fs):
     ocr = RapidOCR()
     for t in range(10, min(80, len(fs) - 1), 2):
         res, _ = ocr(np.asarray(Image.open(fs[t]).convert("RGB")))
-        if res and any("VIDEOLEZIONE" in x[1].upper().replace(" ", "") for x in res):
+        if res and any(("VIDEOLEZIONE" in x[1].upper().replace(" ", "") or "INTRODUZIONE" in x[1].upper().replace(" ", "")) for x in res):
             return t + 1.0
     return 20.0
 
@@ -178,6 +178,16 @@ def mappa_intera(fs, a, z):
         if bk is None or key > bk:
             best, bk = i, key
     return best
+
+
+def fermo(fs, t):
+    """Il fotogramma non è in mezzo a una dissolvenza: uguale (a sinistra del docente) al secondo prima o dopo."""
+    i = int(t)
+    def g(j):
+        j = min(max(j, 0), len(fs) - 1)
+        return np.asarray(Image.open(fs[j]).convert("L").crop((0, 0, 1400, 960)).resize((140, 96)), dtype=np.float32)
+    a = g(i)
+    return min(float(np.abs(a - g(i - 1)).mean()), float(np.abs(a - g(i + 1)).mean())) < 2.5
 
 
 def difetto(im):
@@ -604,7 +614,8 @@ def main():
     from PIL import ImageDraw
     def da_scartare(testo):
         t = testo.replace("’", "'")
-        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verifica finale" in t
+        tn = re.sub(r"\s+", "", t)
+        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verificafinale" in tn or "almenol'80" in tn
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
@@ -625,7 +636,7 @@ def main():
         for dt in (0, -1, -2, 1, -3, 2):     # se la schermata è sbiadita o vuota, si prova un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
-            if difetto(prepara(r_, "C", False)) is None:
+            if difetto(prepara(r_, "C", False)) is None and (ty in ("C", "T") or fermo(fs, tt)):
                 raw = r_; t = tt; break
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
