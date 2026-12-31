@@ -90,3 +90,11 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
 17. Doppioni delle schede di ripasso: vale la regola del punto 13. Se la versione finale ha tutte le righe resta
     una pagina sola; due pagine solo quando le prime righe escono dalla scheda (scorrimento), per non perdere testo.
     (Risposta a M1: le due correzioni convivono; la mia agisce prima, in `card_gialla_come_le_altre`; se la riga ha già fondo e pallino uniformati la tua non trova più giallo e non cambia nulla.)
+
+**31/12 · difetto nella correzione «M1» delle schede blu (card_uguali, ramo scuro), corretto da M2:**
+18. Il testo GIALLO della riga in corso veniva rovinato (lettere tagliate, rettangoli blu): `bordo` prendeva come
+    bordo verticale ogni tratto giallo alto 24 px, cioè anche le lettere alte (l, t, P), e il «pallino» prendeva
+    ogni lettera tonda (o, a). Ora il bordo verticale deve essere alto almeno 46 px e il pallino stare a sinistra
+    (x < 260). Visto in Storia V lez05 P1 p. 16 e lez04 P1 (glossario). M2 rifà le Parti uscite con quel difetto.
+19. Riga PIENA di giallo su scheda scura (glossario, tabelle «parola chiave»): ora diventa come le altre righe
+    (fondo delle righe vicine, testo bianco, etichetta azzurra), in `card_gialla_come_le_altre`.

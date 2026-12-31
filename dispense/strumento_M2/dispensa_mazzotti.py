@@ -662,7 +662,7 @@ def card_gialla_come_le_altre(a):
             if len(sopra) > 50:
                 fc = np.percentile(sopra, 30, axis=0)
                 box = a[Y0 + 1:Y1, X0 + 1:X1]
-                w_ = np.clip((box.mean(2) - 110) / 90.0, 0, 1)[..., None]     # testo chiaro resta
+                w_ = np.clip((box.max(2) - 120) / 90.0, 0, 1)[..., None]     # testo chiaro (bianco o giallo) resta
                 box[:] = box * w_ + fc * (1 - w_)
                 # pallino della card sopra
                 zs = a[max(Y0 - 140, 0):Y0 - 10, X0 + 5:X0 + 70]
@@ -781,7 +781,7 @@ def card_uguali(im):
         # nessuna riga evidenziata
         from scipy.ndimage import binary_opening, binary_dilation
         largo = binary_opening(gtxt, np.ones((1, 7), bool))
-        bordo = binary_opening(gtxt, np.ones((1, 120), bool)) | (binary_opening(gtxt, np.ones((24, 1), bool)) & ~largo)
+        bordo = binary_opening(gtxt, np.ones((1, 120), bool)) | (binary_opening(gtxt, np.ones((46, 1), bool)) & ~largo)   # M2: 46 px, le lettere alte non sono bordo
         bordo = binary_dilation(bordo, np.ones((3, 3), bool)) & (gtxt | (reg.max(2) > 120))
         for ch, val in enumerate((52, 66, 102)):
             out[..., ch] = np.where(bordo, val, out[..., ch])
@@ -792,7 +792,7 @@ def card_uguali(im):
             if sl is None:
                 continue
             h_, w_ = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
-            if 16 <= h_ <= 48 and 16 <= w_ <= 48 and abs(h_ - w_) <= 8:
+            if 16 <= h_ <= 48 and 16 <= w_ <= 48 and abs(h_ - w_) <= 8 and sl[1].start < 260:   # M2: solo a sinistra (le «o» del testo no)
                 y_, x_ = slice(sl[0].start - 2, sl[0].stop + 2), slice(sl[1].start - 2, sl[1].stop + 2)
                 sub = reg[y_, x_]; o_ = out[y_, x_]
                 gg = (sub[..., 0] - sub[..., 2] > 50) & (sub[..., 0] > 90)

@@ -20,6 +20,6 @@
 | storia-V-lez03-p2 | OK · pagine (dispensa, MAPPE): 88 5 · 25 min |
 | storia-V-lez04-p1 | DA RIFARE (righe gialle piene del glossario rovinate, corretto) |
 | storia-V-lez04-p2 | DA RIFARE (righe gialle piene del glossario rovinate, corretto) |
-| storia-V-lez04-p3 | OK · pagine (dispensa, MAPPE): 46 5 · 12 min |
-| storia-V-lez05-p1 | OK · pagine (dispensa, MAPPE): 47 4 · 9 min |
-| storia-V-lez05-p2 | OK · pagine (dispensa, MAPPE): 49 4 · 11 min |
+| storia-V-lez04-p3 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
+| storia-V-lez05-p1 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
+| storia-V-lez05-p2 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
