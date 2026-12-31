@@ -890,6 +890,14 @@ def main():
         ty, k = p[2], p[3]
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
+        if ty == "M" or k.startswith("MAPFIN"):
+            x_ = np.asarray(p[0].convert("RGB").resize((320, 180)), dtype=np.int16)
+            mx_, mn_ = x_.max(2), x_.min(2)
+            bianco_ = (mn_ > 235).mean(); pastello_ = ((mx_ - mn_ > 18) & (mn_ > 150)).mean()
+            if bianco_ < 0.3:
+                print("   mappa scartata (in dissolvenza)"); continue
+            if pastello_ < 0.03:
+                dispensa.append(p); continue      # non è una mappa (es. «Ricapitolando»): resta in dispensa
         if (ty == "M" or k.startswith("MAPFIN")) and len(_parole(p[1])) < 3:
             dispensa.append(p)          # scheda di apertura «Mappa concettuale…» senza riquadri: resta in dispensa
         elif ty == "M" or k.startswith("MAPFIN"):
