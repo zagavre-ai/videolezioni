@@ -554,6 +554,79 @@ def card_accesa_come_le_altre(a):
     return a
 
 
+def card_gialla_come_le_altre(a):
+    """M2: slide chiare dove la card «in corso» ha il bordo GIALLO spesso e il pallino giallo (modello di Storia V):
+    il bordo si ridipinge col colore interno della card e il pallino si toglie, così la card è come le altre."""
+    from scipy import ndimage
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    gi = (r > 200) & (g > 165) & (b < 140) & (a.max(2) - a.min(2) > 80)
+    gi[:200] = False
+    gi[:, 1400:] = False
+    tratti = _lunghe(gi, 300)
+    righe = sorted({y for y, _, _ in tratti})
+    if not righe:
+        return a
+    # blocchi di righe consecutive = bordi orizzontali (sopra/sotto)
+    bl, cur = [], [righe[0]]
+    for y in righe[1:]:
+        if y - cur[-1] <= 2:
+            cur.append(y)
+        else:
+            bl.append(cur); cur = [y]
+    bl.append(cur)
+    for i in range(0, len(bl) - 1):
+        top, bot = bl[i], bl[i + 1]
+        if not (20 < bot[0] - top[-1] < 400):
+            continue
+        xs = [(x0, x1) for y, x0, x1 in tratti if y in top]
+        X0, X1 = min(x for x, _ in xs), max(x for _, x in xs)
+        Y0, Y1 = top[0], bot[-1]
+        lato = gi[Y0:Y1 + 1, max(X0 - 12, 0):X0 + 14].mean(0)
+        if lato.max() < 0.6:      # niente bordo verticale: non è una card
+            continue
+        t = max(len(top), 3) + 3
+        interno = np.median(a[Y0 + t + 2:Y1 - t - 2, X0 + t + 4:X0 + t + 30].reshape(-1, 3), axis=0)
+        fuori = np.median(a[max(Y0 - 14, 0):Y0 - 8, X0:X1].reshape(-1, 3), axis=0)
+        ring = np.zeros(a.shape[:2], bool)
+        ya, yb, xa, xb = max(Y0 - 4, 0), Y1 + 5, max(X0 - 16, 0), min(X1 + 17, 1919)
+        ring[ya:yb, xa:xb] = True
+        ring[Y0 + t:Y1 - t + 1, X0 + t + 12:X1 - t - 11] = False
+        # alone giallo fuori dal bordo -> colore di fuori; bordo -> colore interno
+        alone = ring & gi
+        a[alone] = interno
+        mezzo = ring & ((a.max(2) - a.min(2)) > 25) & (a.min(2) > 120)
+        a[mezzo] = interno
+        # fondo come quello delle altre card (grigio chiaro), se le altre lo hanno
+        reg_ = a[200:1000, 40:1400]
+        cand = (reg_.min(2) > 232) & (reg_.max(2) < 250) & ((reg_.max(2) - reg_.min(2)) < 12)
+        cand[Y0 - 200:Y1 - 200 + 1, max(X0 - 40, 0):X1 - 40 + 1] = False
+        if cand.mean() > 0.04:
+            bgc = np.median(reg_[cand], axis=0)
+            box = a[Y0 + 2:Y1 - 1, X0 + 2:X1 - 1]
+            w_ = np.clip((box.min(2) - 200) / 50.0, 0, 1)[..., None]       # bianco -> fondo; testo resta
+            box[:] = box * (1 - w_) + (box * 0 + bgc) * w_ * 1.0 + box * 0
+            from PIL import Image as _I, ImageDraw as _D
+            ya2, yb2, xa2, xb2 = max(Y0 - 3, 0), Y1 + 4, max(X0 - 3, 0), X1 + 4
+            tmp = _I.fromarray(np.clip(a[ya2:yb2, xa2:xb2], 0, 255).astype(np.uint8))
+            _D.Draw(tmp).rounded_rectangle((3, 3, X1 - X0 + 3, Y1 - Y0 + 3), radius=14, outline=(223, 226, 237), width=2)
+            a[ya2:yb2, xa2:xb2] = np.asarray(tmp).astype(np.float32)
+            interno = bgc
+        # pallino: componenti compatte a sinistra, dentro la card, prima del testo
+        z = a[Y0 + t:Y1 - t, X0 + t:X0 + t + 75]
+        diff = np.abs(z - interno).max(2) > 40
+        lab, n = ndimage.label(diff)
+        for sl in ndimage.find_objects(lab):
+            if sl is None:
+                continue
+            h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            cy, cx = (sl[0].start + sl[0].stop) // 2, (sl[1].start + sl[1].stop) // 2
+            centro = z[cy, cx]
+            if 10 <= h <= 40 and 10 <= w <= 40 and abs(h - w) <= 8 and sl[1].stop < 60 and \
+                    np.abs(centro - interno).max() > 20:
+                z[max(sl[0].start - 2, 0):sl[0].stop + 2, max(sl[1].start - 2, 0):sl[1].stop + 2] = interno
+    return a
+
+
 def _etichette(mask):
     from scipy import ndimage
     return ndimage.label(mask, structure=np.ones((3, 3)))
@@ -623,6 +696,7 @@ def card_uguali(im):
     if chiaro:
         full = np.asarray(im).astype(np.float32)
         full = card_accesa_come_le_altre(full)
+        full = card_gialla_come_le_altre(full)     # M2
         reg = full[200:, :].copy(); out = reg.copy(); mx, mn = reg.max(2), reg.min(2)
         giallo = (reg[..., 0] > 200) & (reg[..., 1] > 170) & (reg[..., 2] < 140) & (mx - mn > 80)
         grigio = (mx - mn < 30) & (mx < 225) & ~foto
@@ -854,6 +928,43 @@ def main():
             continue
         nuove.append(p_)
     pagine = nuove
+    # M2: una slide con le card che scorrono (finestra di 3) dava una pagina per ogni card accesa. Si tiene una
+    # pagina solo se ha card che non si vedono già nella pagina tenuta prima o nella pagina dopo (stessa slide)
+    def _testa_corpo(p_):
+        im_ = p_[0]; W_, H_ = im_.width, im_.height
+        testa, corpo = [], set()
+        for x in p_[1]:
+            try:
+                ys_ = [q[1] for q in x[0]]; xs_ = [q[0] for q in x[0]]
+            except Exception:
+                continue
+            yc, xc = sum(ys_) / len(ys_), min(xs_)
+            t_ = re.sub(r"[^a-z0-9]", "", x[1].lower())
+            if not t_:
+                continue
+            if yc < 0.21 * H_:
+                testa.append(t_)
+            elif yc < 0.9 * H_ and xc < 0.72 * W_ and len(t_) > 6:
+                corpo.add(t_)
+        return "".join(testa), corpo
+    info = [_testa_corpo(p_) for p_ in pagine]
+    tenere = [True] * len(pagine)
+    ult = None
+    for i, p_ in enumerate(pagine):
+        if p_[2] in ("C", "T", "M") or p_[5] or not info[i][1] or not info[i][0]:
+            ult = None; continue
+        stesso = lambda j: 0 <= j < len(pagine) and pagine[j][2] not in ("C", "T", "M") and not pagine[j][5] \
+            and info[j][0] and difflib.SequenceMatcher(None, info[j][0], info[i][0]).ratio() > 0.9
+        visto = set(info[ult][1]) if ult is not None and stesso(ult) else set()
+        dopo = info[i + 1][1] if stesso(i + 1) else set()
+        def coperta(w, insieme):
+            return any(w == v or (len(w) > 12 and (w in v or v in w)) or difflib.SequenceMatcher(None, w, v).ratio() > 0.9 for v in insieme)
+        if (visto or dopo) and all(coperta(w, visto | dopo) for w in info[i][1]):
+            tenere[i] = False
+            print("   card già viste (stessa slide):", p_[3])
+            continue
+        ult = i
+    pagine = [p_ for i, p_ in enumerate(pagine) if tenere[i]]
     # la copertina va per prima anche se prima c'è lo spiegone
     ci = next((i for i, p_ in enumerate(pagine) if p_[2] == "C"), None)
     if ci:

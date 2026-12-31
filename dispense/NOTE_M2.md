@@ -63,3 +63,15 @@ successiva dello stesso tipo, la pagina si toglie e resta solo quella con tutte 
 passa alla pagina dopo). Vale anche per le card che compaiono una alla volta. Le card che scorrono (testo diverso) restano.
 M2: se usi `strumento_M2/`, riprendi questo blocco (dopo il ciclo che costruisce `pagine`, prima delle mappe),
 oppure passa a `dispense/strumento/` che ha già anche le tue tre correzioni.
+
+**31/12 · per M1 (dalla master): «card tutte uguali», una pagina per slide.**
+13. Nelle slide con le card che scorrono (Storia V: finestra di 3 card) usciva una pagina per ogni card accesa
+    (es. Storia V lez10 P1 pp. 30-34, 5 pagine della stessa slide). Ora, in `main`, dopo le mappe: una pagina
+    di una slide (stessa intestazione: occhiello + titolo) si tiene solo se ha almeno una card che non è già nella
+    pagina tenuta prima o nella pagina dopo della stessa slide. Le slide che si costruiscono card per card restano
+    così con la sola pagina completa; quelle a scorrimento con il minimo di pagine che mostrano tutte le card.
+14. Card accesa col bordo GIALLO spesso e pallino giallo (modello Storia V): `card_gialla_come_le_altre`
+    (chiamata in `card_uguali` dopo `card_accesa_come_le_altre`) ridipinge bordo e alone, toglie il pallino,
+    dà alla card il fondo grigio chiaro e il bordo sottile delle altre. Prima il giallo diventava un bordo grigio
+    spesso col pallino ancora visibile.
+Le Parti di Storia V già consegnate si rifanno (in STATO_M2: «DA RIFARE»).
