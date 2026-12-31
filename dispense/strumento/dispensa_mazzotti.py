@@ -735,8 +735,8 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
         xr = x0 + SW * 1840 / 1920
         yb = y0 + SH - SH * 330 / (1080 - CROP_BASSO)
         c.drawRightString(xr, yb, etichetta)
-        c.setFillColorRGB(1, 0.9, 0)
-        c.rect(xr - 40 * mm, yb - 5 * mm, 40 * mm, 2.2 * mm, stroke=0, fill=1)
+        c.setFillColorRGB(*BLU)      # sottolineatura blu (una barra gialla qui sembrerebbe la fascia del docente)
+        c.rect(xr - 14 * mm, yb - 5 * mm, 14 * mm, 1.6 * mm, stroke=0, fill=1)
     c.bookmarkPage("p1"); c.addOutlineEntry("Copertina", "p1", 0)
     c.showPage()
     c.setFillColorRGB(*BLU); c.setFont(FONT_TITOLI, 30)
