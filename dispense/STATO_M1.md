@@ -20,3 +20,4 @@
 | letteratura-V-lez13-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  37 ['DOCENTE_NOME', 'FASCIA_GIALLA', 'RIQUADRO_DOCENTE']  volti da guardare [] |
 | letteratura-V-lez13-p2 | PROBLEMA · dispensa di 30.6 MB (oltre 30) |
 | letteratura-V-lez14-p1 | OK · lez14_Parte1_Pirandello_dispensa.pdf | 48p |
+| letteratura-V-lez14-p2 | OK · lez14_Parte2_Pirandello_dispensa.pdf | 77p 6p |
