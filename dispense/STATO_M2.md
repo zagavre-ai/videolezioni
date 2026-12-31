@@ -22,3 +22,4 @@
 | storia-V-lez10-p1 | OK dopo verifica a occhio · pagine 48 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 30-34: è lo stemma d'epoca del partito (bronzo/rosso) nella colonna destra, nessun docente |
 | storia-V-lez10-p2 | OK · pagine (dispensa, MAPPE): 42 6 · 11 min |
 | storia-V-lez11-p1 | OK · pagine (dispensa, MAPPE): 84 5 · 12 min |
+| storia-V-lez12-p1 | OK · pagine (dispensa, MAPPE): 42 4 · 7 min |
