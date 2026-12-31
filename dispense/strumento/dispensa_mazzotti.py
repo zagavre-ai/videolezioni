@@ -337,12 +337,13 @@ def riquadro_docente(im):
     ys, xs = np.where(gi)
     x0, x1 = int(np.percentile(xs, 1)) + 1380, int(np.percentile(xs, 99)) + 1380
     y0, y1 = int(np.percentile(ys, 1)) + 300, int(np.percentile(ys, 99)) + 300
-    if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
+    if not (1395 <= x0 <= 1530 and 1780 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
         return None
     pieno = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean()
     if pieno < 0.45:
         return None
-    return (1394, 130, min(1919, x1 + 50), min(1000, y1 + 36))
+    # a sinistra si parte poco prima del riquadro (in alcune lezioni le card arrivano fin quasi al riquadro)
+    return (max(1394, x0 - 34) if x0 <= 1440 else x0 - 8, 130, min(1919, x1 + 50), min(1000, y1 + 36))
 
 
 def togli_piede(im):
@@ -681,6 +682,9 @@ def main():
             print("   doppione (immagine):", k, t); continue
         righe = ocr_pagina(ocr, im)
         testo = " ".join(x[1] for x in righe).lower()
+        nero = (np.asarray(raw.convert("RGB").resize((192, 108))).max(2) < 22).mean()
+        if ty not in ("C",) and nero > 0.6:
+            print("   scartata (sigla, fondo nero):", k, t); continue
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
         tns = re.sub(r"\s+", "", testo)   # M2: l'OCR a volte attacca le parole («concettocentrale»)
