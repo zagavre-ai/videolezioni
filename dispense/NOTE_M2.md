@@ -26,5 +26,18 @@ Difetti trovati sulla prima Parte (Scienze umane lez01) e corretti nella copia d
    dissolvenza, si usa il fotogramma della dissolvenza riportato alla luminosità piena (colore vero del riquadro).
    Poi si tolgono le mappe rimaste doppie.
 
-La copia corretta è in `dispense/strumento_M2/` (`dispensa_mazzotti.py`, `fai_parte.py`; `fai_parte.py` di M2
+7. **Pagine sbiadite su scheda scura** (dissolvenza verso il blu, es. glossario): non venivano riconosciute né
+   dallo strumento né dal controllo. Ora sono «sbiadita» se la parte centrale è scura e non ha testo chiaro
+   (99,9° percentile della luminosità sotto 140); il controllo di M2 le segnala come SBIADITA.
+8. **Fotogrammi in dissolvenza incrociata** (copertina mezza trasparente col docente, pagina di quiz sopra il
+   ripasso, mappa mescolata a una slide): ora ogni fotogramma scelto si confronta con quello 0,4 s dopo; se cambia
+   si prova un secondo vicino (per la copertina fino a +6 s). Una pagina che dopo la pulizia contiene ancora
+   «Prof.» o «Mazzotti» è un passaggio e si scarta (salvo copertina e titoli, che restano al controllo).
+9. **Copertina presa a metà animazione** (riquadro «Argomenti» vuoto, Storia V): se una delle pagine subito dopo
+   è la stessa copertina completa, si usa quella. **Scheda del quiz** («5 domande · per continuare almeno l'80%»)
+   ora si scarta anche quando l'OCR attacca le parole.
+10. Il confronto «stessa mappa» guarda i pixel della domanda in alto che cambiano davvero (prima una media troppo
+   larga faceva sparire mappe diverse con domande simili).
+
+La copia corretta è in `dispense/strumento_M2/` (`dispensa_mazzotti.py`, `fai_parte.py`, `controllo_dispensa.py`; `fai_parte.py` di M2
 accetta anche `--video FILE` per usare un video già scaricato).

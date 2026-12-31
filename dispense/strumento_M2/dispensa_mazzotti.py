@@ -196,7 +196,7 @@ def mappa_migliore(fs, t):
         i = c
         while 0 <= i < n and abs(i - c) <= 40:
             x, bianco, gi, pa = car(i)
-            stessa = np.abs(x[3:24, :215] - ref).mean() < 6
+            stessa = (np.abs(x[3:24, :215] - ref).max(2) > 60).mean() < 0.004   # M2: la stessa domanda
             if not stessa or bianco < 0.25:
                 fuori += 1
                 if fuori >= 2:
@@ -246,6 +246,8 @@ def difetto(im):
         return "vuota"
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
     if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
+        return "sbiadita"
+    if lum.mean() < 100 and np.percentile(lum, 99.9) < 140:     # M2: dissolvenza su scheda scura
         return "sbiadita"
     return None
 
@@ -670,7 +672,9 @@ def main():
     from PIL import ImageDraw
     def da_scartare(testo):
         t = testo.replace("’", "'")
+        tn = re.sub(r"\s+", "", t)
         return (("domande" in t and ("80%" in t or "80 %" in t)) or "verifica finale" in t
+                or "percontinuarealmeno" in tn or "rispondialledomande" in tn     # M2: scheda del quiz
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
@@ -689,11 +693,22 @@ def main():
         if ty == "TI":
             ancora = True; continue
         raw = None
-        for dt in (0, -1, -2, 1, -3, 2):     # se la schermata è sbiadita o vuota, si prova un secondo vicino
+        primo = None
+        # M2: oltre a sbiadita/vuota si scarta il fotogramma in dissolvenza incrociata (cambia in 0,4 s)
+        prove = (0, 1, 2, -1, 3, 4, -2, 5, 6) if ty == "C" else (0, -1, -2, 1, -3, 2)
+        for dt in prove:
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             if difetto(prepara(r_, "C", False)) is None:
-                raw = r_; t = tt; break
+                r2 = frame_alta(a.video, tt + 0.4, "%s/hi/s%07.2f.png" % (a.lavoro, tt))
+                g1 = np.asarray(r_.convert("L").resize((160, 90)), dtype=np.float32)
+                g2 = np.asarray(r2.convert("L").resize((160, 90)), dtype=np.float32)
+                if np.abs(g1 - g2).mean() <= 4:
+                    raw = r_; t = tt; break
+                if primo is None:
+                    primo = (r_, tt)
+        if raw is None and primo is not None:
+            raw, t = primo
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = prepara(raw, ty, True)
@@ -701,6 +716,10 @@ def main():
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
+        if ty not in ("C", "T") and re.search(r"\bprof\b\.?|mazzotti|giorgio mazz", testo):
+            # M2: il docente non compare mai: se il suo nome resta nel testo è un fotogramma di passaggio
+            # (dissolvenza con la schermata del docente) o un riquadro non tolto: la pagina non si usa
+            print("   scartata (nome del docente nel fotogramma):", k, t); continue
         tns = re.sub(r"\s+", "", testo)   # M2: l'OCR a volte attacca le parole («concettocentrale»)
         if ty != "M" and ("concettocentrale" in tns or ("dateesequenze" in tns and "esempieopere" in tns)
                           or "mappadelprofessore" in tns or "mappadellalezione" in tns):     # mappa riconosciuta dalla legenda
@@ -765,6 +784,21 @@ def main():
     ci = next((i for i, p_ in enumerate(pagine) if p_[2] == "C"), None)
     if ci:
         pagine.insert(0, pagine.pop(ci))
+    # M2: copertina presa a metà animazione (riquadro «Argomenti» vuoto): se una delle pagine subito dopo è la
+    # stessa copertina completa, si usa quella e la si toglie dal corpo
+    if pagine and pagine[0][2] == "C":
+        def _rr(p_):
+            return [re.sub(r"\W", "", x[1].lower()) for x in p_[1] if len(re.sub(r"\W", "", x[1])) > 2]
+        cr = set(_rr(pagine[0]))
+        for j in range(1, min(5, len(pagine))):
+            if pagine[j][2] in ("T",):
+                break
+            rj = _rr(pagine[j])
+            if cr and len(cr & set(rj)) >= 0.8 * len(cr) and len(rj) > len(cr) + 1:
+                print("   copertina completa presa da", pagine[j][3])
+                pagine[0] = (pagine[j][0], pagine[j][1], "C", pagine[0][3], pagine[j][4], pagine[0][5])
+                pagine.pop(j)
+                break
 
     # indice: i titoli degli argomenti sono le schede T (testo OCR della scheda)
     arg = []
