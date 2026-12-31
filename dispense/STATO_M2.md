@@ -23,3 +23,4 @@
 | storia-V-lez10-p2 | OK · pagine (dispensa, MAPPE): 32 6 · 16 min |
 | storia-V-lez11-p1 | OK · pagine (dispensa, MAPPE): 79 5 · 19 min |
 | storia-V-lez12-p1 | OK · pagine (dispensa, MAPPE): 31 4 · 15 min |
+| storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
