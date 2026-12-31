@@ -687,6 +687,19 @@ def main():
                 and float(np.abs(picc - ultima_picc).mean()) < 0.8:
             print("   doppione (immagine):", k, t); continue
         righe = ocr_pagina(ocr, im)
+        # piè di pagina del video rimasto (es. scritte vicine alla fascia): se l'OCR vede «Prof./Mazzotti» in basso,
+        # si cancella la fascia da lì in giù e le sue righe escono dal testo
+        nome_basso = [x for x in righe if re.search(r"\bprof\b|mazzotti", x[1], re.I) and min(p[1] for p in x[0]) > 850]
+        if nome_basso:
+            yb = int(min(min(p[1] for p in x[0]) for x in nome_basso)) - 8
+            arr = np.asarray(im).astype(np.float32).copy()
+            from scipy.ndimage import median_filter
+            riga = median_filter(arr[yb - 4:yb - 1].mean(0), size=(61, 1), mode="nearest")
+            if riga.min() > 247:
+                riga[:] = 255
+            arr[yb:] = riga[None]
+            im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+            righe = [x for x in righe if min(p[1] for p in x[0]) < yb]
         testo = " ".join(x[1] for x in righe).lower()
         nero = (np.asarray(raw.convert("RGB").resize((192, 108))).max(2) < 22).mean()
         if ty not in ("C",) and nero > 0.6:
