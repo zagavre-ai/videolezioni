@@ -175,6 +175,13 @@ def nitido(fs, tt, start):
     return max(buoni)
 
 
+def _parole(r):
+    """Le righe OCR di una mappa senza legenda e intestazione (per riconoscere la stessa mappa)."""
+    out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
+    return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
+            "esempieopere", "conseguenze", "mappadel", "mappaconcettuale", "legenda", "centrostudi", "telesio"))}
+
+
 def mappa_intera(fs, a, z):
     """Tra gli ultimi secondi della mappa: la più completa (più riquadri pastello) e, a parità, quella con
     meno giallo (nessun riquadro acceso). Scarta i fotogrammi in dissolvenza (poco bianco)."""
@@ -695,10 +702,6 @@ def main():
     pulite = []
     for p_ in pagine:
         if pulite and p_[2] == "M" and pulite[-1][2] == "M":
-            def _parole(r):     # le righe della mappa senza legenda e intestazione
-                out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
-                return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
-                        "esempieopere", "conseguenze", "mappadel", "legenda", "centrostudi", "telesio"))}
             prima, ora = _parole(pulite[-1][1]), _parole(p_[1])
             stessa = (p_[3] == pulite[-1][3] and not p_[3].startswith("MAPFIN")) or (prima and len(prima & ora) >= 0.7 * len(prima))
             if stessa:      # la stessa mappa costruita ramo per ramo: resta la più completa
@@ -731,11 +734,22 @@ def main():
         ty, k = p[2], p[3]
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
-        if ty == "M" or k.startswith("MAPFIN"):
+        if (ty == "M" or k.startswith("MAPFIN")) and len(_parole(p[1])) < 3:
+            dispensa.append(p)          # scheda di apertura «Mappa concettuale…» senza riquadri: resta in dispensa
+        elif ty == "M" or k.startswith("MAPFIN"):
             mappe.append(p)
             voci_mappe.append(("Mappa della lezione" if k.startswith("MAPFIN") else corrente, len(mappe) - 1))
         else:
             dispensa.append(p)
+    # una mappa costruita a tappe (con altre schermate in mezzo): nel PDF MAPPE resta solo la tappa completa
+    tieni = []
+    for q, p_ in enumerate(mappe):
+        w0 = _parole(p_[1])
+        if any(len(w0 & _parole(m[1])) >= 0.7 * len(w0) and len(_parole(m[1])) > len(w0) for m in mappe[q + 1:]):
+            continue
+        tieni.append(q)
+    voci_mappe = [(voci_mappe[q][0], n_) for n_, q in enumerate(tieni)]
+    mappe = [mappe[q] for q in tieni]
     if sum(1 for v in voci_mappe if v[0] == "Mappa della lezione") > 1:
         j_ = 0
         for i_, v in enumerate(voci_mappe):
@@ -777,7 +791,7 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
         fnt = FONT_TITOLI
         c.setFillColorRGB(*((1, 0.9, 0) if scuro else BLU)); c.setFont(fnt, 54)
         xr = x0 + SW * 1840 / 1920
-        yb = y0 + SH - SH * 330 / (1080 - CROP_BASSO)
+        yb = y0 + SH - SH * 820 / (1080 - CROP_BASSO)     # a destra del riquadro degli argomenti (zona sempre libera)
         c.drawRightString(xr, yb, etichetta)
         c.setFillColorRGB(*BLU)      # sottolineatura blu (una barra gialla qui sembrerebbe la fascia del docente)
         c.rect(xr - 14 * mm, yb - 5 * mm, 14 * mm, 1.6 * mm, stroke=0, fill=1)
