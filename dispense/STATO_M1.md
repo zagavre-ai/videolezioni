@@ -47,4 +47,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez05-p1 | OK · lez05_Parte1_Oltre_l_Impressionismo_dispensa.pdf | 45p |
 | storia-arte-V-lez05-p2 | OK · lez05_Parte2_Oltre_l_Impressionismo_dispensa.pdf | 30p 3p |
 | storia-arte-V-lez06-p1 | OK · lez06_Parte1_Simbolismo_e_Art_Nouveau_dispensa.pdf | 60p 9p |
-| storia-arte-V-lez07-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['DOCENTE_NOME']  volti da guardare [] |
+| storia-arte-V-lez07-p1 | OK · lez07_Parte1_Le_Avanguardie_dispensa.pdf | 50p 5p |
