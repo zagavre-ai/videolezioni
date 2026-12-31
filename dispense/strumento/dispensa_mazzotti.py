@@ -518,6 +518,17 @@ def card_uguali(im):
         _fondo = np.ones(reg.shape[:2], bool)
     foto = uniform_filter(_fondo.astype(np.float32), size=41) < 0.3
     if chiaro:
+        # dipinti e foto grandi anche con zone chiare (cieli): blocchi pieni di non-bianco, grandi e compatti
+        from scipy import ndimage as _nd
+        nb = _nd.binary_closing(reg.min(2) < 240, np.ones((9, 9), bool))
+        lab_, n_ = _nd.label(nb)
+        for i_, sl in enumerate(_nd.find_objects(lab_), 1):
+            if sl is None:
+                continue
+            h_, w_ = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if h_ > 120 and w_ > 120 and (lab_[sl] == i_).mean() > 0.6:
+                foto[sl] |= lab_[sl] == i_
+    if chiaro:
         full = np.asarray(im).astype(np.float32)
         full = card_accesa_come_le_altre(full)
         reg = full[200:, :].copy(); out = reg.copy(); mx, mn = reg.max(2), reg.min(2)

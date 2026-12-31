@@ -84,7 +84,10 @@ def analizza(img, mappa=False):
     zona = s[int(sh * .08): int(sh * .50), int(sw * .74): int(sw * .99)]
     r, g, b = zona[..., 0], zona[..., 1], zona[..., 2]
     pelle = (r > 95) & (g > 40) & (b > 20) & (r > g) & (r > b) & ((r - g) > 15) & ((r - b) > 15)
-    if not mappa and pelle.mean() > 0.04:
+    # (M1, 31/12) il riquadro del docente ha sempre sotto la fascia gialla del nome: «pelle» nella colonna destra
+    # senza nessuna traccia di fascia è un dipinto o una foto della lezione (es. Turner), non il docente
+    traccia_fascia = ((giallo.mean(axis=1) > 0.25).sum() >= 2)
+    if not mappa and pelle.mean() > 0.04 and traccia_fascia:
         err.append("RIQUADRO_DOCENTE")
     if FACE is not None:
         g = cv2.cvtColor(np.asarray(img.convert("RGB"), dtype=np.uint8), cv2.COLOR_RGB2GRAY)
