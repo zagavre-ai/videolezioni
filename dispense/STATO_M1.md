@@ -44,3 +44,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez03-p2 | OK · lez03_Parte2_Il_Realismo_dispensa.pdf | 48p 5p |
 | storia-arte-V-lez04-p1 | OK · lez04_Parte1_L_Impressionismo_dispensa.pdf | 25p |
 | storia-arte-V-lez04-p2 | OK · lez04_Parte2_L_Impressionismo_dispensa.pdf | 50p 4p |
+| storia-arte-V-lez05-p1 | OK · lez05_Parte1_Oltre_l_Impressionismo_dispensa.pdf | 45p |
