@@ -27,3 +27,4 @@
 | storia-V-lez13-p1 | DA RIFARE (copertina col riquadro della webcam senza fascia: corretto) |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
 | storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
+| storia-V-lez14-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  26 ['FASCIA_GIALLA', 'VOLTO']  volti da guardare [] |
