@@ -7,7 +7,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 
 | Parte | Esito | Note | Minuti |
 |---|---|---|---|
-| alb-alimentazione-III-IV-lez01-p1 | da fare | | |
+| alb-alimentazione-III-IV-lez01-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte1_Il_mondo_dell_alimentazione_dispensa.pdf  pagine 67  bloccanti 6 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte1_Il_mondo_dell_alimentazione_dispensa_MAPPE.pdf  pagine 14  bloccanti 0 []  volti da guardare [] | 17.6 |
 | alb-alimentazione-III-IV-lez01-p2 | da fare | | |
 | alb-alimentazione-III-IV-lez02-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez03-p1 | da fare | | |
