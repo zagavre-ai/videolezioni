@@ -60,7 +60,7 @@ def analizza(img, mappa=False):
     if lum.std() < 6:
         err.append("PAGINA_VUOTA")
     # colonna destra (dove stanno riquadro/tondo e fascia): ultimo 25% della schermata, metà alta
-    col = s[: int(sh * .75), int(sw * .74):]
+    col = s[int(sh * .25): int(sh * .75), int(sw * .74):]   # (M2) da 25%: l'etichetta gialla «APPROFONDIMENTO» in alto non è la fascia
     R, G, B = col[..., 0], col[..., 1], col[..., 2]
     giallo = (R > 225) & (G > 200) & (B < 90)
     if not mappa and giallo.mean() > 0.012:

@@ -108,3 +108,8 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
 22. Slide ancora vuota (tabella con la sola intestazione) seguita dalla stessa slide piena: la pagina vuota si toglie.
 23. Card BIANCA con bordo giallo su scheda scura (glossario «Le parole chiave della lezione»): ora diventa scura come le altre, testo bianco.
 24. Copertina col riquadro della webcam comparso PRIMA della fascia gialla (Storia V lez13 P1): ora sulla copertina il riquadro si toglie anche senza fascia (zona della webcam piena di dettagli e fondo uniforme a sinistra).
+25. Fascia del docente inclinata/più bassa (Storia V lez14 P1): ora il riempimento si allunga fin sotto l'ultimo
+    resto giallo; righe con un filo d'ombra a destra riempite di bianco; e la chiusura dei tratti gialli (punto 20)
+    non unisce più il bordo della card accesa con la fascia (colonna destra esclusa quando c'è la fascia).
+26. Controllo (copia M2): FASCIA_GIALLA cercata solo tra il 25% e il 75% dell'altezza: l'etichetta gialla
+    «APPROFONDIMENTO» in alto a destra non è la fascia.

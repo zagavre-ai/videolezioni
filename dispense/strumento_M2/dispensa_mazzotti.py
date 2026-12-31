@@ -490,8 +490,18 @@ def togli_docente(im, rq):
     a[y0:y1, x0:x1] = sin[:, None, :] * (1 - w) + des[:, None, :] * w
     # M2: sulle slide bianche il bordo sinistro può cadere sull'alone della card accesa o sull'ombra:
     # se il fondo a destra è bianco, la riga si riempie di bianco puro (niente fasce grigie)
-    bianche = des.min(1) > 240
+    bianche = des.min(1) > 222      # M2: anche con un filo d'ombra della fascia a destra
     a[y0:y1, x0:x1][bianche] = 255
+    # M2: resti della fascia gialla sotto il riempimento (fascia più bassa o inclinata): si allunga il riempimento
+    zz = a[y1:min(y1 + 160, 1080), max(x0, 1396):x1]
+    gz = (zz[..., 0] > 200) & (zz[..., 1] > 165) & (zz[..., 2] < 140)
+    righe_g = np.where(gz.sum(1) > 60)[0]
+    if len(righe_g) and righe_g[0] < 40:
+        fine = y1 + int(righe_g.max()) + 14
+        col_ = np.median(a[y1:fine, 1906:1918].reshape(-1, 3), axis=0)
+        if col_.min() > 232 or np.median(a[100:1000:5, 1906:1918].reshape(-1, 3), axis=0).min() > 235:
+            col_ = np.array((255, 255, 255), np.float32)
+        a[y1:fine, max(x0, 1396):x1] = col_
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
@@ -561,6 +571,8 @@ def card_gialla_come_le_altre(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     gi = (r > 200) & (g > 165) & (b < 140) & (a.max(2) - a.min(2) > 80)
     gi[:200] = False
+    if (gi[300:760, 1400:1900].sum(1) >= 150).sum() >= 25:     # M2: c'è la fascia del docente: la colonna destra non conta
+        gi[:, 1395:] = False
     from scipy.ndimage import binary_closing as _bc
     gic = _bc(gi, np.ones((1, 61), bool)) | gi       # M2: il testo scuro dentro una riga gialla non spezza la riga
     tratti = [t_ for t_ in _lunghe(gic, 300) if t_[1] < 400]     # bordi di card (cominciano a sinistra), non la fascia
