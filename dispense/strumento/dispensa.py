@@ -124,6 +124,8 @@ def normalizza_timeline(tl, n):
         if k.rstrip("0123456789") == "BR":      # stacchi di 1 s tra una scheda e l'altra: mai in dispensa
             continue
         k = ALIAS.get(k.rstrip("0123456789"), k) if k.rstrip("0123456789") in ALIAS else k
+        if re.match(r"^(MP|MAP)\d+$", k):     # mappe con chiave MPn / MAPn (C1, 31/12): sono mappe come Mn
+            k = "M" + re.sub(r"\D", "", k)
         if isinstance(x, (int, float)):
             dur = float(x)
         else:
@@ -602,7 +604,7 @@ def main():
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
-        if ty != "M" and ("concetto centrale" in testo or "mappa del professore" in testo or "mappa della lezione" in testo):     # mappa riconosciuta dalla legenda
+        if ty != "M" and ("concetto centrale" in testo or "mappa del professore" in testo or "mappa della lezione" in testo or "legenda" in testo or ("date e sequenze" in testo and "parole chiave" in testo)):     # mappa riconosciuta dalla legenda
             ty = "M"
             im = prepara(raw, ty, False); righe = ocr_pagina(ocr, im)
         norm = re.sub(r"[^a-z0-9]", "", testo)
