@@ -19,7 +19,7 @@ import argparse, json, os, re, subprocess, sys, tempfile, glob
 import numpy as np
 from PIL import Image, ImageDraw
 
-DOCENTE = re.compile(r"\bprof\.?(ssa)?\b|mazzotti|caputi|\bpiera\b|\bgiorgio\b", re.I)
+DOCENTE = re.compile(r"\bprof\.?(ssa)?\b|mazzotti|caputi", re.I)
 NUMLEZ = re.compile(r"\blez(ione|\.)?\s*\d+", re.I)
 QUIZ = re.compile(r"verifica finale|almeno l'?80|80\s?%.*domand|domande.*80\s?%", re.I)
 
