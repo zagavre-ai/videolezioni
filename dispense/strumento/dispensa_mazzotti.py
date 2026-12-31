@@ -665,7 +665,7 @@ def main():
         for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
-            if not (ty in ("C", "T") or fermo(fs, tt)) and riserva is not None:
+            if not (ty == "C" or fermo(fs, tt)) and riserva is not None:
                 continue        # in movimento e c'è già una riserva: inutile preparare la pagina
             if difetto(prepara(r_, "C", False)) is not None:
                 continue
@@ -677,7 +677,7 @@ def main():
             pr = prepara(r_, ty, True)
             if ty not in ("C", "T", "M") and difetto(pr) is not None:
                 continue
-            if ty in ("C", "T") or fermo(fs, tt):
+            if ty == "C" or fermo(fs, tt):
                 raw = r_; t = tt; pronta = pr; break
             if riserva is None:
                 riserva = (r_, tt, pr)
