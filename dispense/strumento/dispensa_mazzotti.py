@@ -708,6 +708,25 @@ def main():
         pagine.append((im, righe, ty, k, norm, ty_ancora)); ultima_picc = picc
         print("  ", k, t, ty, len(righe), "righe", flush=True)
 
+    # card che si accendono una alla volta (o compaiono una alla volta): UNA pagina per slide, quella con tutte
+    # le card. Se il testo di una pagina è quasi tutto contenuto nella pagina dopo (stesso pezzo), si tiene solo
+    # quella dopo (Sara: «card tutte uguali», niente pagine ripetute per ogni card accesa).
+    def _righe(r):
+        return {re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 4}
+    tolte = 0
+    ok_ = []
+    for q, p_ in enumerate(pagine):
+        if q + 1 < len(pagine) and p_[2] not in ("T", "C", "M") and pagine[q + 1][2] not in ("T", "C", "M") \
+                and not pagine[q + 1][5]:
+            A, B = _righe(p_[1]), _righe(pagine[q + 1][1])
+            if A and len(A & B) >= 0.85 * len(A):
+                if p_[5]:       # era la prima pagina dell'argomento: il segnalibro passa alla pagina dopo
+                    pagine[q + 1] = pagine[q + 1][:5] + (True,)
+                tolte += 1; continue
+        ok_.append(p_)
+    if tolte:
+        print("   pagine tolte perché contenute nella pagina dopo (card accese una alla volta):", tolte)
+    pagine = ok_
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
     pulite = []
     for p_ in pagine:

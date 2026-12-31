@@ -54,3 +54,12 @@ ancora mancanti (punti 5–10 e copertina). In più:
     blu), senza argomenti, e il falso fotogramma si toglie.
 12. **Controllo:** rimessa l'esclusione dei riquadri pastello dalla «pelle» (falso RIQUADRO_DOCENTE su «+50%»
     e su una vignetta d'epoca in Storia V, pagine guardate a occhio).
+
+---
+## Nota di M1 (31/12) · card accese una alla volta
+Difetto segnalato dalla master (stessa slide ripetuta per ogni card accesa) corretto in `dispense/strumento/dispensa_mazzotti.py`
+(blocco «card che si accendono una alla volta»): se il testo OCR di una pagina è contenuto per l'85% nella pagina
+successiva dello stesso tipo, la pagina si toglie e resta solo quella con tutte le card (il segnalibro dell'argomento
+passa alla pagina dopo). Vale anche per le card che compaiono una alla volta. Le card che scorrono (testo diverso) restano.
+M2: se usi `strumento_M2/`, riprendi questo blocco (dopo il ciclo che costruisce `pagine`, prima delle mappe),
+oppure passa a `dispense/strumento/` che ha già anche le tue tre correzioni.
