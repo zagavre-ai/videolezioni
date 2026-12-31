@@ -722,8 +722,8 @@ def main():
     from PIL import ImageDraw
     def da_scartare(testo):
         t = testo.replace("’", "'")
-        tn = re.sub(r"\s+", "", t)
-        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verificafinale" in tn or "almenol'80" in tn
+        tn = re.sub(r"\s+", "", t).replace("8o%", "80%").replace("8o %", "80%")
+        return (("domande" in t and ("80%" in t or "80 %" in t)) or "verificafinale" in tn or "almenol'80" in tn or "percontinuarealmeno" in tn
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
@@ -813,22 +813,27 @@ def main():
     # quella dopo (Sara: «card tutte uguali», niente pagine ripetute per ogni card accesa).
     def _righe(r):
         return {re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 4}
-    tolte = 0
-    ok_ = []
-    for q, p_ in enumerate(pagine):
-        if q + 1 < len(pagine) and p_[2] not in ("T", "C", "M") and pagine[q + 1][2] not in ("T", "C", "M") \
-                and not pagine[q + 1][5]:
-            A, B = _righe(p_[1]), _righe(pagine[q + 1][1])
-            # una riga «c'è» anche se l'OCR ci ha attaccato il pallino davanti («o Realismo…»): basta il contenimento
-            dentro = sum(1 for x in A if x in B or any((x in y or y in x) for y in B if min(len(x), len(y)) >= 6))
-            if A and dentro >= 0.85 * len(A):
-                if p_[5]:       # era la prima pagina dell'argomento: il segnalibro passa alla pagina dopo
-                    pagine[q + 1] = pagine[q + 1][:5] + (True,)
-                tolte += 1; continue
-        ok_.append(p_)
+    def _dentro(A, B):
+        return sum(1 for x in A if x in B or any((x in y or y in x) for y in B if min(len(x), len(y)) >= 6))
+    tolte, cambiato = 0, True
+    while cambiato:          # si ripete finché non resta niente da togliere (schermate che si alternano)
+        cambiato = False
+        ok_ = []
+        q = 0
+        while q < len(pagine):
+            p_ = pagine[q]
+            if q + 1 < len(pagine) and p_[2] not in ("T", "C", "M") and pagine[q + 1][2] not in ("T", "C", "M"):
+                A, B = _righe(p_[1]), _righe(pagine[q + 1][1])
+                if A and _dentro(A, B) >= 0.85 * len(A) and not pagine[q + 1][5]:
+                    if p_[5]:       # era la prima pagina dell'argomento: il segnalibro passa alla pagina dopo
+                        pagine[q + 1] = pagine[q + 1][:5] + (True,)
+                    tolte += 1; cambiato = True; q += 1; continue
+                if B and _dentro(B, A) >= 0.85 * len(B) and not pagine[q + 1][5]:
+                    ok_.append(p_); tolte += 1; cambiato = True; q += 2; continue    # la dopo è contenuta in questa
+            ok_.append(p_); q += 1
+        pagine = ok_
     if tolte:
-        print("   pagine tolte perché contenute nella pagina dopo (card accese una alla volta):", tolte)
-    pagine = ok_
+        print("   pagine tolte perché contenute nella pagina vicina (card accese una alla volta):", tolte)
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
     pulite = []
     for p_ in pagine:
