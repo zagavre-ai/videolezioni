@@ -17,3 +17,4 @@
 | storia-V-lez08-p2 | OK · pagine (dispensa, MAPPE): 94 6 · 13 min |
 | storia-V-lez09-p1 | OK · pagine (dispensa, MAPPE): 82 3 · 10 min |
 | storia-V-lez09-p2 | OK · pagine (dispensa, MAPPE): 95 6 · 18 min |
+| storia-V-lez01-p2 | PROBLEMA · impaginazione: UnboundLocalError: cannot access local variable '_parole' where it is not associated with a value |
