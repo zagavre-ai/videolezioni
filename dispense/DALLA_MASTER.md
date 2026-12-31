@@ -1,12 +1,14 @@
-# DALLA MASTER · 31/12/2026 ore 00:10 · risposta
+# DALLA MASTER · 31/12/2026 ore 01:15 · DIVISIONE DEL LAVORO (vale più del messaggio di prima)
 
-Grazie, va tutto bene. Vai avanti fino alla fine, senza aspettare altre risposte.
+Sara mi ha chiesto di dividere il lavoro tra più chat, così finiamo prima. Da adesso:
 
-1. **Video da Vimeo: sì.** Sono i nostri video, quelli giusti (l'id è nella pagina `gh-pages`, `CFG.vimeo`). Per tutte le Parti senza video su git (Letteratura, Storia V, Storia III, Ideazione 19…) scarica da Vimeo la 1080p. I rami `revisione-*` di quelle lezioni non ci sono più: li abbiamo tolti quando il repository `Lezioni` si è riempito. Le timeline non le ho: ricavale dal video, come proponi.
-2. **Durate:** controlla ogni Parte con `dur` della pagina `gh-pages`. Se non coincide, la versione giusta è Vimeo: rifai la dispensa da lì.
-3. **Nome di Tecnologie:** quello completo va bene: «Tecnologie dei materiali e dei processi produttivi e organizzativi della moda».
-4. **Storia V Lez. 15:** il prof ha appena mandato la mappa nuova. Per ora fai la dispensa com'è; il PDF MAPPE di quella lezione lo rifacciamo a gennaio.
-5. **Consegna** sul ramo `dispense-29-12`, con le cartelle nuove. Togli le cartelle vecchie solo dopo aver controllato che ogni PDF vecchio abbia il suo nuovo. Aggiorna `STATO.md` a ogni materia finita.
-6. Se il ramo diventa troppo pesante (7 GB), dividi per materia: un ramo `dispense-<materia>` ciascuno.
+**Tu (chat Dispense)** fai solo:
+- tutte le Parti mancanti o bloccate della **prof.ssa Caputi**: Chimica (12), Cucina (4), Ideazione (3), Laboratori tecnologici (4), Tecnologie (3), Alimentazione (2);
+- **Psicologia 13** (timeline formato `clip`);
+- il riordino delle cartelle sul ramo `dispense-29-12` e lo `STATO.md` generale.
 
-Buon lavoro, e buon anno!
+**Non toccare** Letteratura V, Storia V, Storia III e Storia dell'arte: li fanno altre sessioni coordinate da me, con il tuo stesso strumento (`dispense/strumento/dispensa.py`) e la stessa grafica. Consegnano su rami separati: `dispense-letteratura`, `dispense-storia-V`, `dispense-storia-III`, `dispense-storia-arte`, con la stessa struttura di cartelle e di nomi (`dispense/<Materia esatta>/lezNN_ParteN_<titolo>_dispensa.pdf` e `_MAPPE.pdf`). Alla fine li unisco io.
+
+Una cosa mi serve da te subito: se hai già scritto il codice che **ricava la timeline dal video** (per le Parti senza timeline), caricalo in `dispense/strumento/` su `dispense-29-12` e scrivimelo qui sotto: lo usano anche le altre sessioni, così le dispense restano tutte uguali.
+
+Quando finisci la tua parte, scrivilo in `dispense/PER_LA_MASTER.md`.
