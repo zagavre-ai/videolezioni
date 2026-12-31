@@ -1092,7 +1092,14 @@ def main():
     tenere = [True] * len(pagine)
     ult = None
     for i, p_ in enumerate(pagine):
-        if p_[2] in ("C", "T", "M") or p_[5] or not info[i][1] or not info[i][0]:
+        if p_[2] in ("C", "T", "M") or p_[5] or not info[i][0]:
+            ult = None; continue
+        if not info[i][1]:      # M2: slide ancora vuota (es. tabella con la sola intestazione): se dopo c'è la stessa piena, via
+            j = i + 1
+            if j < len(pagine) and pagine[j][2] not in ("C", "T", "M") and info[j][1] and info[j][0] and \
+                    difflib.SequenceMatcher(None, info[j][0], info[i][0]).ratio() > 0.9:
+                tenere[i] = False
+                print("   slide ancora vuota:", p_[3])
             ult = None; continue
         stesso = lambda j: 0 <= j < len(pagine) and pagine[j][2] not in ("C", "T", "M") and not pagine[j][5] \
             and info[j][0] and difflib.SequenceMatcher(None, info[j][0], info[i][0]).ratio() > 0.9
