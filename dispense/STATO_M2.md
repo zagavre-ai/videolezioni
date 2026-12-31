@@ -2,7 +2,6 @@
 
 | Parte | Esito |
 |---|---|
-| storia-V-lez04-p2 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez04-p3 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez05-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez05-p2 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
@@ -23,3 +22,4 @@
 | storia-V-lez03-p1 | OK · pagine (dispensa, MAPPE): 73 3 · 18 min |
 | storia-V-lez03-p2 | OK · pagine (dispensa, MAPPE): 88 5 · 25 min |
 | storia-V-lez04-p1 | OK · pagine (dispensa, MAPPE): 37 4 · 13 min |
+| storia-V-lez04-p2 | OK · pagine (dispensa, MAPPE): 39 3 · 7 min |
