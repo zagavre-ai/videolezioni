@@ -20,3 +20,4 @@
 | storia-V-lez01-p2 | PROBLEMA · impaginazione: UnboundLocalError: cannot access local variable '_parole' where it is not associated with a value |
 | storia-V-lez02-p2 | OK · pagine (dispensa, MAPPE): 109 4 · 12 min |
 | storia-V-lez10-p1 | OK dopo verifica a occhio · pagine 48 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 30-34: è lo stemma d'epoca del partito (bronzo/rosso) nella colonna destra, nessun docente |
+| storia-V-lez10-p2 | OK · pagine (dispensa, MAPPE): 42 6 · 11 min |
