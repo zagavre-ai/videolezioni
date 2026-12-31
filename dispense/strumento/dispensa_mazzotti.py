@@ -539,6 +539,30 @@ def card_uguali(im):
         mxrg = np.maximum(reg[..., 0], reg[..., 1])
         for ch in range(3):
             out[..., ch] = np.where(gtxt, np.maximum(mxrg, out[..., ch]), out[..., ch])
+        # M1: il bordo giallo della riga «in corso» (tratti lunghi) diventa come il bordo delle altre righe:
+        # nessuna riga evidenziata
+        from scipy.ndimage import binary_opening, binary_dilation
+        largo = binary_opening(gtxt, np.ones((1, 7), bool))
+        bordo = binary_opening(gtxt, np.ones((1, 120), bool)) | (binary_opening(gtxt, np.ones((24, 1), bool)) & ~largo)
+        bordo = binary_dilation(bordo, np.ones((3, 3), bool)) & (gtxt | (reg.max(2) > 120))
+        for ch, val in enumerate((52, 66, 102)):
+            out[..., ch] = np.where(bordo, val, out[..., ch])
+        # il pallino giallo col numero diventa come gli altri: tondo blu, numero bianco
+        from scipy import ndimage as _nd
+        lab_, n_ = _nd.label(gtxt & ~bordo)
+        for sl in _nd.find_objects(lab_):
+            if sl is None:
+                continue
+            h_, w_ = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+            if 16 <= h_ <= 48 and 16 <= w_ <= 48 and abs(h_ - w_) <= 8:
+                y_, x_ = slice(sl[0].start - 2, sl[0].stop + 2), slice(sl[1].start - 2, sl[1].stop + 2)
+                sub = reg[y_, x_]; o_ = out[y_, x_]
+                gg = (sub[..., 0] - sub[..., 2] > 50) & (sub[..., 0] > 90)
+                num = (sub.max(2) < 110) & binary_dilation(gg, np.ones((5, 5), bool))
+                for ch, val in enumerate((40, 96, 200)):
+                    o_[..., ch] = np.where(gg, val, o_[..., ch])
+                for ch in range(3):
+                    o_[..., ch] = np.where(num, 255, o_[..., ch])
         giallo = np.zeros_like(giallo)
     if rq is not None:     # non toccare il riquadro del docente: sparisce comunque
         r0, r1 = max(rq[1] - 200, 0), max(rq[3] - 200, 0)

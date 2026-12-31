@@ -75,3 +75,9 @@ oppure passa a `dispense/strumento/` che ha già anche le tue tre correzioni.
     dà alla card il fondo grigio chiaro e il bordo sottile delle altre. Prima il giallo diventava un bordo grigio
     spesso col pallino ancora visibile.
 Le Parti di Storia V già consegnate si rifanno (in STATO_M2: «DA RIFARE»).
+
+## Nota di M1 (31/12, mattina) · schede blu di ripasso
+In `dispense/strumento/dispensa_mazzotti.py` (card_uguali, ramo scuro, segnato «M1»): il bordo giallo della riga
+in corso diventa del colore del bordo delle altre righe e il pallino giallo diventa blu col numero bianco. Il doppione
+della stessa scheda (riga accesa una alla volta) lo toglie già il blocco «card che si accendono una alla volta».
+Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi in questa nota cosa sostituisci).
