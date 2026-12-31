@@ -26,5 +26,5 @@
 | storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
 | storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
-| storia-V-lez14-p1 | DA RIFARE (resto di fascia inclinata; falsi FASCIA_GIALLA sull'etichetta APPROFONDIMENTO: corretti) |
 | storia-V-lez13-p1 | OK · pagine (dispensa, MAPPE): 72 4 · 18 min |
+| storia-V-lez14-p1 | OK · pagine (dispensa, MAPPE): 80 · 15 min |
