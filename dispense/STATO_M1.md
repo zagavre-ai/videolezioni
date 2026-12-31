@@ -11,3 +11,4 @@
 | letteratura-V-lez08-p1 | OK · lez08_Parte1_Gabriele_d_Annunzio_dispensa.pdf | 32p |
 | letteratura-V-lez02-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['NUMERO_LEZIONE']  volti da guardare [] |
 | letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 46p 3p |
+| letteratura-V-lez08-p2 | PROBLEMA · controllo duro: DA_CORREGGERE  4 ['NUMERO_LEZIONE']  volti da guardare [] |
