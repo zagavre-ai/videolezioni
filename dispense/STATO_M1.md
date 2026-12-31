@@ -18,3 +18,4 @@
 | letteratura-V-lez11-p1 | OK · lez11_Parte1_Il_Futurismo_e_le_avanguardie_dispensa.pdf | 104p 3p |
 | letteratura-V-lez12-p1 | OK · lez12_Parte1_Narrativa_e_saggistica_del_primo_Novecento_dispensa.pdf | 70p 9p |
 | letteratura-V-lez13-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  37 ['DOCENTE_NOME', 'FASCIA_GIALLA', 'RIQUADRO_DOCENTE']  volti da guardare [] |
+| letteratura-V-lez13-p2 | PROBLEMA · dispensa di 30.6 MB (oltre 30) |
