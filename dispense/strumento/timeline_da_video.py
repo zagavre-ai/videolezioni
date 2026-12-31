@@ -165,29 +165,48 @@ def main():
             for t in range(s, min(z, s + 30), 2):
                 tx = ocr_testa(fs[min(t + 1, z - 1)])
                 if "videolezione" in tx.replace(" ", ""):
-                    cop = (min(t + 1, z - 1), s, z); break
+                    # la copertina completa: il fotogramma con più scritte (l'elenco degli argomenti può comparire
+                    # dopo) e senza evidenziatore giallo, prima che arrivi il docente
+                    best, bk = min(t + 1, z - 1), None
+                    us = list(range(t, min(t1 - 2, t + 120)))     # anche col docente: nella dispensa viene tolto
+                    INK, GI = {}, {}
+                    for u in us:
+                        x = np.asarray(Image.open(fs[u]).convert("RGB").crop((0, 0, 1380, 980)).resize((276, 196)), np.int16)
+                        giallo = (x[..., 0] > 200) & (x[..., 1] > 170) & (x[..., 2] < 140)
+                        INK[u] = ((x.min(2) < 200) & ~giallo).mean(); GI[u] = giallo.mean()
+                    for u in us:
+                        vicini = [GI.get(v, 1) for v in range(u - 2, u + 3)]
+                        fermo = all(abs(INK.get(v, 0) - INK[u]) < 0.002 for v in range(u - 2, u + 3))
+                        key = (max(vicini) < 0.002 and fermo, round(INK[u], 3))
+                        if bk is None or key[0] > bk[0] or (key[0] == bk[0] and key[1] > bk[1] + 0.002):
+                            best, bk = u, key
+                    cop = (best, t, z); break
             if cop:
                 break
-    for k, s, z in cs:
-        if k == "K" and s < 3:
-            add("SIGLA", s, "Sigla"); continue
-        if cop and s <= cop[0] < z:
-            add("COPERTINA", max(s, cop[0] - 1), "Copertina")
-            if z > cop[0] + 3:
-                add("D0" if k == "D" or k == "W" else "D00", cop[0] + 3, "Introduzione")
-            continue
-        if cop and s > cop[0]:
-            # dopo la copertina: il docente sulla copertina (D0, salta) o altre schermate (D00)
-            ref = np.asarray(Image.open(fs[cop[0]]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
-            diverse = 0
-            for t in range(s, z, 3):
-                im = np.asarray(Image.open(fs[t]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
-                if float(np.abs(im - ref).mean()) > 6:
-                    diverse += 1
-            add("D00" if diverse else "D0", s, "Introduzione")
-            continue
-        add("SP" if k in ("N", "W", "P") else "D00", s, "Spiegone" if k in ("N", "W", "P") else "Introduzione")
+    if cop is None:
+        for k, s, z in cs:
+            add("SIGLA" if (k == "K" and s < 3) else "D00", s, "Introduzione")
+    else:
+        tc, t0 = cop[0], cop[1]
+        ref = np.asarray(Image.open(fs[tc]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
+        for k, s, z in cs:
+            if k == "K" and s < 3:
+                add("SIGLA", s, "Sigla")
+            elif s < t0:
+                add("SP", s, "Spiegone")
+        add("COPERTINA", tc - 1.5, "Copertina")
+        # da quando compare la copertina al primo argomento: uguale alla copertina (anche col docente o con
+        # un argomento evidenziato) -> D0 (salta); schermate diverse -> D00
+        ultimo = None
+        for t in range(t0, t1):
+            if tc - 2 <= t <= tc + 2:
+                continue
+            im = np.asarray(Image.open(fs[t]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
+            lab = "D00" if float(np.abs(im - ref).mean()) > 6 else "D0"
+            if lab != ultimo:
+                add(lab, t if t > tc else t, "Introduzione"); ultimo = lab
 
+    tl.sort(key=lambda e: e[1])      # sigla, spiegone, copertina, introduzione in ordine di tempo
     # --- argomenti
     scheda = []
     for i, tp in enumerate(tappe, 1):
@@ -214,7 +233,9 @@ def main():
             if k == "D":
                 key = "D"
             elif k == "P":
-                key = "M"
+                # mappa solo se lo dice la scheda (legenda, «mappa»): le slide con dipinti hanno anche colori pastello
+                tx = ocr_testa(fs[max(s, e - 3)], (0, 0, 1920, 200))
+                key = "M" if ("mappa" in tx or "concetto" in tx or "legenda" in tx or "conseguenze" in tx) else "A"
             elif k == "N":
                 tx = ocr_testa(fs[(s + e) // 2])
                 key = "R" if "ripasso" in tx or "ricordare" in tx else ("Q" if "quiz" in tx else "A")

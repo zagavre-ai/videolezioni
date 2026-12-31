@@ -75,7 +75,11 @@ def main():
     link = [x for x in d.get("download", []) if x.get("rendition") == "1080p"]
     if not link:
         esito(False, "su Vimeo manca la versione 1080p")
-    if subprocess.run(["curl", "-sS", "-L", "--retry", "3", "-o", vid, link[0]["link"]]).returncode:
+    for prova in range(5):      # la connessione a volte si interrompe: si riprende da dove era arrivata
+        if subprocess.run(["curl", "-sS", "-L", "--retry", "3", "--retry-all-errors", "-C", "-", "-o", vid,
+                           link[0]["link"]]).returncode == 0:
+            break
+    else:
         esito(False, "download non riuscito")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid],
                                capture_output=True, text=True).stdout.strip() or 0)

@@ -144,7 +144,7 @@ def normalizza_timeline(tl, n):
 
 def contenuto(path):
     """Maschera piccola del contenuto (non sfondo) della parte sinistra, per vedere se sparisce roba."""
-    im = np.asarray(Image.open(path).convert("L").crop((0, 200, COL_X, 1040)).resize((142, 84)), dtype=np.float32)
+    im = np.asarray(Image.open(path).convert("L").crop((0, 200, COL_X, 960)).resize((284, 152)), dtype=np.float32)
     bg = float(np.median(im))
     return np.abs(im - bg) > 25
 
@@ -186,6 +186,12 @@ def difetto(im):
     lum = s.mean(axis=2)
     if lum.std() < 6:
         return "vuota"
+    f = np.asarray(im.convert("RGB"), dtype=np.int16)
+    if f.shape[1] == 1920:
+        bz = f[475:575, 1450:1820]
+        gial = (bz[..., 0] > 185) & (bz[..., 1] > 160) & (bz[..., 2] < 200) & (bz[..., 0] - bz[..., 2] > 60)
+        if gial.mean() > 0.6:
+            return "docente (dissolvenza)"
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
     if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
         return "sbiadita"
@@ -208,8 +214,16 @@ def scegli(tl, fs, copertina=None):
     def cambio_slide(i):
         if float(np.abs(b(i) - b(i - 1)).mean()) > EPS_CAMBIO:
             return True
-        p = c(i - 1); tot = p.sum()
-        return tot > 60 and (p & ~c(i)).sum() / tot > 0.3     # il contenuto di prima è sparito
+        p = c(i - 1); tot = p.sum(); q = c(i)
+        if tot > 240 and (p & ~q).sum() / tot > 0.3:     # il contenuto di prima è sparito
+            return True
+        # una sola card cambia (es. sotto un'immagine): si guarda zona per zona (griglia 4x4)
+        for ys in range(0, 152, 38):
+            for xs in range(0, 284, 71):
+                pc = p[ys:ys + 38, xs:xs + 71]; n_ = pc.sum()
+                if n_ > 120 and (pc & ~q[ys:ys + 38, xs:xs + 71]).sum() / n_ > 0.45:
+                    return True
+        return False
     scelte = []
     ha_cop = any(k == "COPERTINA" for k, _, _ in tl)
     for k, s, dur in tl:
@@ -249,12 +263,12 @@ def scegli(tl, fs, copertina=None):
             cambio = i == z or cambio_slide(i)
             if cambio:
                 fine = i - 1 if i < z else z - 1
-                tt = min(fine, i - 2 if i < z else z - 1)   # 1,2 s prima, fuori dalla dissolvenza
+                tt = min(fine, i - 2 if i < z else z - 3)   # 1-3 s prima, fuori dalla dissolvenza
                 if tt - start >= 3:
                     scelte.append((nitido(fs, max(tt, start), start), t if k not in ("GLOSS", "RIPFIN", "COMPITI", "QV") else k, k))
                     start = i
                 elif i == z and not any(x[2] == k and x[0] is not None and x[0] >= start for x in scelte):
-                    scelte.append((max(start, z - 2), t, k))
+                    scelte.append((max(start, z - 3), t, k))
                 else:
                     start = i if i < z else start
     # scarta doppioni quasi identici (si confronta solo la parte sinistra: il docente si muove)
