@@ -87,7 +87,7 @@ def trova_copertina(fs):
         res, _ = ocr(np.asarray(apri(fs[t]).convert("RGB")))
         if res and any(("VIDEOLEZIONE" in x[1].upper().replace(" ", "") or "INTRODUZIONE" in x[1].upper().replace(" ", "")) for x in res):
             return t + 1.0
-    return 20.0
+    return None       # nessuna copertina nel video (es. Parte 2 che comincia col ripasso): si disegna
 
 
 def scheda_titolo(fs, i0, i1):
@@ -574,6 +574,51 @@ def card_uguali(im):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
+def copertina_disegnata(fs, materia, titolo, argomenti):
+    from PIL import ImageDraw, ImageFont
+    W, H = 1920, 1080
+    im = Image.new("RGB", (W, H), "white")
+    # logo: dalla prima schermata bianca del video (in alto a sinistra)
+    for f in fs[len(fs) // 10::max(1, len(fs) // 40)]:
+        x = apri(f).convert("RGB")
+        if np.asarray(x.crop((0, 0, 1400, 300))).min(2).mean() > 200:
+            im.paste(x.crop((60, 30, 420, 118)), (60, 30)); break
+    d = ImageDraw.Draw(im)
+    F = lambda n, sz: ImageFont.truetype(os.path.join(_CAR, n), sz)
+    d.line((80, 124, 1840, 124), fill=(221, 227, 238), width=2)
+    etich = (materia.upper() + " · VIDEOLEZIONE")
+    xx = 80
+    for ch in etich:                     # lettere spaziate come nelle copertine
+        d.text((xx, 148), ch, font=F("Figtree-Bold.ttf", 22), fill=(32, 96, 175))
+        xx += d.textlength(ch, font=F("Figtree-Bold.ttf", 22)) + 5
+    ft = F("BricolageGrotesque-ExtraBold.ttf", 76)
+    righe, cur = [], ""
+    for w in titolo.upper().split():
+        if d.textlength((cur + " " + w).strip(), font=ft) > 1250 and cur:
+            righe.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    righe.append(cur)
+    y = 290
+    for r in righe:
+        d.text((80, y), r, font=ft, fill=(11, 21, 48)); y += 82
+    d.rectangle((80, y + 24, 165, y + 30), fill=(32, 96, 175))
+    if argomenti:
+        y0 = max(y + 90, 560)
+        fa = F("Figtree-Regular.ttf", 28)
+        col = (len(argomenti) + 1) // 2
+        h = 90 + col * 58
+        d.rounded_rectangle((80, y0, 1350, y0 + h), radius=18, fill=(247, 248, 251), outline=(223, 226, 237), width=2)
+        d.rounded_rectangle((120, y0 + 30, 276, y0 + 60), radius=10, fill=(232, 239, 250))
+        d.text((135, y0 + 34), "A R G O M E N T I", font=F("Figtree-Bold.ttf", 17), fill=(32, 96, 175))
+        for i, t in enumerate(argomenti):
+            cx, cy = 130 + (i // col) * 610, y0 + 85 + (i % col) * 58
+            d.ellipse((cx, cy + 12, cx + 9, cy + 21), fill=(32, 96, 175))
+            tt = t if d.textlength(t, font=fa) < 560 else t[:40] + "…"
+            d.text((cx + 25, cy), tt, font=fa, fill=(11, 21, 48))
+    return im
+
+
 def ocr_pagina(ocr, img):
     res, _ = ocr(np.asarray(img))
     return res or []
@@ -787,6 +832,13 @@ def main():
     ci = next((i for i, p_ in enumerate(pagine) if p_[2] == "C"), None)
     if ci:
         pagine.insert(0, pagine.pop(ci))
+    elif ci is None:
+        # il video non ha una copertina: la si disegna con la grafica delle copertine dei video
+        # (logo preso da una schermata del video, materia · VIDEOLEZIONE, titolo, argomenti)
+        tit_arg = [x["titolo"] for x in json.load(open(a.scheda))["argomenti"]] if a.scheda else []
+        imc = copertina_disegnata(fs, a.materia, a.titolo, tit_arg)
+        pagine.insert(0, (imc, ocr_pagina(ocr, imc), "C", "COPERTINA", "", False))
+        print("   copertina disegnata (il video non ne ha una)")
 
     # indice: i titoli degli argomenti sono le schede T (testo OCR della scheda)
     arg = []
