@@ -765,7 +765,13 @@ def main():
     voci_disp = [(titolo_di[i], pos_disp[id(pagine[i])]) for i, _ in arg if id(pagine[i]) in pos_disp]
 
     cop = pagine[0]
-    scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
+    global JPG_Q
+    while True:      # sotto i 30 MB: se serve si abbassa un poco la qualità JPEG (mai sotto 70)
+        scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
+        if os.path.getsize(a.out) < 28.5e6 or JPG_Q <= 70:
+            break
+        JPG_Q -= 6
+        print("   troppo pesante: qualità JPEG", JPG_Q)
     if a.mappe_out and not mappe:
         print("nessuna mappa: PDF MAPPE non scritto")
     elif a.mappe_out:
