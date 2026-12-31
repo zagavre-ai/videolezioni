@@ -111,7 +111,7 @@ def main():
                     "-vf", "fps=1,scale=960:540", "-q:v", "4", w + "/L/f1/%05d.jpg"], check=True)
     tempo("fotogrammi")
     r = subprocess.run([sys.executable, os.path.join(QUI, "timeline_da_video.py"), "--frames", w + "/L/f1", "--pagina", pag,
-                        "--out", w + "/timeline.json", "--scheda-out", w + "/scheda.json"], capture_output=True, text=True)
+                        "--out", w + "/timeline.json", "--scheda-out", w + "/scheda.json", "--titolo", titolo], capture_output=True, text=True)
     open(w + "/log_timeline.txt", "w").write(r.stdout + r.stderr)
     tempo("timeline")
     if r.returncode:

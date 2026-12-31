@@ -135,6 +135,7 @@ def main():
     ap.add_argument("--pagina", required=True, help="index.html della Parte (gh-pages)")
     ap.add_argument("--out", required=True); ap.add_argument("--scheda-out")
     ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--titolo", help="titolo della lezione: serve a riconoscere una copertina scura")
     a = ap.parse_args()
     if not a.frames:
         a.frames = os.path.join(a.lavoro, "f1"); os.makedirs(a.frames, exist_ok=True)
@@ -197,6 +198,15 @@ def main():
                     cop = (best, t, z); break
             if cop:
                 break
+    if cop is None and a.titolo:
+        # copertina scura (vecchia grafica): una scheda blu prima del primo argomento col titolo della lezione
+        tn = re.sub(r"[^a-z0-9]", "", a.titolo.lower())
+        for k, s, z in cs:
+            if k == "N" and z - s >= 2 and s > 2:
+                u = (s + z) // 2
+                tx = re.sub(r"[^a-z0-9]", "", ocr_testa(fs[u], (0, 0, 1500, 800)))
+                if tn and tn in tx:
+                    cop = (min(z - 1, s + 2), s, z); break
     if cop is None:
         for k, s, z in cs:
             add("SIGLA" if (k == "K" and s < 3) else "D00", s, "Introduzione")

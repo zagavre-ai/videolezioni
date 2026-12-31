@@ -603,10 +603,7 @@ def copertina_disegnata(fs, materia, titolo, argomenti):
     W, H = 1920, 1080
     im = Image.new("RGB", (W, H), "white")
     # logo: dalla prima schermata bianca del video (in alto a sinistra)
-    for f in fs[len(fs) // 10::max(1, len(fs) // 40)]:
-        x = apri(f).convert("RGB")
-        if np.asarray(x.crop((0, 0, 1400, 300))).min(2).mean() > 200:
-            im.paste(x.crop((60, 30, 420, 118)), (60, 30)); break
+    im.paste(Image.open(os.path.join(_CAR, "logo_telesio.png")).convert("RGB"), (60, 30))
     d = ImageDraw.Draw(im)
     F = lambda n, sz: ImageFont.truetype(os.path.join(_CAR, n), sz)
     d.line((80, 124, 1840, 124), fill=(221, 227, 238), width=2)
