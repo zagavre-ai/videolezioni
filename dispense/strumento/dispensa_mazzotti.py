@@ -632,12 +632,17 @@ def main():
     for t, ty, k in sc:
         if ty == "TI":
             ancora = True; continue
-        raw = None
+        raw = None; riserva = None
         for dt in (0, -1, -2, 1, -3, 2):     # se la schermata è sbiadita o vuota, si prova un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
-            if difetto(prepara(r_, "C", False)) is None and (ty in ("C", "T") or fermo(fs, tt)):
-                raw = r_; t = tt; break
+            if difetto(prepara(r_, "C", False)) is None:
+                if ty in ("C", "T") or fermo(fs, tt):
+                    raw = r_; t = tt; break
+                if riserva is None:
+                    riserva = (r_, tt)
+        if raw is None and riserva is not None:      # animazione che non si ferma mai: il primo fotogramma pulito
+            raw, t = riserva
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = prepara(raw, ty, True)
