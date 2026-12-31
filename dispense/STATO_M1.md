@@ -2,5 +2,5 @@
 
 | Parte | Esito |
 |---|---|
-| storia-arte-V-lez01-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['DOCENTE_NOME']  volti da guardare [] |
 | psicologia-I-II-lez01-p1 | PROBLEMA · download non riuscito |
+| storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
