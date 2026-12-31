@@ -54,3 +54,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | storia-arte-V-lez11-p1 | OK · lez11_Parte1_I_maestri_dell_architettura_moderna_dispensa.pdf | 40p 3p |
 | storia-arte-V-lez10-p1 | OK · lez10_Parte1_Le_Avanguardie_russe_e_Bauhaus_dispensa.pdf | 63p (controllo ripetuto dopo la correzione del falso positivo) |
 | storia-arte-V-lez12-p1 | OK · lez12_Parte1_Dadaismo_e_Surrealismo_dispensa.pdf | 59p 4p |
+| storia-arte-V-lez13-p1 | OK · lez13_Parte1_Arte_e_architettura_in_Italia_dispensa.pdf | 73p 5p |
