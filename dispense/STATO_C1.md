@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 6 · altre: 135
+Parti: 141 · OK: 7 · altre: 134
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -36,7 +36,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez02-p1 | OK | OK · 56 pag., 3 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 24.8 |
 | alb-cucina-III-IV-lez02-p2 | OK | OK · 64 pag., 5 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 30.6 |
 | alb-cucina-III-IV-lez03-p1 | OK | OK · 85 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez03 | 33.8 |
-| alb-cucina-III-IV-lez03-p2 | da fare | | |
+| alb-cucina-III-IV-lez03-p2 | OK | OK · 83 pag., 4 pag. · video git v/revisione-alb-cucina-III-IV-lez03 | 30.1 |
 | alb-cucina-III-IV-lez04-p1 | da fare | | |
 | alb-cucina-III-IV-lez05-p1 | da fare | | |
 | alb-cucina-III-IV-lez06-p1 | da fare | | |
