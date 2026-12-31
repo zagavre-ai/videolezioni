@@ -42,7 +42,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez06-p1 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez06; controllo: falso positivo guardato sul foglio — pag. 1 e 3 RIQUADRO_DOCENTE = illustrazione di alimenti della copertina, nessuna docente | 24.8 |
 | alb-cucina-III-IV-lez06-p2 | OK | OK · 50 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez06 | 19.8 |
 | alb-cucina-III-IV-lez07-p1 | OK | OK · 109 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez07 | 30.1 |
-| alb-cucina-III-IV-lez08-p1 | da fare | | |
+| alb-cucina-III-IV-lez08-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez08_Parte1_Menù_dispensa.pdf  pagine 72  bloccanti 1 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez08_Parte1_Menù_dispensa_MAPPE.pdf  pagine 4  bloccanti 0 []  volti da guardare [] | 25.1 |
 | alb-cucina-III-IV-lez08-p2 | da fare | | |
 | alb-cucina-III-IV-lez09-p1 | da fare | | |
 | alb-cucina-III-IV-lez09-p2 | da fare | | |
