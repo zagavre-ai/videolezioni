@@ -31,3 +31,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez18-p1 | OK · lez18_Parte1_Eugenio_Montale_dispensa.pdf | 104p 5p |
 | letteratura-V-lez19-p1 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['DOCENTE_NOME']  volti da guardare [] |
 | letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 61p 3p |
+| letteratura-V-lez21-p1 | OK · lez21_Parte1_Cesare_Pavese_dispensa.pdf | 71p 3p |
