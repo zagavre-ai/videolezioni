@@ -2,7 +2,6 @@
 
 | Parte | Esito |
 |---|---|
-| storia-V-lez11-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez12-p1 | DA RIFARE (card ripetute, una pagina per card accesa) · il PDF di prima resta finché non è rifatto |
 | storia-V-lez01-p1 | OK · pagine (dispensa, MAPPE): 59 3 · 12 min |
 | storia-V-lez01-p2 | OK · pagine (dispensa, MAPPE): 60 4 · 15 min |
@@ -23,3 +22,4 @@
 | storia-V-lez09-p2 | OK · pagine (dispensa, MAPPE): 67 6 · 18 min |
 | storia-V-lez10-p1 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 35 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 21-23: è lo stemma d'epoca del partito nella colonna destra, nessun docente |
 | storia-V-lez10-p2 | OK · pagine (dispensa, MAPPE): 32 6 · 16 min |
+| storia-V-lez11-p1 | OK · pagine (dispensa, MAPPE): 79 5 · 19 min |
