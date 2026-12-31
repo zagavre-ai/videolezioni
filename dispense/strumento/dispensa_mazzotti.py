@@ -662,13 +662,17 @@ def main():
         if ty == "TI":
             ancora = True; continue
         raw = None; riserva = None
-        for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
+        for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             if not (ty in ("C", "T") or fermo(fs, tt)) and riserva is not None:
                 continue        # in movimento e c'è già una riserva: inutile preparare la pagina
             if difetto(prepara(r_, "C", False)) is not None:
                 continue
+            if ty == "T":       # scheda di titolo: blu notte pieno, mai mentre sfuma sulla slide (col docente sotto)
+                x_ = np.asarray(r_.convert("RGB").resize((240, 135)), dtype=np.int16)
+                if ((x_[..., 2] - x_[..., 0] > 12) & (x_.max(2) < 90)).mean() < 0.5:
+                    continue
             pr = prepara(r_, ty, True)
             if ty not in ("C", "T", "M") and difetto(pr) is not None:
                 continue
@@ -679,6 +683,8 @@ def main():
         if raw is None and riserva is not None:      # animazione che non si ferma mai: il primo fotogramma pulito
             raw, t, pronta = riserva
         if raw is None:
+            if ty == "T":
+                ancora = True       # il segnalibro dell'argomento va sulla pagina dopo
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = pronta
         # doppione evidente (stessa immagine della pagina prima): si scarta senza OCR (che è la parte lenta)
