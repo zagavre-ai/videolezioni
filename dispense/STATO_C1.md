@@ -46,8 +46,8 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez08-p2 | da fare | | |
 | alb-cucina-III-IV-lez09-p1 | OK | OK · 53 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 11 RIQUADRO_DOCENTE = illustrazione di un edificio; pag. 36 FASCIA_GIALLA = etichetta gialla «Niente sbalzi termici» dell'approfondimento; nessuna docente | 21.8 |
 | alb-cucina-III-IV-lez09-p2 | OK | OK · 58 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 47 RIQUADRO_DOCENTE = illustrazione del buffet e caselle arancio dello schema, nessuna docente | 27.0 |
-| alb-cucina-III-IV-lez10-p1 | OK | OK · 145 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 40.9 |
-| alb-cucina-III-IV-lez10-p2 | da fare | | |
+| alb-cucina-III-IV-lez10-p1 | da fare | | |
+| alb-cucina-III-IV-lez10-p2 | OK | OK · 72 pag., 7 pag. · video git v/revisione-alb-cucina-III-IV-lez10 | 14.6 |
 | moda-chimica-III-IV-lez01-p1 | da fare | | |
 | moda-chimica-III-IV-lez02-p1 | da fare | | |
 | moda-chimica-III-IV-lez03-p1 | da fare | | |
