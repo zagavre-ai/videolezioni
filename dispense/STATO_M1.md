@@ -66,3 +66,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez04-p1 | OK · lez04_Parte1_La_memoria_dispensa.pdf | 61p 5p (controllo ripetuto dopo la correzione del falso positivo) |
 | psicologia-I-II-lez05-p1 | OK · lez05_Parte1_Il_pensiero_e_l_intelligenza_dispensa.pdf | 64p 7p |
 | psicologia-I-II-lez06-p1 | OK · lez06_Parte1_Le_teorie_sull_apprendimento_dispensa.pdf | 41p 5p |
+| psicologia-I-II-lez07-p1 | OK · lez07_Parte1_Il_metodo_di_studio_dispensa.pdf | 45p 8p |
