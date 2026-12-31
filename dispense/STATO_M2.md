@@ -9,3 +9,4 @@
 | storia-V-lez03-p1 | OK · pagine (dispensa, MAPPE): 101 3 |
 | storia-V-lez03-p2 | OK · pagine (dispensa, MAPPE): 117 5 |
 | storia-V-lez04-p1 | OK · pagine (dispensa, MAPPE): 43 8 |
+| storia-V-lez04-p2 | OK · pagine (dispensa, MAPPE): 42 6 |
