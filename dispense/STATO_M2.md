@@ -4,3 +4,4 @@
 |---|---|
 | storia-V-lez01-p1 | OK · pagine (dispensa, MAPPE): 78 3 |
 | storia-V-lez01-p2 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['FASCIA_GIALLA']  volti da guardare [] |
+| storia-V-lez02-p1 | OK · pagine (dispensa, MAPPE): 65 3 |
