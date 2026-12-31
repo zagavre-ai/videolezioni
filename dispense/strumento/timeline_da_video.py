@@ -27,13 +27,26 @@ from PIL import Image
 _OCR = None
 
 
+
+from functools import lru_cache
+
+
+@lru_cache(maxsize=24)
+def apri(path):
+    """Fotogramma di analisi (1 fps). Può essere estratto ridotto (960x540, più veloce): si riporta a 1920x1080
+    perché tutte le misure sono in pixel a 1920. Le pagine della dispensa NON usano questi fotogrammi
+    (si estraggono a piena risoluzione dal video, solo quelli scelti)."""
+    im = Image.open(path)
+    im.load()
+    return im if im.width == 1920 else im.convert("RGB").resize((1920, 1080), Image.BILINEAR)
+
 def ocr_testa(path, box=(0, 0, 1500, 420)):
     """OCR dell'intestazione (in alto a sinistra), in minuscolo."""
     global _OCR
     if _OCR is None:
         from rapidocr_onnxruntime import RapidOCR
         _OCR = RapidOCR()
-    im = Image.open(path).convert("RGB").crop(box)
+    im = apri(path).convert("RGB").crop(box)
     im = im.resize((im.width // 2, im.height // 2))
     res, _ = _OCR(np.asarray(im))
     return " ".join(x[1] for x in (res or [])).lower().replace("’", "'")
@@ -171,7 +184,7 @@ def main():
                     us = list(range(t, min(t1 - 2, t + 120)))     # anche col docente: nella dispensa viene tolto
                     INK, GI = {}, {}
                     for u in us:
-                        x = np.asarray(Image.open(fs[u]).convert("RGB").crop((0, 0, 1380, 980)).resize((276, 196)), np.int16)
+                        x = np.asarray(apri(fs[u]).convert("RGB").crop((0, 0, 1380, 980)).resize((276, 196)), np.int16)
                         giallo = (x[..., 0] > 200) & (x[..., 1] > 170) & (x[..., 2] < 140)
                         INK[u] = ((x.min(2) < 200) & ~giallo).mean(); GI[u] = giallo.mean()
                     for u in us:
@@ -188,7 +201,7 @@ def main():
             add("SIGLA" if (k == "K" and s < 3) else "D00", s, "Introduzione")
     else:
         tc, t0 = cop[0], cop[1]
-        ref = np.asarray(Image.open(fs[tc]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
+        ref = np.asarray(apri(fs[tc]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
         for k, s, z in cs:
             if k == "K":
                 add("SIGLA", s, "Sigla")        # la sigla (fondo nero) può venire anche dopo la copertina
@@ -201,7 +214,7 @@ def main():
         for t in range(t0, t1):
             if tc - 2 <= t <= tc + 2:
                 continue
-            im = np.asarray(Image.open(fs[t]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
+            im = np.asarray(apri(fs[t]).convert("L").crop((0, 0, 1380, 960)).resize((138, 96)), np.float32)
             lab = "D00" if float(np.abs(im - ref).mean()) > 6 else "D0"
             if cl[t] == "K":
                 lab = "SIGLA"

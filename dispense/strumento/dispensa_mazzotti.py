@@ -35,6 +35,19 @@ NOMI = {"T": "Titolo", "D": "Lezione", "A": "Approfondimento", "M": "Mappa", "R"
 EPS_CAMBIO = 5.0     # differenza media (0-255) sulla fascia del titolo = cambio di slide
 FONT_DIR_CAND = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 _CAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "caratteri")
+
+from functools import lru_cache
+
+
+@lru_cache(maxsize=24)
+def apri(path):
+    """Fotogramma di analisi (1 fps). Può essere estratto ridotto (960x540, più veloce): si riporta a 1920x1080
+    perché tutte le misure sono in pixel a 1920. Le pagine della dispensa NON usano questi fotogrammi
+    (si estraggono a piena risoluzione dal video, solo quelli scelti)."""
+    im = Image.open(path)
+    im.load()
+    return im if im.width == 1920 else im.convert("RGB").resize((1920, 1080), Image.BILINEAR)
+
 def _reg(nome, file, riserva):
     try:
         pdfmetrics.registerFont(TTFont(nome, os.path.join(_CAR, file))); return nome
@@ -58,7 +71,7 @@ def estrai_1fps(video, d):
 
 def banda_titolo(path):
     # fascia alta della schermata (titolo), senza il tondo del docente: serve a vedere i cambi di slide
-    im = Image.open(path).convert("L").crop((0, 30, 1400, 190)).resize((140, 16))
+    im = apri(path).convert("L").crop((0, 30, 1400, 190)).resize((140, 16))
     return np.asarray(im, dtype=np.float32)
 
 
@@ -71,7 +84,7 @@ def trova_copertina(fs):
     from rapidocr_onnxruntime import RapidOCR
     ocr = RapidOCR()
     for t in range(10, min(80, len(fs) - 1), 2):
-        res, _ = ocr(np.asarray(Image.open(fs[t]).convert("RGB")))
+        res, _ = ocr(np.asarray(apri(fs[t]).convert("RGB")))
         if res and any(("VIDEOLEZIONE" in x[1].upper().replace(" ", "") or "INTRODUZIONE" in x[1].upper().replace(" ", "")) for x in res):
             return t + 1.0
     return 20.0
@@ -81,7 +94,7 @@ def scheda_titolo(fs, i0, i1):
     """La scheda di titolo (blu scuro) tra i0 e i1: il secondo più scuro e fermo."""
     n = len(fs)
     def g(i):
-        return np.asarray(Image.open(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
+        return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
     cand = []
     for i in range(i0, i1 + 1):
         m = float(g(i).mean())
@@ -94,7 +107,7 @@ def stabile(fs, i0, i1):
     """Il secondo più fermo tra i0 e i1 (fuori dalle dissolvenze)."""
     n = len(fs)
     def g(i):
-        return np.asarray(Image.open(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
+        return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((96, 54)), dtype=np.float32)
     best, bs = i0, 1e9
     for i in range(i0, i1 + 1):
         sc = float(np.abs(g(i) - g(i - 1)).mean() + np.abs(g(i) - g(i + 1)).mean())
@@ -108,7 +121,7 @@ def trova_crop(fs, ocr=None):
     si cerca, in basso, l'ultimo gruppo di righe con scritte."""
     tops = []
     for fr in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):
-        a = np.asarray(Image.open(fs[int(len(fs) * fr)]).convert("L")).astype(int)
+        a = np.asarray(apri(fs[int(len(fs) * fr)]).convert("L")).astype(int)
         diff = (np.abs(a[900:, :] - a[900:, 5:6]) > 10).sum(1)
         righe = np.where(diff > 15)[0]
         if len(righe) == 0:
@@ -144,7 +157,7 @@ def normalizza_timeline(tl, n):
 
 def contenuto(path):
     """Maschera piccola del contenuto (non sfondo) della parte sinistra, per vedere se sparisce roba."""
-    im = np.asarray(Image.open(path).convert("L").crop((0, 200, COL_X, 960)).resize((284, 152)), dtype=np.float32)
+    im = np.asarray(apri(path).convert("L").crop((0, 200, COL_X, 960)).resize((284, 152)), dtype=np.float32)
     bg = float(np.median(im))
     return np.abs(im - bg) > 25
 
@@ -156,7 +169,7 @@ def nitido(fs, tt, start):
         return tt
     sd = {}
     for j in js:
-        sd[j] = float(np.asarray(Image.open(fs[j]).convert("L").crop((0, 200, COL_X, 1040)).resize((192, 112)), dtype=np.float32).std())
+        sd[j] = float(np.asarray(apri(fs[j]).convert("L").crop((0, 200, COL_X, 1040)).resize((192, 112)), dtype=np.float32).std())
     mx = max(sd.values())
     buoni = [j for j in js if sd[j] >= 0.93 * mx]
     return max(buoni)
@@ -167,7 +180,7 @@ def mappa_intera(fs, a, z):
     meno giallo (nessun riquadro acceso). Scarta i fotogrammi in dissolvenza (poco bianco)."""
     best, bk = max(a, z - 2), None
     for i in range(max(a, z - 8), max(a + 1, z)):
-        x = np.asarray(Image.open(fs[i]).convert("RGB").resize((320, 180)), dtype=np.int16)
+        x = np.asarray(apri(fs[i]).convert("RGB").resize((320, 180)), dtype=np.int16)
         mx, mn = x.max(2), x.min(2)
         bianco = (mn > 235).mean()
         if bianco < 0.25:
@@ -185,7 +198,7 @@ def fermo(fs, t):
     i = int(t)
     def g(j):
         j = min(max(j, 0), len(fs) - 1)
-        return np.asarray(Image.open(fs[j]).convert("L").crop((0, 0, 1400, 960)).resize((140, 96)), dtype=np.float32)
+        return np.asarray(apri(fs[j]).convert("L").crop((0, 0, 1400, 960)).resize((140, 96)), dtype=np.float32)
     a = g(i)
     return min(float(np.abs(a - g(i - 1)).mean()), float(np.abs(a - g(i + 1)).mean())) < 2.5
 
@@ -287,7 +300,7 @@ def scegli(tl, fs, copertina=None):
         if ty == "TI":
             ris.append((None, ty, k)); continue
         t = max(0, min(n - 1, t))
-        im = np.asarray(Image.open(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
+        im = np.asarray(apri(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
         if prev is not None and float(np.abs(im - prev).mean()) < 1.0:
             continue
         ris.append((t, ty, k)); prev = im

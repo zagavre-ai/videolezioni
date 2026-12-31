@@ -47,6 +47,8 @@ def main():
     ap.add_argument("tag"); ap.add_argument("--pagine", required=True); ap.add_argument("--dest", required=True)
     ap.add_argument("--lavoro", required=True); ap.add_argument("--materia"); ap.add_argument("--titolo")
     ap.add_argument("--token", default="/root/vimeo_privato/token.txt"); ap.add_argument("--tieni", action="store_true")
+    ap.add_argument("--video", help="video già scaricato (es. dalla Parte prima, in parallelo): viene spostato")
+    ap.add_argument("--solo-scarica", help="scarica soltanto il video in questo file e termina (per scaricare in anticipo)")
     a = ap.parse_args()
     m = re.match(r"(.+)-lez(\d+)-p(\d+)$", a.tag)
     base, lez, parte = m.group(1), int(m.group(2)), int(m.group(3))
@@ -64,33 +66,54 @@ def main():
             shutil.rmtree(w, ignore_errors=True)
         sys.exit(0 if ok else 1)
 
+    import time
+    T = {"inizio": time.time()}
+    def tempo(nome):
+        T[nome] = time.time()
+    if a.solo_scarica:
+        vid = a.solo_scarica
     # 1. video
-    tok = open(a.token).read().strip()
-    req = urllib.request.Request("https://api.vimeo.com/videos/%s?fields=download" % cfg["vimeo"],
-                                 headers={"Authorization": "bearer " + tok})
-    try:
-        d = json.load(urllib.request.urlopen(req, timeout=60))
-    except Exception as e:
-        esito(False, "Vimeo non risponde (%s)" % type(e).__name__)
-    link = [x for x in d.get("download", []) if x.get("rendition") == "1080p"]
-    if not link:
-        esito(False, "su Vimeo manca la versione 1080p")
-    for prova in range(5):      # la connessione a volte si interrompe: si riprende da dove era arrivata
-        if subprocess.run(["curl", "-sS", "-L", "--retry", "3", "--retry-all-errors", "-C", "-", "-o", vid,
-                           link[0]["link"]]).returncode == 0:
-            break
+    if a.video and os.path.exists(a.video) and not a.solo_scarica:
+        shutil.move(a.video, vid)
+        tok = None
     else:
-        esito(False, "download non riuscito")
+        tok = open(a.token).read().strip()
+    if tok is None:
+        pass
+    else:
+     tok_ok = True
+     req = urllib.request.Request("https://api.vimeo.com/videos/%s?fields=download" % cfg["vimeo"],
+                                  headers={"Authorization": "bearer " + tok})
+     try:
+         d = json.load(urllib.request.urlopen(req, timeout=60))
+     except Exception as e:
+         esito(False, "Vimeo non risponde (%s)" % type(e).__name__)
+     link = [x for x in d.get("download", []) if x.get("rendition") == "1080p"]
+     if not link:
+         esito(False, "su Vimeo manca la versione 1080p")
+     for prova in range(5):      # la connessione a volte si interrompe: si riprende da dove era arrivata
+         if subprocess.run(["curl", "-sS", "-L", "--retry", "3", "--retry-all-errors", "-C", "-", "-o", vid,
+                            link[0]["link"]]).returncode == 0:
+             break
+     else:
+         esito(False, "download non riuscito")
+    if a.solo_scarica:
+        sys.exit(0)
+    tempo("download")
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid],
                                capture_output=True, text=True).stdout.strip() or 0)
     if abs(dur - float(cfg["dur"])) > 2:
         esito(False, "durata del video %.1f s diversa da dur %.1f s" % (dur, cfg["dur"]))
     # 2. fotogrammi, timeline
     os.makedirs(w + "/L/f1", exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-i", vid, "-vf", "fps=1", "-q:v", "3", w + "/L/f1/%05d.jpg"], check=True)
+    # fotogrammi di analisi: 1 fps, ridotti a 960x540, decodifica veloce (le pagine si estraggono poi a piena qualità)
+    subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-skip_loop_filter", "all", "-flags2", "fast", "-i", vid,
+                    "-vf", "fps=1,scale=960:540", "-q:v", "4", w + "/L/f1/%05d.jpg"], check=True)
+    tempo("fotogrammi")
     r = subprocess.run([sys.executable, os.path.join(QUI, "timeline_da_video.py"), "--frames", w + "/L/f1", "--pagina", pag,
                         "--out", w + "/timeline.json", "--scheda-out", w + "/scheda.json"], capture_output=True, text=True)
     open(w + "/log_timeline.txt", "w").write(r.stdout + r.stderr)
+    tempo("timeline")
     if r.returncode:
         esito(False, "timeline: " + (r.stderr.strip().split("\n") or [""])[-1][:150])
     # 3. impaginazione
@@ -106,11 +129,16 @@ def main():
     open(os.path.join(a.lavoro, a.tag + "_log.txt"), "w").write(r.stdout + r.stderr)
     if r.returncode or not os.path.exists(out):
         esito(False, "impaginazione: " + (r.stderr.strip().split("\n") or [""])[-1][:150])
+    tempo("pdf")
     # 4. controllo duro
     pdfs = [out] + ([outm] if os.path.exists(outm) else [])
     r = subprocess.run([sys.executable, os.path.join(QUI, "controllo_dispensa.py")] + pdfs +
                        ["--foglio", os.path.join(a.lavoro, "fogli"), "--json", os.path.join(a.lavoro, a.tag + "_controllo.json")],
                        capture_output=True, text=True)
+    tempo("controllo")
+    k_ = list(T)
+    print("   TEMPI " + " ".join("%s %ds" % (k_[q], T[k_[q]] - T[k_[q - 1]]) for q in range(1, len(k_))) +
+          " | totale %ds" % (T[k_[-1]] - T["inizio"]), flush=True)
     righe = [x for x in r.stdout.split("\n") if x.strip()]
     for x in righe:
         print("  ", x)
