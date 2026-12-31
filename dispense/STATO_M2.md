@@ -12,3 +12,4 @@
 | storia-V-lez04-p2 | OK · pagine (dispensa, MAPPE): 42 6 |
 | storia-V-lez04-p3 | PROBLEMA · controllo duro: DA_CORREGGERE  1 ['RIQUADRO_DOCENTE']  volti da guardare [] |
 | storia-V-lez05-p1 | OK · pagine (dispensa, MAPPE): 58 4 · 9 min |
+| storia-V-lez05-p2 | OK · pagine (dispensa, MAPPE): 70 5 · 11 min |
