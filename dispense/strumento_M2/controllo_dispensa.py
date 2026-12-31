@@ -90,9 +90,8 @@ def analizza(img, mappa=False):
     zona = s[int(sh * .08): int(sh * .50), int(sw * .74): int(sw * .99)]
     r, g, b = zona[..., 0], zona[..., 1], zona[..., 2]
     pelle = (r > 95) & (g > 40) & (b > 20) & (r > g) & (r > b) & ((r - g) > 15) & ((r - b) > 15)
-    # (M2) riquadri pastello (pesca, paglierino: tutti i canali chiari, es. «+50%» negli approfondimenti di
-    # Storia V) e bordi dorati saturi non sono pelle: davano falsi RIQUADRO_DOCENTE
-    pelle &= (b > 0.35 * r) & (zona.min(axis=2) < 165)
+    # (M2) riquadri pastello (pesca, paglierino) e bordi dorati saturi non sono pelle (falsi RIQUADRO_DOCENTE)
+    pelle &= (b > 0.35 * r) & (zona.min(axis=2) < 165) & ((r - g) < 95)   # (M2) rosso acceso (stemmi, bandiere) non è pelle
     if not mappa and pelle.mean() > 0.04:
         err.append("RIQUADRO_DOCENTE")
     if FACE is not None:

@@ -175,6 +175,13 @@ def nitido(fs, tt, start):
     return max(buoni)
 
 
+def _parole(r):
+    """Le righe OCR di una mappa senza legenda e intestazione (per riconoscere la stessa mappa)."""
+    out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
+    return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
+            "esempieopere", "conseguenze", "mappadel", "mappaconcettuale", "legenda", "centrostudi", "telesio"))}
+
+
 def mappa_intera(fs, a, z):
     """Tra gli ultimi secondi della mappa: la più completa (più riquadri pastello) e, a parità, quella con
     meno giallo (nessun riquadro acceso). Scarta i fotogrammi in dissolvenza (poco bianco)."""
@@ -422,12 +429,13 @@ def riquadro_docente(im):
     ys, xs = np.where(gi)
     x0, x1 = int(np.percentile(xs, 1)) + 1380, int(np.percentile(xs, 99)) + 1380
     y0, y1 = int(np.percentile(ys, 1)) + 300, int(np.percentile(ys, 99)) + 300
-    if not (1395 <= x0 <= 1470 and 1790 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
+    if not (1395 <= x0 <= 1530 and 1780 <= x1 <= 1900 and 60 <= y1 - y0 <= 220):
         return None
     pieno = gi[y0 - 300:y1 - 300 + 1, x0 - 1380:x1 - 1380 + 1].mean()
     if pieno < 0.45:
         return None
-    return (1394, 130, min(1919, x1 + 50), min(1000, y1 + 36))
+    # a sinistra si parte poco prima del riquadro (in alcune lezioni le card arrivano fin quasi al riquadro)
+    return (max(1394, x0 - 34) if x0 <= 1440 else x0 - 8, 130, min(1919, x1 + 50), min(1000, y1 + 36))
 
 
 def togli_piede(im):
@@ -754,6 +762,7 @@ def main():
             im = im.resize((JPG_W, round(JPG_W * im.height / im.width)), Image.LANCZOS)
         return im
     ancora = False
+    ultima_picc = None
     for t, ty, k in sc:
         if ty == "TI":
             ancora = True; continue
@@ -761,7 +770,7 @@ def main():
         for dt in ((0, 1, 2, 3) if ty == "C" else (0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
-            if difetto(prepara(r_, "C", False)) is None:
+            if difetto(prepara(r_, "C", False)) is None and (ty in ("C", "T", "M") or difetto(prepara(r_, ty, True)) is None):
                 if ty in ("C", "T") or fermo(fs, tt):
                     raw = r_; t = tt; break
                 if riserva is None:
@@ -771,8 +780,16 @@ def main():
         if raw is None:
             print("   scartata (vuota/sbiadita):", k, t); continue
         im = prepara(raw, ty, True)
+        # doppione evidente (stessa immagine della pagina prima): si scarta senza OCR (che è la parte lenta)
+        picc = np.asarray(im.convert("L").resize((192, 108)), dtype=np.float32)
+        if pagine and ty not in ("T", "C", "M") and pagine[-1][2] not in ("C",) and ultima_picc is not None \
+                and float(np.abs(picc - ultima_picc).mean()) < 0.8:
+            print("   doppione (immagine):", k, t); continue
         righe = ocr_pagina(ocr, im)
         testo = " ".join(x[1] for x in righe).lower()
+        nero = (np.asarray(raw.convert("RGB").resize((192, 108))).max(2) < 22).mean()
+        if ty not in ("C",) and nero > 0.6:
+            print("   scartata (sigla, fondo nero):", k, t); continue
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
         if ty not in ("C", "T") and re.search(r"\bprof\b\.?|mazzotti|giorgio mazz", testo):
@@ -790,17 +807,13 @@ def main():
             ty_ancora, ancora = True, False
         else:
             ty_ancora = False
-        pagine.append((im, righe, ty, k, norm, ty_ancora)); TEMPI[id(im)] = t
+        pagine.append((im, righe, ty, k, norm, ty_ancora)); TEMPI[id(im)] = t; ultima_picc = picc
         print("  ", k, t, ty, len(righe), "righe", flush=True)
 
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
     pulite = []
     for p_ in pagine:
         if pulite and p_[2] == "M" and pulite[-1][2] == "M":
-            def _parole(r):     # le righe della mappa senza legenda e intestazione
-                out = {re.sub(r"\W", "", x[1].lower()) for x in r} - {""}
-                return {w for w in out if not any(l in w for l in ("concettocentrale", "dateesequenze", "parolechiave",
-                        "esempieopere", "conseguenze", "mappadel", "legenda", "centrostudi", "telesio"))}
             prima, ora = _parole(pulite[-1][1]), _parole(p_[1])
             stessa = (p_[3] == pulite[-1][3] and not p_[3].startswith("MAPFIN")) or (prima and len(prima & ora) >= 0.7 * len(prima))
             if stessa:      # la stessa mappa costruita ramo per ramo: resta la più completa
@@ -862,17 +875,20 @@ def main():
                 break
 
     # M2: la prima pagina è davvero la copertina? (il titolo della lezione deve esserci)
-    def _parole(x):
+    def _parole_t(x):
         return [w for w in re.sub(r"[^a-z0-9àèéìòù ]", " ", x.lower().replace("’", "'").replace("'", " ")).split() if len(w) > 3]
-    pt = _parole(a.titolo)
+    pt = _parole_t(a.titolo)
     def _e_copertina(p_):
         if not p_ or p_[2] != "C":
             return False
-        tx = " ".join(_parole(" ".join(x[1] for x in p_[1])))
+        tx = " ".join(_parole_t(" ".join(x[1] for x in p_[1])))
         tx2 = tx.replace(" ", "")
         return not pt or sum(1 for w in pt if w in tx2) >= 0.6 * len(pt)
     if not pagine or not _e_copertina(pagine[0]):
-        logo = next((p_[0] for p_ in pagine if p_[2] == "D"), None)
+        def _bianca(im_):     # pagina bianca (il logo si prende da lì, mai da una scheda scura)
+            g_ = np.asarray(im_.convert("L").resize((1920, 1080)))[0:135, 0:700]
+            return g_.mean() > 225
+        logo = next((p_[0] for p_ in pagine if p_[2] in ("D", "A") and _bianca(p_[0])), None)
         cim = copertina_sintetica(a.materia, a.titolo, logo)
         if cim.width > JPG_W:
             cim = cim.resize((JPG_W, round(JPG_W * cim.height / cim.width)), Image.LANCZOS)
@@ -904,11 +920,22 @@ def main():
         ty, k = p[2], p[3]
         if ty == "T" or p[5]:
             corrente = titolo_di.get(i, "")
-        if ty == "M" or k.startswith("MAPFIN"):
+        if (ty == "M" or k.startswith("MAPFIN")) and len(_parole(p[1])) < 3:
+            dispensa.append(p)          # scheda di apertura «Mappa concettuale…» senza riquadri: resta in dispensa
+        elif ty == "M" or k.startswith("MAPFIN"):
             mappe.append(p)
             voci_mappe.append(("Mappa della lezione" if k.startswith("MAPFIN") else (corrente or "Ripasso della parte precedente"), len(mappe) - 1))
         else:
             dispensa.append(p)
+    # una mappa costruita a tappe (con altre schermate in mezzo): nel PDF MAPPE resta solo la tappa completa
+    tieni = []
+    for q, p_ in enumerate(mappe):
+        w0 = _parole(p_[1])
+        if any(len(w0 & _parole(m[1])) >= 0.7 * len(w0) and len(_parole(m[1])) > len(w0) for m in mappe[q + 1:]):
+            continue
+        tieni.append(q)
+    voci_mappe = [(voci_mappe[q][0], n_) for n_, q in enumerate(tieni)]
+    mappe = [mappe[q] for q in tieni]
     if sum(1 for v in voci_mappe if v[0] == "Mappa della lezione") > 1:
         j_ = 0
         for i_, v in enumerate(voci_mappe):
@@ -920,7 +947,13 @@ def main():
     voci_disp = [(titolo_di[i], pos_disp[id(pagine[i])]) for i, _ in arg if id(pagine[i]) in pos_disp]
 
     cop = pagine[0]
-    scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
+    global JPG_Q
+    while True:      # sotto i 30 MB: se serve si abbassa un poco la qualità JPEG (mai sotto 70)
+        scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
+        if os.path.getsize(a.out) < 28.5e6 or JPG_Q <= 70:
+            break
+        JPG_Q -= 6
+        print("   troppo pesante: qualità JPEG", JPG_Q)
     if a.mappe_out and not mappe:
         print("nessuna mappa: PDF MAPPE non scritto")
     elif a.mappe_out:
@@ -950,7 +983,7 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
         fnt = FONT_TITOLI
         c.setFillColorRGB(*((1, 0.9, 0) if scuro else BLU)); c.setFont(fnt, 54)
         xr = x0 + SW * 1840 / 1920
-        yb = y0 + SH - SH * 330 / (1080 - CROP_BASSO)
+        yb = y0 + SH - SH * 820 / (1080 - CROP_BASSO)     # a destra del riquadro degli argomenti (zona sempre libera)
         c.drawRightString(xr, yb, etichetta)
         c.setFillColorRGB(*BLU)      # sottolineatura blu (una barra gialla qui sembrerebbe la fascia del docente)
         c.rect(xr - 14 * mm, yb - 5 * mm, 14 * mm, 1.6 * mm, stroke=0, fill=1)

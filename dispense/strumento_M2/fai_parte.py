@@ -107,7 +107,7 @@ def main():
     # 2. fotogrammi, timeline
     os.makedirs(w + "/L/f1", exist_ok=True)
     # fotogrammi di analisi: 1 fps, ridotti a 960x540, decodifica veloce (le pagine si estraggono poi a piena qualità)
-    subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-skip_loop_filter", "all", "-flags2", "fast", "-i", vid,
+    subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-skip_loop_filter", "all", "-flags2", "fast", "-skip_frame", "noref", "-i", vid,
                     "-vf", "fps=1,scale=960:540", "-q:v", "4", w + "/L/f1/%05d.jpg"], check=True)
     tempo("fotogrammi")
     r = subprocess.run([sys.executable, os.path.join(QUI, "timeline_da_video.py"), "--frames", w + "/L/f1", "--pagina", pag,
