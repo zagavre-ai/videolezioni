@@ -107,3 +107,4 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     sopra e sotto del suo riquadro.
 22. Slide ancora vuota (tabella con la sola intestazione) seguita dalla stessa slide piena: la pagina vuota si toglie.
 23. Card BIANCA con bordo giallo su scheda scura (glossario «Le parole chiave della lezione»): ora diventa scura come le altre, testo bianco.
+24. Copertina col riquadro della webcam comparso PRIMA della fascia gialla (Storia V lez13 P1): ora sulla copertina il riquadro si toglie anche senza fascia (zona della webcam piena di dettagli e fondo uniforme a sinistra).

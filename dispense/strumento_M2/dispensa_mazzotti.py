@@ -947,6 +947,13 @@ def main():
         if normalizza and ty not in ("C", "T", "M"):
             im = card_uguali(im)
         rq = a.togli_docente or riquadro_docente(im)   # il docente non compare MAI (regola di Sara)
+        if rq is None and ty == "C" and normalizza:
+            # M2: in copertina il riquadro della webcam può comparire prima della fascia gialla
+            g_ = np.asarray(im.convert("L"), dtype=np.float32)
+            zona_, lato_ = g_[160:440, 1440:1830], g_[160:440, 1300:1380]
+            if zona_.std() > 25 and lato_.std() < 12:
+                rq = (1394, 130, 1890, 640)
+                print("   copertina: riquadro della webcam senza fascia, tolto")
         if rq:
             im = togli_docente(im, rq)
         im = togli_piede(im)
