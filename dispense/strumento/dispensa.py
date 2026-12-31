@@ -575,7 +575,8 @@ def main():
     def da_scartare(testo):
         t = testo.replace("’", "'")
         return (("domande" in t and ("80%" in t or "80 %" in t)) or "verifica finale" in t
-                or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
+                or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " "
+                or (t.strip().startswith("ora torniamo") and len(t.strip()) < 70))     # scheda di passaggio quasi vuota (C1)
     def prepara(raw, ty, normalizza):
         im = raw.copy()
         if normalizza and ty not in ("C", "T", "M"):

@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 1 · altre: 140
+Parti: 141 · OK: 2 · altre: 139
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -31,8 +31,8 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-alimentazione-III-IV-lez14-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez15-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez16-p1 | da fare | | |
-| alb-cucina-III-IV-lez01-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte1_Le_carni_dispensa.pdf  pagine 76  bloccanti 3 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte1_Le_carni_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 27.9 |
-| alb-cucina-III-IV-lez01-p2 | da fare | | |
+| alb-cucina-III-IV-lez01-p1 | OK | OK · 76 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 67-69 RIQUADRO_DOCENTE = illustrazione delle frattaglie (approfondimento quinto quarto), nessuna docente | 27.9 |
+| alb-cucina-III-IV-lez01-p2 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte2_Le_carni_dispensa.pdf  pagine 96  bloccanti 4 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte2_Le_carni_dispensa_MAPPE.pdf  pagine 2  bloccanti 0 []  volti da guardare [] | 28.1 |
 | alb-cucina-III-IV-lez02-p1 | da fare | | |
 | alb-cucina-III-IV-lez02-p2 | da fare | | |
 | alb-cucina-III-IV-lez03-p1 | da fare | | |
