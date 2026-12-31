@@ -898,7 +898,7 @@ def main():
         for i_, v in enumerate(voci_mappe):
             if v[0] == "Mappa della lezione":
                 j_ += 1
-                ordn = ["Prima", "Seconda", "Terza", "Quarta", "Quinta", "Sesta"][min(j_ - 1, 5)]
+                ordn = ["Prima", "Seconda", "Terza", "Quarta", "Quinta", "Sesta", "Settima", "Ottava", "Nona", "Decima", "Undicesima", "Dodicesima"][min(j_ - 1, 11)]
                 voci_mappe[i_] = ("%s mappa della lezione" % ordn, v[1])    # mai «lezione N»
     pos_disp = {id(p): max(n - 1, 0) for n, p in enumerate(dispensa)}   # posizione nel corpo (la copertina è la 0)
     voci_disp = [(titolo_di[i], pos_disp[id(pagine[i])]) for i, _ in arg if id(pagine[i]) in pos_disp]
