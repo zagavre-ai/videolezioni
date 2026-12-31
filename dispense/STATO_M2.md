@@ -21,5 +21,5 @@
 | storia-V-lez04-p3 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
 | storia-V-lez05-p1 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
 | storia-V-lez05-p2 | DA RIFARE (testo giallo delle schede di ripasso rovinato, corretto) |
-| storia-V-lez04-p1 | OK · pagine (dispensa, MAPPE): 34 4 · 12 min |
-| storia-V-lez04-p2 | OK · pagine (dispensa, MAPPE): 37 3 · 16 min |
+| storia-V-lez04-p1 | DA RIFARE (tabelle scure: etichette gialle rovinate, corretto) |
+| storia-V-lez04-p2 | DA RIFARE (tabelle scure: etichette gialle rovinate, corretto) |

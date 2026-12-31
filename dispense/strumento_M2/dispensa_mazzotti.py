@@ -561,7 +561,9 @@ def card_gialla_come_le_altre(a):
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     gi = (r > 200) & (g > 165) & (b < 140) & (a.max(2) - a.min(2) > 80)
     gi[:200] = False
-    tratti = [t_ for t_ in _lunghe(gi, 300) if t_[1] < 400]     # bordi di card (cominciano a sinistra), non la fascia
+    from scipy.ndimage import binary_closing as _bc
+    gic = _bc(gi, np.ones((1, 61), bool)) | gi       # M2: il testo scuro dentro una riga gialla non spezza la riga
+    tratti = [t_ for t_ in _lunghe(gic, 300) if t_[1] < 400]     # bordi di card (cominciano a sinistra), non la fascia
     righe = sorted({y for y, _, _ in tratti})
     if not righe:
         return a
@@ -573,8 +575,9 @@ def card_gialla_come_le_altre(a):
         else:
             bl.append(cur); cur = [y]
     bl.append(cur)
-    for i in range(0, len(bl) - 1):
-        top, bot = bl[i], bl[i + 1]
+    coppie = [(bl[i], bl[i + 1]) for i in range(len(bl) - 1)]
+    coppie += [(b_[:1], b_[-1:]) for b_ in bl if len(b_) >= 30]      # M2: riga piena = un solo blocco alto
+    for top, bot in coppie:
         if not (20 < bot[0] - top[-1] < 400):
             continue
         xs = [(x0, x1) for y, x0, x1 in tratti if y in top]
@@ -792,7 +795,7 @@ def card_uguali(im):
             if sl is None:
                 continue
             h_, w_ = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
-            if 16 <= h_ <= 48 and 16 <= w_ <= 48 and abs(h_ - w_) <= 8 and sl[1].start < 260:   # M2: solo a sinistra (le «o» del testo no)
+            if 16 <= h_ <= 48 and 16 <= w_ <= 48 and abs(h_ - w_) <= 8 and sl[1].start < 260 and not gtxt[sl[0], sl[1].stop + 1:sl[1].stop + 15].any() and not gtxt[sl[0], max(sl[1].start - 15, 0):max(sl[1].start - 1, 0)].any():   # M2: pallino isolato (le lettere hanno vicine altre lettere)
                 y_, x_ = slice(sl[0].start - 2, sl[0].stop + 2), slice(sl[1].start - 2, sl[1].stop + 2)
                 sub = reg[y_, x_]; o_ = out[y_, x_]
                 gg = (sub[..., 0] - sub[..., 2] > 50) & (sub[..., 0] > 90)

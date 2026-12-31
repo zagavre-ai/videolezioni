@@ -98,3 +98,7 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     (x < 260). Visto in Storia V lez05 P1 p. 16 e lez04 P1 (glossario). M2 rifà le Parti uscite con quel difetto.
 19. Riga PIENA di giallo su scheda scura (glossario, tabelle «parola chiave»): ora diventa come le altre righe
     (fondo delle righe vicine, testo bianco, etichetta azzurra), in `card_gialla_come_le_altre`.
+20. Etichette GIALLE delle tabelle scure (colonna «Parola chiave»): il «pallino» di M1 prendeva le lettere
+    piene (a, n, o). Ora il pallino deve essere isolato (niente giallo entro 14 px a destra e a sinistra).
+    Riga gialla piena di tabella (senza bordi arrotondati): il testo scuro spezzava i tratti gialli; ora si chiudono
+    i buchi (chiusura orizzontale 61 px) prima di cercare i bordi.
