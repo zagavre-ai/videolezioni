@@ -32,3 +32,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 61p 3p |
 | letteratura-V-lez21-p1 | OK · lez21_Parte1_Cesare_Pavese_dispensa.pdf | 71p 3p |
 | letteratura-V-lez19-p1 | OK · lez19_Parte1_Dal_secondo_dopoguerra_a_oggi_dispensa.pdf | 68p 3p |
+| letteratura-V-lez22-p1 | OK · lez22_Parte1_Elsa_Morante_dispensa.pdf | 93p |
