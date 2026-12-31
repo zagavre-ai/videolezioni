@@ -18,8 +18,8 @@
 | storia-V-lez02-p2 | OK · pagine (dispensa, MAPPE): 62 4 · 14 min |
 | storia-V-lez03-p1 | OK · pagine (dispensa, MAPPE): 73 3 · 18 min |
 | storia-V-lez03-p2 | OK · pagine (dispensa, MAPPE): 88 5 · 25 min |
-| storia-V-lez04-p2 | DA RIFARE (tabelle scure: etichette gialle rovinate, corretto) |
 | storia-V-lez04-p3 | OK · pagine (dispensa, MAPPE): 44 5 · 19 min |
 | storia-V-lez05-p1 | OK · pagine (dispensa, MAPPE): 45 4 · 17 min |
 | storia-V-lez05-p2 | OK · pagine (dispensa, MAPPE): 45 4 · 15 min |
 | storia-V-lez04-p1 | OK · pagine (dispensa, MAPPE): 32 4 · 14 min |
+| storia-V-lez04-p2 | OK · pagine (dispensa, MAPPE): 37 3 · 15 min |
