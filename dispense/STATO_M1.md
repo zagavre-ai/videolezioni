@@ -16,3 +16,4 @@
 | letteratura-V-lez09-p2 | PROBLEMA · controllo duro: DA_CORREGGERE  2 ['SBIADITA']  volti da guardare [] |
 | letteratura-V-lez10-p1 | OK · lez10_Parte1_Il_primo_Novecento_e_la_lirica_italiana_dispensa.pdf | 62p 3p |
 | letteratura-V-lez11-p1 | OK · lez11_Parte1_Il_Futurismo_e_le_avanguardie_dispensa.pdf | 104p 3p |
+| letteratura-V-lez12-p1 | OK · lez12_Parte1_Narrativa_e_saggistica_del_primo_Novecento_dispensa.pdf | 70p 9p |
