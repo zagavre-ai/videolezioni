@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 33 · altre: 108
+Parti: 141 · OK: 32 · altre: 109
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -40,7 +40,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez04-p1 | OK | OK · 14 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez04 | 23.0 |
 | alb-cucina-III-IV-lez05-p1 | OK | OK · 69 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez05 | 38.6 |
 | alb-cucina-III-IV-lez06-p1 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez06; controllo: falso positivo guardato sul foglio — pag. 1 e 3 RIQUADRO_DOCENTE = illustrazione di alimenti della copertina, nessuna docente | 24.8 |
-| alb-cucina-III-IV-lez06-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 19.8 |
+| alb-cucina-III-IV-lez06-p2 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez06_Parte2_Qualità_dispensa.pdf  pagine 52  bloccanti 1 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez06_Parte2_Qualità_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 16.4 |
 | alb-cucina-III-IV-lez07-p1 | OK | OK · 109 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez07 | 30.1 |
 | alb-cucina-III-IV-lez08-p1 | OK | OK · 72 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez08; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione della copertina (menù e piatto), nessuna docente | 25.1 |
 | alb-cucina-III-IV-lez08-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 18.0 |
