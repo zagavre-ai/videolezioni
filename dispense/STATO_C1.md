@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 22 · altre: 119
+Parti: 141 · OK: 33 · altre: 108
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -32,32 +32,32 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-alimentazione-III-IV-lez15-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez16-p1 | da fare | | |
 | alb-cucina-III-IV-lez01-p1 | OK | OK · 76 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 67-69 RIQUADRO_DOCENTE = illustrazione delle frattaglie (approfondimento quinto quarto), nessuna docente | 27.9 |
-| alb-cucina-III-IV-lez01-p2 | da fare | | |
+| alb-cucina-III-IV-lez01-p2 | OK | PDF sul ramo, controllo duro rilanciato: solo falsi positivi già guardati sul foglio; controllo: falso positivo guardato sul foglio — pag. 3, 40-42 RIQUADRO_DOCENTE = illustrazioni di carni e salumi, nessuna docente · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 28.1 |
 | alb-cucina-III-IV-lez02-p1 | OK | OK · 56 pag., 3 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 24.8 |
-| alb-cucina-III-IV-lez02-p2 | da fare | | |
+| alb-cucina-III-IV-lez02-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 30.6 |
 | alb-cucina-III-IV-lez03-p1 | OK | OK · 85 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez03 | 33.8 |
-| alb-cucina-III-IV-lez03-p2 | da fare | | |
+| alb-cucina-III-IV-lez03-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 30.1 |
 | alb-cucina-III-IV-lez04-p1 | OK | OK · 14 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez04 | 23.0 |
 | alb-cucina-III-IV-lez05-p1 | OK | OK · 69 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez05 | 38.6 |
 | alb-cucina-III-IV-lez06-p1 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez06; controllo: falso positivo guardato sul foglio — pag. 1 e 3 RIQUADRO_DOCENTE = illustrazione di alimenti della copertina, nessuna docente | 24.8 |
-| alb-cucina-III-IV-lez06-p2 | da fare | | |
+| alb-cucina-III-IV-lez06-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 19.8 |
 | alb-cucina-III-IV-lez07-p1 | OK | OK · 109 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez07 | 30.1 |
 | alb-cucina-III-IV-lez08-p1 | OK | OK · 72 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez08; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione della copertina (menù e piatto), nessuna docente | 25.1 |
-| alb-cucina-III-IV-lez08-p2 | da fare | | |
+| alb-cucina-III-IV-lez08-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 18.0 |
 | alb-cucina-III-IV-lez09-p1 | OK | OK · 53 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 11 RIQUADRO_DOCENTE = illustrazione di un edificio; pag. 36 FASCIA_GIALLA = etichetta gialla «Niente sbalzi termici» dell'approfondimento; nessuna docente | 21.8 |
-| alb-cucina-III-IV-lez09-p2 | da fare | | |
+| alb-cucina-III-IV-lez09-p2 | OK | PDF sul ramo, controllo duro rilanciato: solo falsi positivi già guardati sul foglio; controllo: falso positivo guardato sul foglio — pag. 47 RIQUADRO_DOCENTE = illustrazione del buffet e caselle arancio dello schema, nessuna docente · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 27.0 |
 | alb-cucina-III-IV-lez10-p1 | OK | OK · 130 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 27.7 |
-| alb-cucina-III-IV-lez10-p2 | da fare | | |
+| alb-cucina-III-IV-lez10-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 14.6 |
 | moda-chimica-III-IV-lez01-p1 | OK | OK · 71 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 28 e 57 RIQUADRO_DOCENTE = caselle arancio/rosa degli schemi animati, nessuna docente | 20.0 |
 | moda-chimica-III-IV-lez02-p1 | OK | OK · 62 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez02 | 19.7 |
 | moda-chimica-III-IV-lez03-p1 | OK | OK · 61 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 14.4 |
-| moda-chimica-III-IV-lez03-p2 | da fare | | |
+| moda-chimica-III-IV-lez03-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 18.8 |
 | moda-chimica-III-IV-lez04-p1 | OK | OK · 41 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 18.4 |
-| moda-chimica-III-IV-lez04-p2 | da fare | | |
+| moda-chimica-III-IV-lez04-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 25.4 |
 | moda-chimica-III-IV-lez05-p1 | OK | OK · 91 pag., 3 pag. · video git l/revisione-moda-chimica-III-IV-lez05; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione di lino e fibre in copertina, nessuna docente | 17.9 |
-| moda-chimica-III-IV-lez05-p2 | da fare | | |
+| moda-chimica-III-IV-lez05-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 21.8 |
 | moda-chimica-III-IV-lez06-p1 | OK | OK · 51 pag., 4 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 19.7 |
-| moda-chimica-III-IV-lez06-p2 | da fare | | |
+| moda-chimica-III-IV-lez06-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 16.1 |
 | moda-chimica-III-IV-lez07-p1 | OK | OK · 93 pag., 4 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 27.4 |
 | moda-chimica-III-IV-lez07-p2 | da fare | | |
 | moda-chimica-III-IV-lez08-p1 | OK | OK · 61 pag., 3 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
