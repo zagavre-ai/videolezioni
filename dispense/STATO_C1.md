@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 19 · altre: 122
+Parti: 141 · OK: 20 · altre: 121
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -61,7 +61,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez07-p1 | OK | OK · 93 pag., 4 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 27.4 |
 | moda-chimica-III-IV-lez07-p2 | da fare | | |
 | moda-chimica-III-IV-lez08-p1 | OK | OK · 61 pag., 3 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
-| moda-chimica-III-IV-lez08-p2 | da fare | | |
+| moda-chimica-III-IV-lez08-p2 | OK | OK · 58 pag., 6 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
 | moda-chimica-III-IV-lez09-p1 | da fare | | |
 | moda-chimica-III-IV-lez09-p2 | da fare | | |
 | moda-chimica-III-IV-lez10-p1 | da fare | | |
