@@ -74,3 +74,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez12-p1 | OK · lez12_Parte1_La_psicologia_sociale_dispensa.pdf | 40p 10p |
 | psicologia-I-II-lez13-p1 | OK · lez13_Parte1_Il_mondo_del_lavoro_dispensa.pdf | 37p 6p |
 | psicologia-I-II-lez14-p1 | OK · lez14_Parte1_Il_lavoro_relazioni_umane_e_aspetti_critici_dispensa.pdf | 47p 6p |
+| psicologia-I-II-lez15-p1 | OK · lez15_Parte1_La_ricerca_nelle_scienze_umane_principi_e_procedure_dispensa.pdf | 47p 5p |
