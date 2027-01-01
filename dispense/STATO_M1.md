@@ -79,3 +79,10 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez01-p1 | OK · lez01_Parte1_L_età_del_Naturalismo_e_del_Decadentismo_dispensa.pdf | 67p 3p |
 | letteratura-V-lez02-p1 | OK · lez02_Parte1_La_Scapigliatura_dispensa.pdf | 99p 4p |
 | letteratura-V-lez03-p1 | OK · lez03_Parte1_Giosuè_Carducci_dispensa.pdf | 71p 5p |
+
+## Da rifare col nuovo strumento (se avanza tempo)
+Queste Parti sono OK al controllo duro ma sono state fatte prima delle ultime correzioni (una pagina per slide con
+card accese una alla volta, righe di ripasso non evidenziate, copertina per le Parti 2 senza copertina, dipinti non
+alterati, mappe ripetute). Si rifanno con: `cd /home/claude/disp_M1 && ./blocco.sh 2` (una Parte rifatta sostituisce
+la precedente solo se dà OK):
+letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura-V-lez07-p1 letteratura-V-lez08-p1 letteratura-V-lez08-p2 letteratura-V-lez09-p1 letteratura-V-lez09-p2 letteratura-V-lez10-p1 letteratura-V-lez11-p1 letteratura-V-lez12-p1 letteratura-V-lez13-p1 letteratura-V-lez13-p2 letteratura-V-lez14-p1 letteratura-V-lez14-p2 letteratura-V-lez15-p1 letteratura-V-lez16-p1 letteratura-V-lez17-p1 letteratura-V-lez18-p1 letteratura-V-lez20-p1 letteratura-V-lez21-p1 psicologia-I-II-lez01-p1 psicologia-I-II-lez02-p1 psicologia-I-II-lez02-p2 psicologia-I-II-lez03-p1 psicologia-I-II-lez09-p1 storia-arte-V-lez01-p1 storia-arte-V-lez01-p2 storia-arte-V-lez02-p2 storia-arte-V-lez04-p1
