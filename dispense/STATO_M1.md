@@ -8,7 +8,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
-| letteratura-V-lez10-p1 | OK · lez10_Parte1_Il_primo_Novecento_e_la_lirica_italiana_dispensa.pdf | 62p 3p |
 | letteratura-V-lez11-p1 | OK · lez11_Parte1_Il_Futurismo_e_le_avanguardie_dispensa.pdf | 104p 3p |
 | letteratura-V-lez12-p1 | OK · lez12_Parte1_Narrativa_e_saggistica_del_primo_Novecento_dispensa.pdf | 70p 9p |
 | letteratura-V-lez14-p1 | OK · lez14_Parte1_Pirandello_dispensa.pdf | 48p |
@@ -86,3 +85,4 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez08-p2 | OK · lez08_Parte2_Gabriele_d_Annunzio_dispensa.pdf | 70p 5p |
 | letteratura-V-lez09-p1 | OK · lez09_Parte1_Giovanni_Pascoli_dispensa.pdf | 60p 5p |
 | letteratura-V-lez09-p2 | OK · lez09_Parte2_Giovanni_Pascoli_dispensa.pdf | 66p 3p |
+| letteratura-V-lez10-p1 | OK · lez10_Parte1_Il_primo_Novecento_e_la_lirica_italiana_dispensa.pdf | 60p 3p |
