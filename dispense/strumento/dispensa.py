@@ -548,6 +548,7 @@ def main():
     ap.add_argument("--mappe-out", help="PDF delle mappe (copertina MAPPE, indice, una mappa per pagina)")
     ap.add_argument("--togli-docente", default=None,
                     help="x0,y0,x1,y1 (px a 1920x1080); se manca lo trova da sola (tondo o 4:3 + fascia)")
+    ap.add_argument("--copertina", help="immagine della copertina (Parte 2 e seguenti: la copertina della Parte 1)")
     ap.add_argument("--solo-elenco", action="store_true", help="scrive solo l'elenco delle schermate")
     a = ap.parse_args()
     a.togli_docente = tuple(int(v) for v in a.togli_docente.split(",")) if a.togli_docente else None
@@ -650,6 +651,22 @@ def main():
             continue
         unite.append(p_)
     pagine = unite
+
+    # Parte 2 e seguenti: il video comincia col ripasso della Parte prima, senza copertina. La copertina
+    # (solo materia e titolo) è quella della Parte 1; la prima schermata resta come pagina normale (C1).
+    if a.copertina and os.path.exists(a.copertina):
+        ref = pagine[0][0]
+        cv = Image.open(a.copertina).convert("RGB")
+        cv = cv.resize((ref.width, round(ref.width * cv.height / cv.width)), Image.LANCZOS)
+        if cv.height >= ref.height:
+            cv = cv.crop((0, 0, ref.width, ref.height))
+        else:
+            nuovo = Image.new("RGB", ref.size, tuple(int(v) for v in np.asarray(cv)[-2].mean(0)))
+            nuovo.paste(cv, (0, 0)); cv = nuovo
+        p0 = pagine[0]
+        pagine[0] = (p0[0], p0[1], "D", p0[3], p0[4], p0[5])
+        pagine.insert(0, (cv, ocr_pagina(ocr, cv), "C", "COPERTINA", "", False))
+        print("copertina dalla Parte 1:", a.copertina, flush=True)
 
     # indice: i titoli degli argomenti sono le schede T (testo OCR della scheda)
     arg = []
