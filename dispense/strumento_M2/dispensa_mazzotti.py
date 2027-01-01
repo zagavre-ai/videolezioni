@@ -426,7 +426,7 @@ def scegli(tl, fs, copertina=None):
         # si aggiunge la schermata finale; quella a metà la toglie poi `main` se il suo testo è già nella finale
         # (card già viste / slide ancora vuota), altrimenti resta (card che scorrono)
         nuove.append((t, ty, k))
-        nuove.append((float(best), ty, k))
+        nuove.append((float(best) - 0.6, ty, k))     # 0,6 s prima: il fotogramma 1 fps è a metà secondo
     scelte = nuove
     # scarta doppioni quasi identici (si confronta solo la parte sinistra: il docente si muove)
     ris, prev = [], None
