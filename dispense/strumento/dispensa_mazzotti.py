@@ -364,11 +364,11 @@ def trova_mappe(fs, ocr, video, lavoro):
             fermo_da = i - 1 if fermo_da is None else fermo_da
         else:
             if fermo_da is not None and i - 1 - fermo_da >= 1:
-                cand.append(i - 1)      # ultimo fotogramma del tratto fermo
+                cand.append(max(fermo_da, i - 2))      # un secondo prima della fine del tratto fermo (mai la dissolvenza)
             fermo_da = None
         prev = g if m else None
     if fermo_da is not None:
-        cand.append(n - 1)
+        cand.append(max(fermo_da, n - 2))
     mappe = []
     for i in cand:
         raw = frame_alta(video, i + 0.5, "%s/hi/mappa%05d.png" % (lavoro, i))
