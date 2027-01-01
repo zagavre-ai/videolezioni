@@ -461,7 +461,9 @@ def titolo_mappa(righe, im=None):
         if y < lim and min(p[0] for p in x[0]) < 220 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
             alte.append((y, min(p[0] for p in x[0]), t))
     alte.sort()
-    return " ".join(t for _, _, t in alte)[:90] or "Mappa della lezione"
+    tt = " ".join(t for _, _, t in alte)[:90]
+    tt = re.sub(r"\b([Cc])os'e\s*", r"\1os'è ", tt).replace("perche ", "perché ").replace("Perche ", "Perché ")
+    return tt.strip() or "Mappa della lezione"
 
 
 def maschera_immagini(a):
