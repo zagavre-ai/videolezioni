@@ -52,3 +52,4 @@
 | storia-III-lez05-p1 | OK · pagine (dispensa, MAPPE): 37 4 · 11 min |
 | storia-III-lez06-p1 | OK · pagine (dispensa, MAPPE): 61 4 · 15 min |
 | storia-III-lez06-p2 | OK · pagine (dispensa, MAPPE): 35 6 · 13 min |
+| storia-III-lez07-p1 | OK · pagine (dispensa, MAPPE): 27 · 6 min |
