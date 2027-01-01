@@ -480,7 +480,9 @@ def concetto_e_ramo(righe, im, lim):
     if not dentro:
         return ""
     dentro.sort()
-    conc = dentro[0][1]
+    conc = " ".join(t for _, t in dentro[:2]) if len(dentro) > 1 and len(dentro[0][1]) < 14 else dentro[0][1]
+    if TITOLO_LEZ and re.sub(r"\W", "", TITOLO_LEZ.lower()) in re.sub(r"\W", "", conc.lower()):
+        conc = TITOLO_LEZ
     if TITOLO_LEZ and re.sub(r"\W", "", conc.lower()) == re.sub(r"\W", "", TITOLO_LEZ.lower()):
         conc = TITOLO_LEZ            # l'OCR perde gli spazi delle maiuscole: si usa il titolo scritto bene
     conc = conc if not conc.isupper() else conc.title()
@@ -504,7 +506,7 @@ def titolo_mappa(righe, im=None):
         tn = re.sub(r"\W", "", t.lower())
         if tn == "mappa" or min(p[0] for p in x[0]) > 1350:      # la legenda sta a destra
             continue
-        if re.search(r"mappa\s*\d+\s*di\s*\d+|^\d+\s*di\s*\d+$", t.lower()):     # «Mappa 1 di 2»: non è il titolo
+        if re.search(r"mappa\W*\d+\s*di\s*\d+|^\W*\d+\s*di\s*\d+\W*$", t.lower()):     # «Mappa 1 di 2»: non è il titolo
             continue
         if y < lim and min(p[0] for p in x[0]) < 220 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
             alte.append((y, min(p[0] for p in x[0]), t))
