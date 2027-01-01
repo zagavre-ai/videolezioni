@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 32 · altre: 109
+Parti: 141 · OK: 33 · altre: 108
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -45,9 +45,9 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez08-p1 | OK | OK · 72 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez08; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione della copertina (menù e piatto), nessuna docente | 25.1 |
 | alb-cucina-III-IV-lez08-p2 | OK | OK · 80 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez08; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = copertina della Parte 1 (menù e piatto, già guardata in Parte 1), nessuna docente | 17.5 |
 | alb-cucina-III-IV-lez09-p1 | OK | OK · 53 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 11 RIQUADRO_DOCENTE = illustrazione di un edificio; pag. 36 FASCIA_GIALLA = etichetta gialla «Niente sbalzi termici» dell'approfondimento; nessuna docente | 21.8 |
-| alb-cucina-III-IV-lez09-p2 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez09_Parte2_La_ristorazione_dispensa.pdf  pagine 60  bloccanti 1 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez09_Parte2_La_ristorazione_dispensa_MAPPE.pdf  pagine 5  bloccanti 0 []  volti da guardare [] | 16.4 |
+| alb-cucina-III-IV-lez09-p2 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 49 RIQUADRO_DOCENTE = illustrazione del buffet e caselle arancio dello schema, nessuna docente | 16.4 |
 | alb-cucina-III-IV-lez10-p1 | OK | OK · 130 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 27.7 |
-| alb-cucina-III-IV-lez10-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 14.6 |
+| alb-cucina-III-IV-lez10-p2 | OK | OK · 73 pag., 7 pag. · video git v/revisione-alb-cucina-III-IV-lez10 | 17.7 |
 | moda-chimica-III-IV-lez01-p1 | OK | OK · 71 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 28 e 57 RIQUADRO_DOCENTE = caselle arancio/rosa degli schemi animati, nessuna docente | 20.0 |
 | moda-chimica-III-IV-lez02-p1 | OK | OK · 62 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez02 | 19.7 |
 | moda-chimica-III-IV-lez03-p1 | OK | OK · 61 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 14.4 |
