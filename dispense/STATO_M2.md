@@ -42,3 +42,4 @@
 | storia-V-lez20-p2 | OK · pagine (dispensa, MAPPE): 54 4 · 12 min |
 | storia-V-lez21-p1 | OK · pagine (dispensa, MAPPE): 49 4 · 12 min |
 | storia-V-lez21-p2 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 57 8 · RIQUADRO_DOCENTE/VOLTO pp. 14-16 = foto di Putin del materiale del docente, nessun docente |
+| storia-III-lez01-p1 | OK · pagine (dispensa, MAPPE): 47 3 · 15 min |
