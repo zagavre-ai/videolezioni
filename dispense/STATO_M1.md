@@ -72,3 +72,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez10-p1 | OK · lez10_Parte1_Il_linguaggio_e_le_sue_forme_dispensa.pdf | 49p 7p |
 | psicologia-I-II-lez11-p1 | OK · lez11_Parte1_La_comunicazione_dispensa.pdf | 52p 7p |
 | psicologia-I-II-lez12-p1 | OK · lez12_Parte1_La_psicologia_sociale_dispensa.pdf | 40p 10p |
+| psicologia-I-II-lez13-p1 | OK · lez13_Parte1_Il_mondo_del_lavoro_dispensa.pdf | 37p 6p |
