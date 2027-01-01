@@ -397,9 +397,8 @@ def scegli(tl, fs, copertina=None):
                     scelte.append((max(start, z - 3), t, k))
                 else:
                     start = i if i < z else start
-    # M2: approfondimenti animati: di ogni scheda la schermata FINALE (costruzione completa), l'ultimo fotogramma
-    # fermo prima che cambi l'intestazione; solo se la schermata scelta è «contenuta» in quella finale
-    # (un'animazione aggiunge elementi; le card che scorrono invece no, e restano)
+    # M2: approfondimenti animati: di ogni scheda anche la schermata FINALE (costruzione completa), l'ultimo
+    # fotogramma fermo (o non in dissolvenza) prima che cambi l'intestazione
     def _g(i):
         return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((240, 135)), dtype=np.float32)
     def _testa(g):
@@ -418,15 +417,16 @@ def scegli(tl, fs, copertina=None):
             gj, gp = _g(j), _g(j - 1)
             if np.abs(gj - gp).mean() < 1.5 and gj[20:125, :172].std() > 0.9 * g0[20:125, :172].std():
                 best = j; break
+        if best is None and e > t0:
+            # animazione che non si ferma mai: l'ultimo fotogramma con la stessa intestazione, se non è in dissolvenza
+            se, sp = _g(e)[20:125, :172].std(), _g(e - 1)[20:125, :172].std()
+            best = e if se >= 0.93 * sp else e - 1
         if best is None or best <= t0:
             nuove.append((t, ty, k)); continue
-        gb = _g(best)
-        fondo = np.median(g0)
-        ink = np.abs(g0[20:125, :172] - fondo) > 25
-        if ink.sum() == 0 or (np.abs(g0[20:125, :172] - gb[20:125, :172])[ink] < 20).mean() > 0.85:
-            nuove.append((float(best), ty, k))
-        else:
-            nuove.append((t, ty, k))
+        # si aggiunge la schermata finale; quella a metà la toglie poi `main` se il suo testo è già nella finale
+        # (card già viste / slide ancora vuota), altrimenti resta (card che scorrono)
+        nuove.append((t, ty, k))
+        nuove.append((float(best), ty, k))
     scelte = nuove
     # scarta doppioni quasi identici (si confronta solo la parte sinistra: il docente si muove)
     ris, prev = [], None
