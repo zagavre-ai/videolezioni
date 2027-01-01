@@ -53,3 +53,4 @@
 | storia-III-lez06-p1 | OK · pagine (dispensa, MAPPE): 61 4 · 15 min |
 | storia-III-lez06-p2 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-III-lez07-p1 | OK · pagine (dispensa, MAPPE): 27 · 6 min |
+| storia-III-lez07-p2 | OK · pagine (dispensa, MAPPE): 27 · 9 min |
