@@ -54,7 +54,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez03-p2 | OK | OK · 76 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 18.8 |
 | moda-chimica-III-IV-lez04-p1 | OK | OK · 41 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 18.4 |
 | moda-chimica-III-IV-lez04-p2 | OK | OK · 78 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 25.4 |
-| moda-chimica-III-IV-lez05-p1 | da fare | | |
+| moda-chimica-III-IV-lez05-p1 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez05_Parte1_Fibre_vegetali_dispensa.pdf  pagine 91  bloccanti 1 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez05_Parte1_Fibre_vegetali_dispensa_MAPPE.pdf  pagine 3  bloccanti 0 []  volti da guardare [] | 17.9 |
 | moda-chimica-III-IV-lez05-p2 | da fare | | |
 | moda-chimica-III-IV-lez06-p1 | da fare | | |
 | moda-chimica-III-IV-lez06-p2 | da fare | | |
