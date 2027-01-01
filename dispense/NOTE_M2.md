@@ -113,3 +113,4 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     non unisce più il bordo della card accesa con la fascia (colonna destra esclusa quando c'è la fascia).
 26. Controllo (copia M2): FASCIA_GIALLA cercata solo tra il 25% e il 75% dell'altezza: l'etichetta gialla
     «APPROFONDIMENTO» in alto a destra non è la fascia.
+27. `frame_alta`: un tempo oltre la fine del video non dava nessun fotogramma (errore in Storia V lez18 P1); ora si torna indietro di 0,5-3 s.

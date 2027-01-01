@@ -910,6 +910,10 @@ def piede(c, materia, n):
 
 def frame_alta(video, t, dest):
     sh(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", video, "-frames:v", "1", dest])
+    for dt in (0.5, 1.0, 2.0, 3.0):      # M2: oltre la fine del video ffmpeg non scrive nulla: si torna indietro
+        if os.path.exists(dest):
+            break
+        sh(["ffmpeg", "-v", "error", "-y", "-ss", str(max(0.0, t - dt)), "-i", video, "-frames:v", "1", dest])
     return Image.open(dest).convert("RGB")
 
 
