@@ -8,7 +8,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
-| letteratura-V-lez17-p1 | OK · lez17_Parte1_Giuseppe_Ungaretti_e_l_Ermetismo_dispensa.pdf | 99p 4p |
 | letteratura-V-lez18-p1 | OK · lez18_Parte1_Eugenio_Montale_dispensa.pdf | 104p 5p |
 | letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 61p 3p |
 | letteratura-V-lez21-p1 | OK · lez21_Parte1_Cesare_Pavese_dispensa.pdf | 71p 3p |
@@ -86,3 +85,4 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez14-p2 | OK · lez14_Parte2_Pirandello_dispensa.pdf | 62p 6p |
 | letteratura-V-lez15-p1 | OK · lez15_Parte1_La_narrativa_tra_le_due_guerre_dispensa.pdf | 57p 3p |
 | letteratura-V-lez16-p1 | OK · lez16_Parte1_Umberto_Saba_dispensa.pdf | 70p 3p |
+| letteratura-V-lez17-p1 | OK · lez17_Parte1_Giuseppe_Ungaretti_e_l_Ermetismo_dispensa.pdf | 94p 3p |
