@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 20 · altre: 121
+Parti: 141 · OK: 22 · altre: 119
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -62,8 +62,8 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez07-p2 | da fare | | |
 | moda-chimica-III-IV-lez08-p1 | OK | OK · 61 pag., 3 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
 | moda-chimica-III-IV-lez08-p2 | OK | OK · 58 pag., 6 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
-| moda-chimica-III-IV-lez09-p1 | DA_CORREGGERE | DA_CORREGGERE · timeline ricostruita (nessuna timeline del video pubblicato); DA_CORREGGERE  lez09_Parte1_Lavorazione_dispensa.pdf  pagine 81  bloccanti 3 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez09_Parte1_Lavorazione_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 18.7 |
-| moda-chimica-III-IV-lez09-p2 | da fare | | |
+| moda-chimica-III-IV-lez09-p1 | OK | OK · 81 pag., 6 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato); controllo: falso positivo guardato sul foglio — pag. 48-50 RIQUADRO_DOCENTE = illustrazione di fibra e tessuto di lana cardata, nessuna docente | 18.7 |
+| moda-chimica-III-IV-lez09-p2 | OK | OK · 60 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato); copertina della Parte 1 non trovata: prima pagina = prima schermata del video | 10.9 |
 | moda-chimica-III-IV-lez10-p1 | da fare | | |
 | moda-chimica-III-IV-lez10-p2 | da fare | | |
 | moda-chimica-III-IV-lez11-p1 | da fare | | |
