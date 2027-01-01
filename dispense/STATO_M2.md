@@ -34,6 +34,6 @@
 | storia-V-lez17-p1 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 36 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 31-32: è la carta geografica di Iran e Iraq (colori pesca) nella colonna destra; p. 11-13 ritratto di Nixon del materiale del docente |
 | storia-V-lez17-p2 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 26  · RIQUADRO_DOCENTE a p. 6 = carta di Iran e Iraq; pp. 14-15 ritratto di Nixon del materiale |
 | storia-V-lez17-p3 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 46 4 · RIQUADRO_DOCENTE pp. 28-29 = foto d'epoca del Muro di Berlino; volti = Nixon, Thatcher (foto del materiale) |
-| storia-V-lez18-p1 | DA RIFARE (errore dello strumento a fine video, corretto) |
 | storia-V-lez18-p2 | OK · pagine (dispensa, MAPPE): 78 5 · 24 min |
 | storia-V-lez19-p1 | OK · pagine (dispensa, MAPPE): 51 4 · 18 min |
+| storia-V-lez18-p1 | OK · pagine (dispensa, MAPPE): 63 3 · 17 min |
