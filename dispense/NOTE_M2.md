@@ -114,3 +114,7 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
 26. Controllo (copia M2): FASCIA_GIALLA cercata solo tra il 25% e il 75% dell'altezza: l'etichetta gialla
     «APPROFONDIMENTO» in alto a destra non è la fascia.
 27. `frame_alta`: un tempo oltre la fine del video non dava nessun fotogramma (errore in Storia V lez18 P1); ora si torna indietro di 0,5-3 s.
+28. **Approfondimenti animati presi a metà** (dalla master, Storia V lez14): in `scegli`, per i pezzi A, ogni
+    schermata scelta si sposta all'ultimo fotogramma fermo prima che cambi l'intestazione (costruzione completa),
+    ma solo se quello che si vedeva è contenuto nella schermata finale (le card che scorrono restano com'erano).
+    Poi i doppioni si tolgono. Il driver di M2 gira con `nice -n 10`.

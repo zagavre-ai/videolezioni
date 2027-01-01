@@ -27,8 +27,8 @@
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
 | storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
 | storia-V-lez13-p1 | OK · pagine (dispensa, MAPPE): 72 4 · 18 min |
-| storia-V-lez14-p1 | OK · pagine (dispensa, MAPPE): 80 · 15 min |
-| storia-V-lez14-p2 | OK · pagine (dispensa, MAPPE): 90 5 · 15 min |
+| storia-V-lez14-p1 | DA RIFARE (approfondimenti animati presi a metà: strumento corretto) |
+| storia-V-lez14-p2 | DA RIFARE (approfondimenti animati presi a metà: strumento corretto) |
 | storia-V-lez15-p1 | OK · pagine (dispensa, MAPPE): 93 · 22 min |
 | storia-V-lez16-p1 | OK · pagine (dispensa, MAPPE): 83 4 · 17 min |
 | storia-V-lez17-p1 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 36 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 31-32: è la carta geografica di Iran e Iraq (colori pesca) nella colonna destra; p. 11-13 ritratto di Nixon del materiale del docente |

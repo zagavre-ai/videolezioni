@@ -320,6 +320,9 @@ def difetto(im):
     return None
 
 
+FINE_PEZZO = {}
+
+
 def scegli(tl, fs, copertina=None):
     """Ritorna lista di (tempo_s, tipo, chiave) delle schermate da mettere in dispensa."""
     n = len(fs)
@@ -379,6 +382,7 @@ def scegli(tl, fs, copertina=None):
             t = "D"
         if k.startswith("MAPFIN") or t == "M":   # mappa: l'immagine intera (fine del pezzo, senza evidenziazione)
             scelte.append((mappa_intera(fs, a, z), "M", k)); continue
+        FINE_PEZZO[k] = z
         # una schermata per slide (l'ultima prima del cambio)
         start = da
         for i in range(da + 1, z + 1):
@@ -393,6 +397,37 @@ def scegli(tl, fs, copertina=None):
                     scelte.append((max(start, z - 3), t, k))
                 else:
                     start = i if i < z else start
+    # M2: approfondimenti animati: di ogni scheda la schermata FINALE (costruzione completa), l'ultimo fotogramma
+    # fermo prima che cambi l'intestazione; solo se la schermata scelta è «contenuta» in quella finale
+    # (un'animazione aggiunge elementi; le card che scorrono invece no, e restano)
+    def _g(i):
+        return np.asarray(apri(fs[min(max(i, 0), n - 1)]).convert("L").resize((240, 135)), dtype=np.float32)
+    def _testa(g):
+        return g[15:36, 5:172]
+    nuove = []
+    for t, ty, k in scelte:
+        if ty != "A" or t is None or k not in FINE_PEZZO:
+            nuove.append((t, ty, k)); continue
+        t0 = int(t); z = min(FINE_PEZZO[k], n - 1)
+        g0 = _g(t0); h0 = _testa(g0)
+        e = t0
+        while e + 1 < z and np.abs(_testa(_g(e + 1)) - h0).mean() < 6:
+            e += 1
+        best = None
+        for j in range(e, max(t0, e - 5) - 1, -1):
+            gj, gp = _g(j), _g(j - 1)
+            if np.abs(gj - gp).mean() < 1.5 and gj[20:125, :172].std() > 0.9 * g0[20:125, :172].std():
+                best = j; break
+        if best is None or best <= t0:
+            nuove.append((t, ty, k)); continue
+        gb = _g(best)
+        fondo = np.median(g0)
+        ink = np.abs(g0[20:125, :172] - fondo) > 25
+        if ink.sum() == 0 or (np.abs(g0[20:125, :172] - gb[20:125, :172])[ink] < 20).mean() > 0.85:
+            nuove.append((float(best), ty, k))
+        else:
+            nuove.append((t, ty, k))
+    scelte = nuove
     # scarta doppioni quasi identici (si confronta solo la parte sinistra: il docente si muove)
     ris, prev = [], None
     for t, ty, k in scelte:
