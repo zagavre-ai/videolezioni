@@ -134,3 +134,6 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | psicologia-I-II-lez11-p1 | MAPPE v2 OK (MAPPE 7 p.) |
 | psicologia-I-II-lez12-p1 | MAPPE v2 OK (MAPPE 14 p.) |
 | psicologia-I-II-lez13-p1 | MAPPE v2 OK (MAPPE 6 p.) |
+| psicologia-I-II-lez14-p1 | MAPPE v2 OK (MAPPE 6 p.) |
+| psicologia-I-II-lez15-p1 | MAPPE v2 OK (MAPPE 10 p.) |
+| psicologia-I-II-lez16-p1 | MAPPE v2 OK (MAPPE 8 p.) |
