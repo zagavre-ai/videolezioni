@@ -43,5 +43,5 @@
 | storia-III-lez01-p1 | OK · pagine (dispensa, MAPPE): 47 3 · 15 min |
 | storia-III-lez01-p2 | OK · pagine (dispensa, MAPPE): 58 5 · 20 min |
 | storia-III-lez02-p1 | OK · pagine (dispensa, MAPPE): 51 · 11 min |
-| storia-V-lez14-p2 | DA RIFARE (approfondimenti animati presi a metà: seconda correzione) |
 | storia-V-lez14-p1 | OK · pagine (dispensa, MAPPE): 80 · 18 min |
+| storia-V-lez14-p2 | OK · pagine (dispensa, MAPPE): 90 5 · 14 min |
