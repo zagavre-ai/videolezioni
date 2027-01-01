@@ -53,7 +53,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez03-p1 | OK | OK · 61 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 14.4 |
 | moda-chimica-III-IV-lez03-p2 | OK | OK · 77 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.1 |
 | moda-chimica-III-IV-lez04-p1 | OK | OK · 41 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 18.4 |
-| moda-chimica-III-IV-lez04-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 25.4 |
+| moda-chimica-III-IV-lez04-p2 | OK | OK · 79 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 21.0 |
 | moda-chimica-III-IV-lez05-p1 | OK | OK · 91 pag., 3 pag. · video git l/revisione-moda-chimica-III-IV-lez05; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione di lino e fibre in copertina, nessuna docente | 17.9 |
 | moda-chimica-III-IV-lez05-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 21.8 |
 | moda-chimica-III-IV-lez06-p1 | OK | OK · 51 pag., 4 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 19.7 |
