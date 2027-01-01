@@ -76,3 +76,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez14-p1 | OK · lez14_Parte1_Il_lavoro_relazioni_umane_e_aspetti_critici_dispensa.pdf | 47p 6p |
 | psicologia-I-II-lez15-p1 | OK · lez15_Parte1_La_ricerca_nelle_scienze_umane_principi_e_procedure_dispensa.pdf | 47p 5p |
 | psicologia-I-II-lez16-p1 | OK · lez16_Parte1_La_statistica_misurare_i_fenomeni_dispensa.pdf | 55p 5p |
+| psicologia-I-II-lez17-p1 | OK · lez17_Parte1_Adolescenza_disturbi_e_dipendenze_dispensa.pdf | 59p 3p |
