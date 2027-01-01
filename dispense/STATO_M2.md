@@ -36,3 +36,4 @@
 | storia-V-lez17-p3 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 46 4 · RIQUADRO_DOCENTE pp. 28-29 = foto d'epoca del Muro di Berlino; volti = Nixon, Thatcher (foto del materiale) |
 | storia-V-lez18-p1 | DA RIFARE (errore dello strumento a fine video, corretto) |
 | storia-V-lez18-p2 | OK · pagine (dispensa, MAPPE): 78 5 · 24 min |
+| storia-V-lez19-p1 | OK · pagine (dispensa, MAPPE): 51 4 · 18 min |
