@@ -1636,8 +1636,23 @@ def main():
         scrivi(a.mappe_out, a, cop, mappe, "Mappe", [(t, n) for t, n in voci_mappe], "MAPPE")
 
 
+ORDINALI = ["Prima", "Seconda", "Terza", "Quarta", "Quinta", "Sesta", "Settima", "Ottava", "Nona", "Decima",
+            "Undicesima", "Dodicesima"]
+
+
 def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
-    voci = [v for v in voci if 0 <= v[1] < len(corpo)]    # voci senza pagina non si possono collegare
+    voci = [v for v in voci if 0 <= v[1] < len(corpo)]
+    if etichetta:     # indice delle mappe: titoli uguali numerati a parole (mai «lezione N»)
+        from collections import Counter
+        cnt = Counter(t for t, _ in voci); k_ = Counter()
+        nv = []
+        for t, n in voci:
+            if cnt[t] > 1:
+                k_[t] += 1
+                t = "%s mappa%s" % (ORDINALI[min(k_[t] - 1, 11)], "" if t == "Mappa della lezione" else ": " + t) if t == "Mappa della lezione" else "%s (%s)" % (t, ORDINALI[min(k_[t] - 1, 11)].lower())
+                t = t.replace("mappa", "mappa della lezione", 1) if t.endswith("mappa") else t
+            nv.append((t, n))
+        voci = nv    # voci senza pagina non si possono collegare
     c = canvas.Canvas(out, pagesize=(A4W, A4H))
     c.setTitle("%s · %s%s" % (a.materia, a.titolo, " · MAPPE" if etichetta else ""))
     c.setAuthor("Centro Studi Telesio"); c.setSubject(a.materia)

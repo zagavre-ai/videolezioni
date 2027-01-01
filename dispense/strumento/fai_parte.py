@@ -131,6 +131,9 @@ def main():
                             os.path.join(a.lavoro, "fogli"), "--json", os.path.join(a.lavoro, a.tag + "_controllo.json")],
                            capture_output=True, text=True)
         print("  ", r.stdout.strip())
+        fg = os.path.join(a.lavoro, "fogli", os.path.basename(outm).replace(".pdf", "_foglio.jpg"))
+        if os.path.exists(fg):
+            shutil.copy(fg, os.path.join(a.lavoro, "fogli", a.tag + "_MAPPE_foglio.jpg"))
         if r.returncode:
             esito(False, "controllo duro MAPPE: " + r.stdout.strip()[:150])
         esito(True, "MAPPE %s p." % subprocess.run(["pdfinfo", outm], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])

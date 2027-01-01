@@ -86,3 +86,10 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 58p 3p |
 | letteratura-V-lez21-p1 | OK · lez21_Parte1_Cesare_Pavese_dispensa.pdf | 67p 3p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 38p 3p |
+
+## MAPPE v2 (strumento unico, mappe a tutta pagina, 01/01)
+| Parte | Esito |
+|---|---|
+| letteratura-V-lez01-p1 | MAPPE v2 OK (MAPPE 3 p.) |
+| letteratura-V-lez02-p1 | MAPPE v2 OK (MAPPE 4 p.) |
+| letteratura-V-lez03-p1 | MAPPE v2 OK (MAPPE 4 p.) |
