@@ -33,3 +33,4 @@
 | storia-V-lez16-p1 | OK · pagine (dispensa, MAPPE): 83 4 · 17 min |
 | storia-V-lez17-p1 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 36 3 · il controllo segna RIQUADRO_DOCENTE alle pp. 31-32: è la carta geografica di Iran e Iraq (colori pesca) nella colonna destra; p. 11-13 ritratto di Nixon del materiale del docente |
 | storia-V-lez17-p2 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 26  · RIQUADRO_DOCENTE a p. 6 = carta di Iran e Iraq; pp. 14-15 ritratto di Nixon del materiale |
+| storia-V-lez17-p3 | PROBLEMA · controllo duro: DA_CORREGGERE  2 ['RIQUADRO_DOCENTE']  volti da guardare [3, 4, 9, 14, 15] |
