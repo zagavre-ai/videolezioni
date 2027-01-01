@@ -36,7 +36,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez02-p1 | OK | OK · 56 pag., 3 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 24.8 |
 | alb-cucina-III-IV-lez02-p2 | OK | OK · 65 pag., 5 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 20.2 |
 | alb-cucina-III-IV-lez03-p1 | OK | OK · 85 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez03 | 33.8 |
-| alb-cucina-III-IV-lez03-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 30.1 |
+| alb-cucina-III-IV-lez03-p2 | OK | OK · 84 pag., 4 pag. · video git v/revisione-alb-cucina-III-IV-lez03 | 17.4 |
 | alb-cucina-III-IV-lez04-p1 | OK | OK · 14 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez04 | 23.0 |
 | alb-cucina-III-IV-lez05-p1 | OK | OK · 69 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez05 | 38.6 |
 | alb-cucina-III-IV-lez06-p1 | OK | OK · 60 pag., 5 pag. · video git l/revisione-alb-cucina-III-IV-lez06; controllo: falso positivo guardato sul foglio — pag. 1 e 3 RIQUADRO_DOCENTE = illustrazione di alimenti della copertina, nessuna docente | 24.8 |
