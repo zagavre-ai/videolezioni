@@ -131,3 +131,6 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | psicologia-I-II-lez08-p1 | MAPPE v2 PROBLEMA: controllo duro MAPPE: DA_CORREGGERE nuova_MAPPE.pdf pagine 11 bloccanti 2 ['DOCENTE_NOME'] volti da guardare [] (resta la versione precedente) |
 | psicologia-I-II-lez09-p1 | MAPPE v2 OK (MAPPE 6 p.) |
 | psicologia-I-II-lez10-p1 | MAPPE v2 OK (MAPPE 7 p.) |
+| psicologia-I-II-lez11-p1 | MAPPE v2 OK (MAPPE 7 p.) |
+| psicologia-I-II-lez12-p1 | MAPPE v2 OK (MAPPE 14 p.) |
+| psicologia-I-II-lez13-p1 | MAPPE v2 OK (MAPPE 6 p.) |
