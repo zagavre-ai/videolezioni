@@ -108,3 +108,6 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez13-p2 | MAPPE v2 OK (MAPPE 3 p.) |
 | letteratura-V-lez14-p1 | MAPPE v2: nessuna mappa nel video |
 | letteratura-V-lez14-p2 | MAPPE v2 OK (MAPPE 7 p.) |
+| letteratura-V-lez15-p1 | MAPPE v2 OK (MAPPE 3 p.) |
+| letteratura-V-lez16-p1 | MAPPE v2 OK (MAPPE 4 p.) |
+| letteratura-V-lez17-p1 | MAPPE v2 OK (MAPPE 3 p.) |
