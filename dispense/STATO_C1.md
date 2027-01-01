@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 26 · altre: 115
+Parti: 141 · OK: 27 · altre: 114
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -56,7 +56,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez04-p2 | OK | OK · 78 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 25.4 |
 | moda-chimica-III-IV-lez05-p1 | OK | OK · 91 pag., 3 pag. · video git l/revisione-moda-chimica-III-IV-lez05; controllo: falso positivo guardato sul foglio — pag. 1 RIQUADRO_DOCENTE = illustrazione di lino e fibre in copertina, nessuna docente | 17.9 |
 | moda-chimica-III-IV-lez05-p2 | OK | OK · 90 pag., 5 pag. · video git l/revisione-moda-chimica-III-IV-lez05 | 21.8 |
-| moda-chimica-III-IV-lez06-p1 | da fare | | |
+| moda-chimica-III-IV-lez06-p1 | OK | OK · 51 pag., 4 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 19.7 |
 | moda-chimica-III-IV-lez06-p2 | da fare | | |
 | moda-chimica-III-IV-lez07-p1 | da fare | | |
 | moda-chimica-III-IV-lez07-p2 | da fare | | |
