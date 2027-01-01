@@ -72,6 +72,8 @@ def analizza(img, mappa=False):
         # (M1) sopra la fascia del docente c'è sempre il suo riquadro (foto): se sopra è fondo uniforme è un
         # riquadro giallo di un'animazione, non la fascia
         y0_ = righe_g.min(); h_ = int(sh * .15)
+        if y0_ > sh * .62:        # la fascia del docente sta a metà altezza, mai in basso
+            scritte = False
         sopra = col[max(0, y0_ - h_):max(0, y0_ - 3), cg.min():cg.max() + 1]
         if sopra.size == 0 or sopra.mean(axis=2).std() < 18 or (sopra.min(axis=2) < 225).mean() < 0.5:
             scritte = False

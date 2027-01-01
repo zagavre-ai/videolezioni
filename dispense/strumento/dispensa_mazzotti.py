@@ -477,11 +477,13 @@ def togli_evidenziatore(a, rq):
             # (fondo chiaro), il testo scuro resta
             ya, yb, xa, xb = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
             intorno = np.concatenate([a[max(ya - 8, 0):ya - 3, xa:xb].reshape(-1, 3), a[yb + 3:yb + 8, xa:xb].reshape(-1, 3)])
-            if len(intorno) and np.median(intorno, axis=0).mean() < 128:
+            scuro_ = len(intorno) and np.median(intorno, axis=0).mean() < 128
+            if len(intorno):
                 box = a[sl]
                 d = np.clip((Y.mean() - box.mean(2)) / (Y.mean() - 25.0), 0, 1)[..., None]
                 giallo_px = (box[..., 0] > 150) & (box[..., 2] < 150) & (box[..., 0] - box[..., 2] > 60)
-                card = np.array((236, 238, 243), np.float32)
+                # come le altre card: chiara su fondo scuro; su fondo chiaro l'azzurro delle card vicine
+                card = np.array((236, 238, 243) if scuro_ else (207, 228, 247), np.float32)
                 nuovo = card * (1 - d) + np.array((11, 21, 48), np.float32) * d
                 a[sl] = np.where((giallo_px | (d[..., 0] > 0.05))[..., None], nuovo, box)
                 continue
