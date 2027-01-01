@@ -69,3 +69,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez07-p1 | OK · lez07_Parte1_Il_metodo_di_studio_dispensa.pdf | 45p 8p |
 | psicologia-I-II-lez08-p1 | OK · lez08_Parte1_Bisogni_motivazioni_emozioni_dispensa.pdf | 45p 7p |
 | psicologia-I-II-lez09-p1 | OK · lez09_Parte1_Le_principali_teorie_della_personalità_dispensa.pdf | 34p (controllo ripetuto dopo la correzione del falso positivo) |
+| psicologia-I-II-lez10-p1 | OK · lez10_Parte1_Il_linguaggio_e_le_sue_forme_dispensa.pdf | 49p 7p |
