@@ -10,7 +10,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
 | letteratura-V-lez07-p1 | OK · lez07_Parte1_Il_romanzo_nell_Europa_e_nell_Italia_del_Decadentismo_dispensa.pdf | 125p 3p |
 | letteratura-V-lez08-p1 | OK · lez08_Parte1_Gabriele_d_Annunzio_dispensa.pdf | 32p |
-| letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 46p 3p |
 | letteratura-V-lez09-p1 | OK · lez09_Parte1_Giovanni_Pascoli_dispensa.pdf | 81p 5p |
 | letteratura-V-lez08-p2 | OK · lez08_Parte2_Gabriele_d_Annunzio_dispensa.pdf | 89p 5p |
 | letteratura-V-lez10-p1 | OK · lez10_Parte1_Il_primo_Novecento_e_la_lirica_italiana_dispensa.pdf | 62p 3p |
@@ -86,3 +85,4 @@ la precedente solo se dà OK):
 letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura-V-lez07-p1 letteratura-V-lez08-p1 letteratura-V-lez08-p2 letteratura-V-lez09-p1 letteratura-V-lez09-p2 letteratura-V-lez10-p1 letteratura-V-lez11-p1 letteratura-V-lez12-p1 letteratura-V-lez13-p1 letteratura-V-lez13-p2 letteratura-V-lez14-p1 letteratura-V-lez14-p2 letteratura-V-lez15-p1 letteratura-V-lez16-p1 letteratura-V-lez17-p1 letteratura-V-lez18-p1 letteratura-V-lez20-p1 letteratura-V-lez21-p1 psicologia-I-II-lez01-p1 psicologia-I-II-lez02-p1 psicologia-I-II-lez02-p2 psicologia-I-II-lez03-p1 psicologia-I-II-lez09-p1 storia-arte-V-lez01-p1 storia-arte-V-lez01-p2 storia-arte-V-lez02-p2 storia-arte-V-lez04-p1
 | letteratura-V-lez04-p1 | OK · lez04_Parte1_Naturalismo_e_Verismo_dispensa.pdf | 53p |
 | letteratura-V-lez06-p1 | OK · lez06_Parte1_Decadentismo_e_Simbolismo_dispensa.pdf | 96p 3p |
+| letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 104p 3p |
