@@ -121,3 +121,7 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     Controllo delle altre Parti (1/1): lo stile «approfondimento animato» (etichetta gialla APPROFONDIMENTO in alto a
     destra, cerchi di fondo) compare, tra le dispense di Storia V, solo in lez14 P1 e P2 (cercato sulle immagini di
     tutte le pagine). Le due Parti sono rifatte. Storia III e Scienze umane si fanno già con lo strumento corretto.
+29. Pagine della **verifica di sbarramento** («Verifica di sbarramento · domanda N di 5») entravano in dispensa:
+    ora si scartano (testo «sbarramento»). Trovate e da rifare: Storia V lez13 P3, Storia III lez01 P2, lez02 P2, lez06 P2.
+30. Due slide che si alternano (A, B, A, B…) davano pagine ripetute: la regola del punto 13 ora confronta con tutte
+    le pagine tenute della stessa slide nelle 10 pagine prima, non solo con l'ultima.

@@ -25,7 +25,7 @@
 | storia-V-lez12-p1 | OK · pagine (dispensa, MAPPE): 31 4 · 15 min |
 | storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
-| storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 95 6 · 27 min |
+| storia-V-lez13-p3 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-V-lez13-p1 | OK · pagine (dispensa, MAPPE): 72 4 · 18 min |
 | storia-V-lez15-p1 | OK · pagine (dispensa, MAPPE): 93 · 22 min |
 | storia-V-lez16-p1 | OK · pagine (dispensa, MAPPE): 83 4 · 17 min |
@@ -41,15 +41,15 @@
 | storia-V-lez21-p1 | OK · pagine (dispensa, MAPPE): 49 4 · 12 min |
 | storia-V-lez21-p2 | OK dopo verifica a occhio · pagine (dispensa, MAPPE): 57 8 · RIQUADRO_DOCENTE/VOLTO pp. 14-16 = foto di Putin del materiale del docente, nessun docente |
 | storia-III-lez01-p1 | OK · pagine (dispensa, MAPPE): 47 3 · 15 min |
-| storia-III-lez01-p2 | OK · pagine (dispensa, MAPPE): 58 5 · 20 min |
+| storia-III-lez01-p2 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-III-lez02-p1 | OK · pagine (dispensa, MAPPE): 51 · 11 min |
 | storia-V-lez14-p1 | OK · pagine (dispensa, MAPPE): 80 · 18 min |
 | storia-V-lez14-p2 | OK · pagine (dispensa, MAPPE): 90 5 · 14 min |
-| storia-III-lez02-p2 | OK · pagine (dispensa, MAPPE): 68 · 12 min |
+| storia-III-lez02-p2 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-III-lez03-p1 | OK · pagine (dispensa, MAPPE): 38 4 · 5 min |
 | storia-III-lez03-p2 | OK · pagine (dispensa, MAPPE): 31 4 · 6 min |
 | storia-III-lez04-p1 | OK · pagine (dispensa, MAPPE): 112 4 · 22 min |
 | storia-III-lez05-p1 | OK · pagine (dispensa, MAPPE): 37 4 · 11 min |
 | storia-III-lez06-p1 | OK · pagine (dispensa, MAPPE): 61 4 · 15 min |
-| storia-III-lez06-p2 | OK · pagine (dispensa, MAPPE): 35 6 · 13 min |
+| storia-III-lez06-p2 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-III-lez07-p1 | OK · pagine (dispensa, MAPPE): 27 · 6 min |

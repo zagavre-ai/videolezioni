@@ -992,6 +992,7 @@ def main():
         tn = re.sub(r"\s+", "", t)
         return (("domande" in t and ("80%" in t or "80 %" in t)) or "verificafinale" in tn or "almenol'80" in tn
                 or "percontinuarealmeno" in tn or "rispondialledomande" in tn     # M2: scheda del quiz
+                or "verificadisbarramento" in tn or "sbarramento" in tn
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " ")
     def prepara(raw, ty, normalizza):
         im = raw.copy()
@@ -1183,7 +1184,10 @@ def main():
             ult = None; continue
         stesso = lambda j: 0 <= j < len(pagine) and pagine[j][2] not in ("C", "T", "M") and not pagine[j][5] \
             and info[j][0] and difflib.SequenceMatcher(None, info[j][0], info[i][0]).ratio() > 0.9
-        visto = set(info[ult][1]) if ult is not None and stesso(ult) else set()
+        visto = set()
+        for j_ in range(max(0, i - 10), i):      # M2: tutte le pagine tenute della stessa slide poco prima
+            if tenere[j_] and stesso(j_):
+                visto |= set(info[j_][1])
         dopo = info[i + 1][1] if stesso(i + 1) else set()
         def coperta(w, insieme):
             return any(w == v or (len(w) > 12 and (w in v or v in w)) or difflib.SequenceMatcher(None, w, v).ratio() > 0.9 for v in insieme)
