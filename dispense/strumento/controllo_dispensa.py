@@ -21,11 +21,14 @@ from PIL import Image, ImageDraw
 
 DOCENTE = re.compile(r"\bprof\.?(ssa)?\b|mazzotti|caputi", re.I)
 NUMLEZ = re.compile(r"\blez(ione|\.)?[ \t]*\d+", re.I)   # stessa riga: «della lezione» + a capo + «1 · …» non è un numero di lezione
-QUIZ = re.compile(r"verifica finale|almeno l'?80|80\s?%.*domand|domande.*80\s?%", re.I)
+QUIZ = re.compile(r"verifica finale|almeno l'?80|80\s?%.*domand|domande.*80\s?%|\bquiz\b|sbarramento", re.I)
+FINE = re.compile(r"fine della lezione|fine della (prima |seconda )?parte|grazie per|ci vediamo|arrivederci", re.I)
 
 try:
     import cv2
     FACE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    if FACE.empty():   # opencv senza i modelli: si usa la copia accanto a questo file
+        FACE = cv2.CascadeClassifier(os.path.join(os.path.dirname(os.path.abspath(__file__)), "haarcascade_frontalface_default.xml"))
     if FACE.empty():
         FACE = None
 except Exception:
@@ -98,6 +101,10 @@ def analizza(img, mappa=False):
             box = a[t0 + int(hh * .15): t0 + int(hh * .45), x0 + int(sw * .76): x0 + int(sw * .95)]
             if box.size and (box.min(axis=2) > 235).mean() > 0.92:
                 err.append("BUCO_BIANCO")
+    # (M2) dissolvenza su scheda scura: niente testo chiaro nella parte centrale della schermata
+    c_ = a[int(H * .15):int(H * .80), int(W * .06):int(W * .94)].mean(axis=2)
+    if c_.mean() < 100 and np.percentile(c_, 99.9) < 140:
+        err.append("SBIADITA")
     sat = (s.max(axis=2) - s.min(axis=2)).mean()
     if 100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10:
         err.append("SBIADITA")
@@ -136,6 +143,8 @@ def controlla(pdf, foglio=None, dpi=60):
             e.append("NUMERO_LEZIONE:" + NUMLEZ.search(t).group(0))
         if QUIZ.search(t):
             e.append("QUIZ")
+        if FINE.search(t):
+            e.append("FINE_LEZIONE")
         pagine.append({"pagina": i + 1, "errori": e})
     # VOLTO da solo può essere una foto d'epoca (autori, personaggi): non blocca, ma va guardato
     bloccanti = [p for p in pagine if any(not x.startswith("VOLTO") for x in p["errori"])]
