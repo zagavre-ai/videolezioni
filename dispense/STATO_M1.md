@@ -93,3 +93,6 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez01-p1 | MAPPE v2 OK (MAPPE 3 p.) |
 | letteratura-V-lez02-p1 | MAPPE v2 OK (MAPPE 4 p.) |
 | letteratura-V-lez03-p1 | MAPPE v2 OK (MAPPE 4 p.) |
+| letteratura-V-lez04-p1 | MAPPE v2 OK (MAPPE 3 p.) |
+| letteratura-V-lez05-p1 | MAPPE v2 OK (MAPPE 3 p.) |
+| letteratura-V-lez06-p1 | MAPPE v2 OK (MAPPE 3 p.) |
