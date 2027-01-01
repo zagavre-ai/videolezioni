@@ -8,7 +8,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
-| letteratura-V-lez07-p1 | OK · lez07_Parte1_Il_romanzo_nell_Europa_e_nell_Italia_del_Decadentismo_dispensa.pdf | 125p 3p |
 | letteratura-V-lez08-p1 | OK · lez08_Parte1_Gabriele_d_Annunzio_dispensa.pdf | 32p |
 | letteratura-V-lez09-p1 | OK · lez09_Parte1_Giovanni_Pascoli_dispensa.pdf | 81p 5p |
 | letteratura-V-lez08-p2 | OK · lez08_Parte2_Gabriele_d_Annunzio_dispensa.pdf | 89p 5p |
@@ -86,3 +85,4 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez04-p1 | OK · lez04_Parte1_Naturalismo_e_Verismo_dispensa.pdf | 53p |
 | letteratura-V-lez06-p1 | OK · lez06_Parte1_Decadentismo_e_Simbolismo_dispensa.pdf | 96p 3p |
 | letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 104p 3p |
+| letteratura-V-lez07-p1 | OK · lez07_Parte1_Il_romanzo_nell_Europa_e_nell_Italia_del_Decadentismo_dispensa.pdf | 93p 3p |
