@@ -125,3 +125,9 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     ora si scartano (testo «sbarramento»). Trovate e da rifare: Storia V lez13 P3, Storia III lez01 P2, lez02 P2, lez06 P2.
 30. Due slide che si alternano (A, B, A, B…) davano pagine ripetute: la regola del punto 13 ora confronta con tutte
     le pagine tenute della stessa slide nelle 10 pagine prima, non solo con l'ultima.
+
+---
+## 01/01/2027 · strumento unico (M1)
+Le copie `*_M2.py` e `strumento_M2/` sono state unite in `dispense/strumento/` (base: la versione M2 con le 30
+correzioni) e tolte. Sopra ci sono le correzioni chieste dalla master dopo il controllo indipendente: vedi
+`strumento/LEGGIMI.md`. Da ora M1 e M2 usano solo `dispense/strumento/`.

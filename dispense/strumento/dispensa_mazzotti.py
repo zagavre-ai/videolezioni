@@ -413,7 +413,7 @@ def titolo_mappa(righe):
             continue
         t = x[1].strip()
         tn = re.sub(r"\W", "", t.lower())
-        if tn == "mappa":
+        if tn == "mappa" or min(p[0] for p in x[0]) > 1350:      # la legenda sta a destra
             continue
         if y < 260 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
             alte.append((y, min(p[0] for p in x[0]), t))
@@ -457,6 +457,12 @@ def card_uguali_sicura(im):
     a0 = np.asarray(im.convert("RGB")).astype(np.float32)
     m = maschera_immagini(a0)
     out = np.asarray(card_uguali(im).convert("RGB")).astype(np.float32)
+    if float(np.median(a0[::8, ::8].mean(2))) > 150:
+        # fondo giallino della card accesa (slide chiare): come le altre card
+        r_, g_, b_ = out[..., 0], out[..., 1], out[..., 2]
+        gialline = (r_ > 238) & (g_ > 232) & (b_ > 185) & (r_ - b_ > 10) & ~m
+        gialline[:150] = False
+        out[gialline] = (247, 248, 251)
     if m.any():
         out[m] = a0[m]
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
@@ -505,11 +511,20 @@ def scegli(tl, fs, copertina=None):
         if i not in con:
             con[i] = contenuto(fs[i])
         return con[i]
+    grg = {}
+    def gg(i):
+        if i not in grg:
+            grg[i] = np.asarray(apri(fs[i]).convert("L").crop((0, 150, 1400, 980)).resize((140, 83)), dtype=np.float32)
+        return grg[i]
     def cambio_slide(i):
         if float(np.abs(b(i) - b(i - 1)).mean()) > EPS_CAMBIO:
             return True
+        if float(np.abs(gg(i) - gg(i - 1)).mean()) > 9:     # cambiano le immagini allo stesso posto
+            return True
+        MINORE.add(i)
         p = c(i - 1); tot = p.sum(); q = c(i)
         if tot > 240 and (p & ~q).sum() / tot > 0.3:     # il contenuto di prima è sparito
+            MINORE.discard(i)
             return True
         # una sola card cambia (es. sotto un'immagine): si guarda zona per zona (griglia 4x4)
         for ys in range(0, 152, 38):
@@ -518,6 +533,7 @@ def scegli(tl, fs, copertina=None):
                 if n_ > 120 and (pc & ~q[ys:ys + 38, xs:xs + 71]).sum() / n_ > 0.45:
                     return True
         return False
+    MINORE = set()      # cambi piccoli (una zona): se la schermata è durata poco non si ricomincia da lì
     scelte = []
     ha_cop = any(k == "COPERTINA" for k, _, _ in tl)
     for k, s, dur in tl:
@@ -568,7 +584,7 @@ def scegli(tl, fs, copertina=None):
                     start = i
                 elif i == z and not any(x[2] == k and x[0] is not None and x[0] >= start for x in scelte):
                     scelte.append((max(start, z - 3), t, k))
-                else:
+                elif i not in MINORE:
                     start = i if i < z else start
     # M2: approfondimenti animati: di ogni scheda anche la schermata FINALE (costruzione completa), l'ultimo
     # fotogramma fermo (o non in dissolvenza) prima che cambi l'intestazione
@@ -607,7 +623,7 @@ def scegli(tl, fs, copertina=None):
         if ty == "TI":
             ris.append((None, ty, k)); continue
         t = max(0, min(n - 1, t))
-        if ty == "COMPITI":
+        if ty in ("COMPITI", "C"):     # la copertina del video non entra (si disegna): non fa da confronto
             ris.append((t, ty, k)); continue
         im = np.asarray(apri(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
         if prev is not None and float(np.abs(im - prev).mean()) < 1.0:
@@ -749,8 +765,11 @@ def card_accesa_come_le_altre(a):
             if k <= i or i in usati or k in usati:
                 continue
             if abs(t["x0"] - bo["x0"]) < 8 and abs(t["x1"] - bo["x1"]) < 8 and bo["y0"] - t["y1"] > 18:
-                usati.update((i, k))
                 x0, x1, y0, y1 = t["x0"], t["x1"], t["y0"], bo["y1"]
+                interno = a[y0 + 4:y1 - 3, x0 + 4:x1 - 3]
+                if interno.size == 0 or float(np.median(interno.min(2))) < 200:
+                    continue        # dentro non è una card chiara (pannello blu, immagine): non si tocca
+                usati.update((i, k))
                 # rettangolo «vero» della card (come le altre: un poco più grande del bordo blu)
                 X0, X1, Y0, Y1 = x0 - 11, x1 + 11, y0 - 6, y1 + 6
                 ya, yb, xa, xb = max(Y0 - 8, 0), min(Y1 + 9, a.shape[0]), max(X0 - 17, 0), min(X1 + 18, a.shape[1])
@@ -1237,10 +1256,8 @@ def main():
             ancora = True; continue
         if ty == "C":
             continue        # la copertina si disegna sempre (mai un fotogramma del video)
-        if ty != "T" and simile_mappa(_piccolo(fs, int(t))):
-            print("   mappa: va nel PDF MAPPE, non in dispensa:", k, t); continue
         raw = None; riserva = None
-        for dt in ((0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
+        for dt in ((0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5, 4, 4.5, 5, -2, -2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt + 0.5, "%s/hi/%07.2f.png" % (a.lavoro, tt))     # il fotogramma 1 fps i è a i+0,5 s
             fermo = lambda fs_, t_: fermo_prima(fs_, t_)
@@ -1260,7 +1277,7 @@ def main():
                 raw = r_; t = tt; pronta = pr; break
             if riserva is None:
                 riserva = (r_, tt, pr)
-        if raw is None and riserva is not None:      # animazione che non si ferma mai: il primo fotogramma pulito
+        if raw is None and riserva is not None and ty != "T":      # animazione che non si ferma mai: il primo fotogramma pulito
             raw, t, pronta = riserva
         if raw is None:
             if ty == "T":
