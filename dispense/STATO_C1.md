@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 32 · altre: 109
+Parti: 141 · OK: 33 · altre: 108
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -32,9 +32,9 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-alimentazione-III-IV-lez15-p1 | da fare | | |
 | alb-alimentazione-III-IV-lez16-p1 | da fare | | |
 | alb-cucina-III-IV-lez01-p1 | OK | OK · 76 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 67-69 RIQUADRO_DOCENTE = illustrazione delle frattaglie (approfondimento quinto quarto), nessuna docente | 27.9 |
-| alb-cucina-III-IV-lez01-p2 | DA_CORREGGERE | DA_CORREGGERE · DA_CORREGGERE  lez01_Parte2_Le_carni_dispensa.pdf  pagine 94  bloccanti 4 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez01_Parte2_Le_carni_dispensa_MAPPE.pdf  pagine 2  bloccanti 0 []  volti da guardare [] | 17.0 |
+| alb-cucina-III-IV-lez01-p2 | OK | OK · 94 pag., 2 pag. · video git l/revisione-alb-cucina-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 4, 39-41 RIQUADRO_DOCENTE = illustrazioni di carni e salumi, nessuna docente | 17.0 |
 | alb-cucina-III-IV-lez02-p1 | OK | OK · 56 pag., 3 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 24.8 |
-| alb-cucina-III-IV-lez02-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 30.6 |
+| alb-cucina-III-IV-lez02-p2 | OK | OK · 65 pag., 5 pag. · video git v/revisione-alb-cucina-III-IV-lez02 | 20.2 |
 | alb-cucina-III-IV-lez03-p1 | OK | OK · 85 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez03 | 33.8 |
 | alb-cucina-III-IV-lez03-p2 | OK | PDF sul ramo, controllo duro rilanciato: OK · copertina = prima schermata del ripasso: in rifacimento con la copertina della Parte 1 | 30.1 |
 | alb-cucina-III-IV-lez04-p1 | OK | OK · 14 pag., 7 pag. · video git l/revisione-alb-cucina-III-IV-lez04 | 23.0 |
