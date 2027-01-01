@@ -30,7 +30,9 @@ JPG_W = 1920                 # risoluzione del video: non si ingrandisce (sarebb
 BLU, BLU_NOTTE = (0x20/255, 0x60/255, 0xAF/255), (0x0B/255, 0x15/255, 0x30/255)
 
 SALTA = {"SIGLAFIN", "COMPITI_INTRO", "QV", "COVER", "D0"}
-ALIAS = {"MAPF": "MAPFIN", "COMP": "COMPITI", "GL": "GLOSS", "RF": "RIPFIN", "SIGLAF": "SIGLAFIN", "CI": "COMPITI_INTRO", "VE": "QV"}   # QV = verifica finale: i quiz non vanno in dispensa
+ALIAS = {"MAPF": "MAPFIN", "COMP": "COMPITI", "GL": "GLOSS", "RF": "RIPFIN", "SIGLAF": "SIGLAFIN", "CI": "COMPITI_INTRO", "VE": "QV",
+         "VER": "QV", "SF": "SIGLAFIN", "FIN": "SIGLAFIN", "SIGLA_FIN": "SIGLAFIN", "FP": "SIGLAFIN", "COI": "COMPITI_INTRO", "CO": "COMPITI",
+         "G": "GLOSS", "MF": "MAPFIN", "V": "QV", "CH": "SIGLAFIN"}   # QV = verifica finale: i quiz non vanno in dispensa
 NOMI = {"T": "Titolo", "D": "Lezione", "A": "Approfondimento", "M": "Mappa", "R": "Ripasso", "Q": "Quiz"}
 EPS_CAMBIO = 5.0     # differenza media (0-255) sulla fascia del titolo = cambio di slide
 FONT_DIR_CAND = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
@@ -132,7 +134,15 @@ def normalizza_timeline(tl, n):
             fine = float(tl[q + 1][1]) if q + 1 < len(tl) else float(n)
             dur = fine - st
         ris.append((k, st, dur))
-    return ris
+    # C1 (01/01): alcune timeline hanno solo i segnaposto (titoli, quiz, mappe) e non i pezzi della docente:
+    # i buchi più lunghi di 8 s diventano pezzi D, così nessuna parte del video resta fuori.
+    piena = []
+    for i, (k, st, dur) in enumerate(ris):
+        piena.append((k, st, dur))
+        prossimo = ris[i + 1][1] if i + 1 < len(ris) else None
+        if prossimo is not None and prossimo - (st + dur) > 8:
+            piena.append(("D%d" % (800 + i), st + dur, prossimo - (st + dur)))
+    return piena
 
 
 def contenuto(path):
@@ -204,6 +214,12 @@ def scegli(tl, fs, copertina=None):
                 continue
             da = a + 4
             t = "D"
+        if k == "COMPITI":     # C1: i compiti compaiono uno alla volta nello stesso riquadro: un fotogramma ogni 3 s,
+            for i in range(a + 3, z + 1, 3):    # poi i doppioni si tolgono col testo
+                scelte.append((i, "COMPITI", k))
+            continue
+        if k in ("GLOSS", "RIPFIN") or t in ("R", "RIP", "RP", "PILL"):   # C1: una pagina, a schermata completa
+            scelte.append((max(a, z - 2), k if k in ("GLOSS", "RIPFIN") else "R", k)); continue
         if k in ("MAPFIN",) or (t == "M" and dur < 90):   # mappa: ultima immagine intera
             scelte.append((max(a, z - 2), t, k)); continue
         # una schermata per slide (l'ultima prima del cambio)
@@ -227,7 +243,7 @@ def scegli(tl, fs, copertina=None):
             ris.append((None, ty, k)); continue
         t = max(0, min(n - 1, t))
         im = np.asarray(Image.open(fs[int(t)]).convert("L").crop((0, 0, 1400, 1040)).resize((96, 54)), dtype=np.float32)
-        if prev is not None and float(np.abs(im - prev).mean()) < 1.0:
+        if prev is not None and ty != "COMPITI" and float(np.abs(im - prev).mean()) < 1.0:
             continue
         ris.append((t, ty, k)); prev = im
     return ris
@@ -241,6 +257,9 @@ def pagina_sbiadita(im):
     a = np.asarray(im.convert("RGB").resize((384, 216)), dtype=np.float32)
     lum = a.mean(2)
     if lum.std() < 6:
+        return True
+    c = lum[30:190, 20:270]
+    if lum.mean() < 100 and np.percentile(c, 99.9) < 140:     # dissolvenza verso il blu: niente testo chiaro (C1, da M2)
         return True
     sat = (a.max(2) - a.min(2)).mean()
     return bool(100 < lum.mean() < 225 and (lum > 235).mean() < 0.30 and sat < 10)
@@ -376,6 +395,29 @@ def riempi_fondo(im, rq):
     t = np.linspace(0, 1, y1 - y0)[:, None, None]
     a[y0:y1, x0:x1] = sopra[None] * (1 - t) + sotto[None] * t
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def togli_ombra_colonna(im, rq):
+    """C1 (01/01): sulle slide chiare il tondo stava su un riquadro bianco con ombra grigia: dopo la cancellazione
+    restava un rettangolo vuoto. Nella colonna destra, dall'alto del riquadro fino alla prima scritta scura sotto
+    (le «Parole chiave»), i grigi chiari senza colore diventano bianchi."""
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    if a[:, :1200].mean() <= 200:
+        return im
+    x0, y0, _, y1 = rq
+    col = a[:, COL_X:]
+    fine = min(a.shape[0], y1 + 260)
+    for y in range(y1, fine):
+        riga = col[y]
+        if ((riga.mean(1) < 170) & ((riga.max(1) - riga.min(1)) > 0)).sum() > 3 or (riga.mean(1) < 120).sum() > 3:
+            fine = y - 6; break
+    z = col[max(y0 - 40, 80):fine]
+    lum = z.mean(2); sat = z.max(2) - z.min(2)
+    m = (lum > 185) & (sat < 22)
+    z[m] = 255
+    col[max(y0 - 40, 80):fine] = z
+    a[:, COL_X:] = col
+    return Image.fromarray(a.astype(np.uint8))
 
 
 def _lunghe(maschera, minimo=200):
@@ -534,6 +576,51 @@ def piede(c, materia, n):
     c.drawRightString(A4W - MARG, y, "Pagina %d" % n)
 
 
+CAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "caratteri")
+
+
+def _a_capo(draw, testo, font, larg):
+    righe, r = [], ""
+    for w in testo.split():
+        prova = (r + " " + w).strip()
+        if draw.textlength(prova, font=font) <= larg or not r:
+            r = prova
+        else:
+            righe.append(r); r = w
+    if r:
+        righe.append(r)
+    return righe
+
+
+def copertina_disegnata(materia, titolo, size):
+    """Copertina con la grafica delle slide: fondo bianco, logo, MATERIA in blu Telesio, titolo in blu notte
+    (Bricolage Grotesque 800), trattino giallo. Niente immagini, niente docente, niente numero di lezione."""
+    from PIL import ImageDraw, ImageFont
+    W, H = size
+    im = Image.new("RGB", (W, H), "white")
+    dr = ImageDraw.Draw(im)
+    try:
+        logo = Image.open(os.path.join(CAR, "logo_telesio.png")).convert("RGBA")
+        logo = logo.resize((150, round(150 * logo.height / logo.width)), Image.LANCZOS)
+        im.paste(logo, (110, 70), logo)
+    except Exception:
+        pass
+    fm = ImageFont.truetype(os.path.join(CAR, "Figtree-Bold.ttf"), 30)
+    y = 300
+    for r in _a_capo(dr, materia.upper(), fm, W - 260):
+        dr.text((110, y), r, font=fm, fill=(0x20, 0x60, 0xAF)); y += 44
+    y += 30
+    for size_t in (120, 104, 90, 78):
+        ft = ImageFont.truetype(os.path.join(CAR, "BricolageGrotesque-ExtraBold.ttf"), size_t)
+        rt = _a_capo(dr, titolo, ft, W - 260)
+        if len(rt) <= 3:
+            break
+    for r in rt:
+        dr.text((106, y), r, font=ft, fill=(0x0B, 0x15, 0x30)); y += int(size_t * 1.12)
+    dr.rectangle((110, y + 30, 260, y + 42), fill=(0xFF, 0xE6, 0x00))
+    return im
+
+
 def frame_alta(video, t, dest):
     sh(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", video, "-frames:v", "1", dest])
     return Image.open(dest).convert("RGB")
@@ -580,7 +667,10 @@ def main():
         return (("domande" in t and ("80%" in t or "80 %" in t)) or "verifica finale" in t
                 or "tutti i contenuti riprodotti" in t or t.strip().startswith("grazie") or " grazie " in " " + t[:25] + " "
                 or (t.strip().startswith("ora torniamo") and len(t.strip()) < 70)
-                or re.search(r"quiz\W{0,5}domanda|domanda \d+ di \d+", t))     # schede delle domande dei quiz (C1)     # scheda di passaggio quasi vuota (C1)
+                or re.search(r"quiz\W{0,5}domanda|domanda \d+ di \d+", t)
+                or re.search(r"buonostudio|verificadisbarramento|finedellalezione|finedellaparte|allaprossima|pausadelvideo", t.replace(" ", ""))
+                or re.search(r"^\W*(quiz|verifica)\b", t.strip())
+                or ("videolezione" in t.replace(" ", "") and len(t) < 400))     # copertina del video: la copertina si disegna (C1)     # schede delle domande dei quiz (C1)     # scheda di passaggio quasi vuota (C1)
     def prepara(raw, ty, normalizza):
         im = raw.copy()
         if normalizza and ty not in ("C", "T", "M"):
@@ -589,6 +679,7 @@ def main():
             rq = a.togli_docente or riquadro_etichetta(im, ocr) or riquadro_docente(im)   # niente riquadro del docente né fascia col nome
             if rq:
                 im = riempi_fondo(im, rq)
+                im = togli_ombra_colonna(im, rq)
         im = im.crop((0, 0, im.width, round(im.height * (1080 - CROP_BASSO) / 1080)))
         if im.width > JPG_W:
             im = im.resize((JPG_W, round(JPG_W * im.height / im.width)), Image.LANCZOS)
@@ -600,6 +691,10 @@ def main():
         for dt in ((0, 1, 2, 3) if ty == "C" else (0, -1, -2)):
             tt = max(0.0, t + dt)
             raw = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
+            raw2 = frame_alta(a.video, tt + 0.4, "%s/hi/%07.2f_b.png" % (a.lavoro, tt))
+            mov = float(np.abs(np.asarray(raw.convert("L").resize((192, 108)), np.float32) - np.asarray(raw2.convert("L").resize((192, 108)), np.float32))[:, :140].mean())
+            if mov > 4.0 and dt != (-2 if ty != "C" else 3):    # dissolvenza in corso: provo un altro istante (C1)
+                continue
             im = prepara(raw, ty, True)
             if not pagina_sbiadita(im):
                 break
@@ -609,7 +704,7 @@ def main():
         testo = " ".join(x[1] for x in righe).lower()
         if ty not in ("C", "T") and da_scartare(testo):
             print("   scartata (quiz/verifica/grazie):", k, t); continue
-        if ty != "M" and ("concetto centrale" in testo.replace(" ", "").replace("concettocentrale", "concetto centrale") or "mappa del professore" in testo or "mappa della lezione" in testo or "legenda" in testo or ("dateesequenze" in testo.replace(" ", "") and "esempieopere" in testo.replace(" ", ""))):     # mappa riconosciuta dalla legenda
+        if ty != "M" and not re.search(r"ripasso|che cosa abbiamo visto|quello che abbiamo visto|prima di ripartire|prima di continuare", testo) and ("concetto centrale" in testo.replace(" ", "").replace("concettocentrale", "concetto centrale") or "mappa del professore" in testo or "mappa della lezione" in testo or "legenda" in testo or ("dateesequenze" in testo.replace(" ", "") and "esempieopere" in testo.replace(" ", ""))):     # mappa riconosciuta dalla legenda
             ty = "M"
             im = prepara(raw, ty, False); righe = ocr_pagina(ocr, im)
         norm = re.sub(r"[^a-z0-9]", "", testo)
@@ -635,38 +730,56 @@ def main():
     # card che compaiono una alla volta: una sola pagina per slide (C1, 31/12). Se tutto il testo di una
     # pagina è già nella pagina successiva (stessa slide con una card in più), la pagina prima si toglie.
     def _righe_norm(r):
-        return [re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 4]
-    def contenuta(ra, rb):
+        def _c(x):
+            try:
+                return float(x[2]) >= 0.5
+            except Exception:
+                return True
+        return [re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if _c(x) and len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 4]
+    def contenuta(ra, rb, soglia=0.9):
         A, Bn = _righe_norm(ra), _righe_norm(rb)
         if not A or not Bn:
             return False
         dentro = sum(1 for x in A if any(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.88 for y in Bn))
-        return dentro >= 0.9 * len(A) and len(Bn) >= len(A)
-    unite = []
-    for p_ in pagine:
-        if unite and p_[2] not in ("T", "C", "M") and unite[-1][2] not in ("T", "C", "M") and contenuta(unite[-1][1], p_[1]):
-            anc = unite[-1][5] or p_[5]
-            unite[-1] = p_[:5] + (anc,)
-            print("   unita alla successiva (card in più):", p_[3], flush=True)
-            continue
-        unite.append(p_)
-    pagine = unite
+        return dentro >= soglia * len(A) and len(Bn) >= len(A)
+    def unisci(pagine):
+        unite = []
+        for p_ in pagine:
+            j = len(unite) - 1
+            while j >= 0 and unite[j][2] == "M":      # le mappe vanno nell'altro PDF: si guarda la pagina prima (C1)
+                j -= 1
+            if j >= 0 and p_[2] not in ("T", "C", "M") and unite[j][2] not in ("T", "C", "M") and contenuta(unite[j][1], p_[1], 0.75 if p_[2] in ("R", "GLOSS", "RIPFIN") else 0.8):
+                anc = unite[j][5] or p_[5]
+                del unite[j]
+                unite.append(p_[:5] + (anc,))
+                print("   unita alla successiva (card in più):", p_[3], flush=True)
+                continue
+            unite.append(p_)
+        return unite
 
-    # Parte 2 e seguenti: il video comincia col ripasso della Parte prima, senza copertina. La copertina
-    # (solo materia e titolo) è quella della Parte 1; la prima schermata resta come pagina normale (C1).
-    if a.copertina and os.path.exists(a.copertina):
-        ref = pagine[0][0]
-        cv = Image.open(a.copertina).convert("RGB")
-        cv = cv.resize((ref.width, round(ref.width * cv.height / cv.width)), Image.LANCZOS)
-        if cv.height >= ref.height:
-            cv = cv.crop((0, 0, ref.width, ref.height))
-        else:
-            nuovo = Image.new("RGB", ref.size, tuple(int(v) for v in np.asarray(cv)[-2].mean(0)))
-            nuovo.paste(cv, (0, 0)); cv = nuovo
-        p0 = pagine[0]
-        pagine[0] = (p0[0], p0[1], "D", p0[3], p0[4], p0[5])
-        pagine.insert(0, (cv, ocr_pagina(ocr, cv), "C", "COPERTINA", "", False))
-        print("copertina dalla Parte 1:", a.copertina, flush=True)
+    pagine = unisci(pagine)
+
+    # C1 (01/01): ogni schermata una volta sola. Si confronta con TUTTE le pagine già tenute (testo e pixel).
+    tenute, impronte = [], []
+    for p_ in pagine:
+        imp = np.asarray(p_[0].convert("L").crop((0, 0, COL_X, p_[0].height)).resize((96, 54)), np.float32)
+        doppia = False
+        for q_, iq in zip(tenute, impronte):
+            px = float(np.abs(imp - iq).mean())
+            tr = difflib.SequenceMatcher(None, p_[4], q_[4]).ratio() if (p_[4] and q_[4]) else (1.0 if not p_[4] and not q_[4] else 0.0)
+            if (px < 1.0 and tr >= 0.8) or (px < 2.5 and tr >= 0.9) or (len(p_[4]) > 40 and q_[2] == p_[2] and tr >= 0.95):
+                doppia = True; break
+        if doppia:
+            print("   già vista, tolta:", p_[3], flush=True); continue
+        tenute.append(p_); impronte.append(imp)
+    pagine = unisci(tenute)      # seconda passata: dopo aver tolto i doppioni le pagine vicine sono cambiate (C1)
+
+    # C1 (01/01): la copertina si DISEGNA sempre (grafica delle copertine: solo materia esatta e titolo, niente
+    # immagini); i fotogrammi di copertina del video non entrano nella dispensa.
+    ref = pagine[0][0]
+    pagine = [p_ for p_ in pagine if p_[2] != "C"]
+    cv = copertina_disegnata(a.materia, a.titolo, ref.size)
+    pagine.insert(0, (cv, ocr_pagina(ocr, cv), "C", "COPERTINA", "", False))
 
     # indice: i titoli degli argomenti sono le schede T (testo OCR della scheda)
     arg = []
@@ -691,7 +804,7 @@ def main():
             if any(p[4] and difflib.SequenceMatcher(None, p[4], q[4]).ratio() >= 0.9 for q in mappe):
                 print("   mappa doppia (già nel PDF MAPPE):", k, flush=True); continue
             mappe.append(p)
-            voci_mappe.append(("Mappa della lezione" if k == "MAPFIN" else corrente, len(mappe) - 1))
+            voci_mappe.append(("Mappa della lezione" if k == "MAPFIN" else (corrente or "Mappa %d" % len(mappe)), len(mappe) - 1))
         else:
             dispensa.append(p)
     pos_disp = {id(p): max(n - 1, 0) for n, p in enumerate(dispensa)}   # posizione nel corpo (la copertina è la 0)
@@ -735,7 +848,7 @@ def scrivi(out, a, cop, corpo, nome_indice, voci, etichetta):
     c.line(MARG, A4H - MARG - 17 * mm, MARG + 40 * mm, A4H - MARG - 17 * mm)
     y = A4H - MARG - 36 * mm
     for j, (txt, pos) in enumerate(voci):
-        num = pos + 2      # copertina = 1, indice = 2, poi le pagine del corpo
+        num = pos + 3      # copertina = 1, indice = 2, poi le pagine del corpo (C1: era +2, sfalsato di uno)
         c.setFillColorRGB(*BLU); c.setFont("Helvetica-Bold", 16)
         c.drawString(MARG, y, "%d" % (j + 1))
         c.setFillColorRGB(*BLU_NOTTE); c.setFont("Helvetica", 16)
