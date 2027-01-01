@@ -847,6 +847,19 @@ def main():
                     ok_.append(p_); tolte += 1; cambiato = True; q += 2; continue    # la dopo è contenuta in questa
             ok_.append(p_); q += 1
         pagine = ok_
+    # pagine che ripetono la copertina (copertina che si costruisce o sfuma, prima o dopo): via
+    cop_ = next((p_ for p_ in pagine if p_[2] == "C"), None)
+    if cop_ is not None:
+        C_ = _righe(cop_[1]); ok_ = []
+        for p_ in pagine:
+            A = _righe(p_[1])
+            if p_ is not cop_ and p_[2] not in ("T", "M") and A and C_ and _dentro(A, C_) >= 0.85 * len(A):
+                tolte += 1
+                if p_[5]:
+                    pass
+                continue
+            ok_.append(p_)
+        pagine = ok_
     if tolte:
         print("   pagine tolte perché contenute nella pagina vicina (card accese una alla volta):", tolte)
     # mappe costruite ramo per ramo: di una serie di fotogrammi consecutivi della stessa mappa tengo la più completa
