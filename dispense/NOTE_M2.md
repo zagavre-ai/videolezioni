@@ -118,3 +118,6 @@ Se metti la tua correzione nello strumento comune, tieni anche queste (o dimmi i
     schermata scelta si AGGIUNGE la schermata finale della stessa scheda (ultimo fotogramma fermo, o non in
     dissolvenza, prima che cambi l'intestazione). La schermata a metà la toglie poi `main` se il suo testo è già
     nella finale (punti 13 e 22); se invece è diversa (card che scorrono) resta. Il driver di M2 gira con `nice -n 10`.
+    Controllo delle altre Parti (1/1): lo stile «approfondimento animato» (etichetta gialla APPROFONDIMENTO in alto a
+    destra, cerchi di fondo) compare, tra le dispense di Storia V, solo in lez14 P1 e P2 (cercato sulle immagini di
+    tutte le pagine). Le due Parti sono rifatte. Storia III e Scienze umane si fanno già con lo strumento corretto.
