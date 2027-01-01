@@ -25,7 +25,6 @@
 | storia-V-lez12-p1 | OK · pagine (dispensa, MAPPE): 31 4 · 15 min |
 | storia-V-lez12-p2 | OK · pagine (dispensa, MAPPE): 31 5 · 11 min |
 | storia-V-lez13-p2 | OK · pagine (dispensa, MAPPE): 82 8 · 30 min |
-| storia-V-lez13-p3 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-V-lez13-p1 | OK · pagine (dispensa, MAPPE): 72 4 · 18 min |
 | storia-V-lez15-p1 | OK · pagine (dispensa, MAPPE): 93 · 22 min |
 | storia-V-lez16-p1 | OK · pagine (dispensa, MAPPE): 83 4 · 17 min |
@@ -54,3 +53,4 @@
 | storia-III-lez06-p2 | DA RIFARE (pagine della verifica di sbarramento; slide alternate ripetute: corretto) |
 | storia-III-lez07-p1 | OK · pagine (dispensa, MAPPE): 27 · 6 min |
 | storia-III-lez07-p2 | OK · pagine (dispensa, MAPPE): 27 · 9 min |
+| storia-V-lez13-p3 | OK · pagine (dispensa, MAPPE): 100 6 · 26 min |
