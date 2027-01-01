@@ -17,7 +17,8 @@ import argparse, html, json, os, re, shutil, subprocess, sys, urllib.request
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 MATERIE = {"letteratura-V": "Letteratura italiana V", "storia-arte-V": "Storia dell'arte V",
-           "psicologia-I-II": "Psicologia"}
+           "psicologia-I-II": "Psicologia", "storia-V": "Storia V", "storia-III": "Storia III",
+           "scienze-umane-III-V": "Scienze umane"}
 NOMI_MATERIA = {"letteratura v", "letteratura italiana (v)", "letteratura italiana v", "psicologia",
                 "storia dell'arte v", "storia v", "storia iii", "scienze umane", "storia dell'arte"}
 
@@ -48,6 +49,7 @@ def main():
     ap.add_argument("--lavoro", required=True); ap.add_argument("--materia"); ap.add_argument("--titolo")
     ap.add_argument("--token", default="/root/vimeo_privato/token.txt"); ap.add_argument("--tieni", action="store_true")
     ap.add_argument("--video", help="video già scaricato (es. dalla Parte prima, in parallelo): viene spostato")
+    ap.add_argument("--solo-mappe", help="fa solo il PDF MAPPE e lo scrive in questo file (copia di prova)")
     ap.add_argument("--solo-scarica", help="scarica soltanto il video in questo file e termina (per scaricare in anticipo)")
     a = ap.parse_args()
     m = re.match(r"(.+)-lez(\d+)-p(\d+)$", a.tag)
@@ -110,6 +112,28 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-skip_loop_filter", "all", "-flags2", "fast", "-skip_frame", "noref", "-i", vid,
                     "-vf", "fps=1,scale=960:540", "-q:v", "4", w + "/L/f1/%05d.jpg"], check=True)
     tempo("fotogrammi")
+    if a.solo_mappe:
+        tp = [t for t in cfg.get("tappe", []) if t.get("t") is not None]
+        json.dump({"argomenti": [{"titolo": re.sub(r"^\s*\d+\s*[.)]\s*", "", t["n"]).strip()} for t in tp]},
+                  open(w + "/scheda.json", "w"), ensure_ascii=False)
+        outm = a.solo_mappe
+        if os.path.exists(outm):
+            os.remove(outm)
+        r = subprocess.run([sys.executable, os.path.join(QUI, "dispensa_mazzotti.py"), "--video", vid, "--timeline", "-",
+                            "--scheda", w + "/scheda.json", "--materia", materia, "--titolo", titolo, "--out", "-",
+                            "--mappe-out", outm, "--lavoro", w + "/L", "--solo-mappe"], capture_output=True, text=True)
+        open(os.path.join(a.lavoro, a.tag + "_log.txt"), "w").write(r.stdout + r.stderr)
+        if r.returncode:
+            esito(False, "mappe: " + (r.stderr.strip().split("\n") or [""])[-1][:150])
+        if not os.path.exists(outm):
+            esito(True, "NESSUNA_MAPPA")
+        r = subprocess.run([sys.executable, os.path.join(QUI, "controllo_dispensa.py"), outm, "--foglio",
+                            os.path.join(a.lavoro, "fogli"), "--json", os.path.join(a.lavoro, a.tag + "_controllo.json")],
+                           capture_output=True, text=True)
+        print("  ", r.stdout.strip())
+        if r.returncode:
+            esito(False, "controllo duro MAPPE: " + r.stdout.strip()[:150])
+        esito(True, "MAPPE %s p." % subprocess.run(["pdfinfo", outm], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0])
     r = subprocess.run([sys.executable, os.path.join(QUI, "timeline_da_video.py"), "--frames", w + "/L/f1", "--pagina", pag,
                         "--out", w + "/timeline.json", "--scheda-out", w + "/scheda.json", "--titolo", titolo], capture_output=True, text=True)
     open(w + "/log_timeline.txt", "w").write(r.stdout + r.stderr)

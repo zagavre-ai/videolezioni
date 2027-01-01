@@ -403,9 +403,52 @@ def trova_mappe(fs, ocr, video, lavoro):
     return [(m[0], m[1], m[2]) for m in tieni]
 
 
-def titolo_mappa(righe):
+def mappa_grande(im):
+    """La mappa a tutta pagina, senza deformare: l'intestazione (domanda + legenda, sopra la linea sottile) resta
+    in alto; il corpo della mappa si ritaglia ai suoi bordi e si ingrandisce fino a riempire il resto della pagina."""
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    nb = a.min(2) < 236
+    grig0 = (np.abs(a[..., 0] - a[..., 2]) < 20) & (a.min(2) > 150) & (a.min(2) < 240)
+    lunghe = grig0.sum(1) > 0.6 * nb.shape[1]      # linee sottili grigie di separazione (non i riquadri della mappa)
+    basso = [y for y in np.where(lunghe)[0] if y > 940]
+    fondo = min(basso) - 2 if basso else 1075       # sopra la linea del piè di pagina
+    nb[fondo:] = False
+    # la linea sottile dell'intestazione: la prima riga lunga e grigia chiara sotto la domanda (non una freccia della mappa)
+    grig = (np.abs(a[..., 0] - a[..., 2]) < 20) & (a.min(2) > 150) & (a.min(2) < 240)
+    sep = [y for y in np.where(lunghe)[0] if 60 < y < 300 and grig[y].sum() > 0.5 * nb.shape[1]]
+    hdr = (min(sep) + 6) if sep else 0
+    nb[lunghe] = False
+    corpo = nb.copy(); corpo[:hdr] = False
+    righe = np.where(corpo.sum(1) > 3)[0]; col = np.where(corpo.sum(0) > 3)[0]
+    if len(righe) == 0 or len(col) == 0:
+        return im
+    y0, y1 = max(hdr, righe[0] - 20), min(fondo, righe[-1] + 20)
+    x0, x1 = max(0, col[0] - 20), min(1920, col[-1] + 20)
+    cr = im.crop((x0, y0, x1, y1))
+    alto = 1080 - hdr - 30
+    sc = min(1860 / cr.width, alto / cr.height)
+    if sc <= 1.08:
+        return im
+    cr = cr.resize((int(cr.width * sc), int(cr.height * sc)), Image.LANCZOS)
+    out = Image.new("RGB", (1920, 1080), (255, 255, 255))
+    if hdr:
+        out.paste(im.crop((0, 0, 1920, hdr)), (0, 0))
+    out.paste(cr, ((1920 - cr.width) // 2, hdr + 10 + (alto - cr.height) // 2))
+    return out
+
+
+def riga_intestazione(im):
+    """y della linea sottile grigia sotto la domanda della mappa (0 se non c'è)."""
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    grig = (np.abs(a[..., 0] - a[..., 2]) < 20) & (a.min(2) > 150) & (a.min(2) < 240)
+    sep = [y for y in np.where(grig.sum(1) > 0.6 * a.shape[1])[0] if 60 < y < 300]
+    return min(sep) if sep else 0
+
+
+def titolo_mappa(righe, im=None):
     """Titolo della mappa: la domanda in alto (righe nella fascia alta, senza legenda e intestazione)."""
     alte = []
+    lim = (riga_intestazione(im) or 200) if im is not None else 200
     for x in righe:
         try:
             y = min(p[1] for p in x[0])
@@ -415,10 +458,10 @@ def titolo_mappa(righe):
         tn = re.sub(r"\W", "", t.lower())
         if tn == "mappa" or min(p[0] for p in x[0]) > 1350:      # la legenda sta a destra
             continue
-        if y < 260 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
+        if y < lim and min(p[0] for p in x[0]) < 220 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
             alte.append((y, min(p[0] for p in x[0]), t))
     alte.sort()
-    return " ".join(t for _, _, t in alte)[:90] or "Mappa"
+    return " ".join(t for _, _, t in alte)[:90] or "Mappa della lezione"
 
 
 def maschera_immagini(a):
@@ -458,6 +501,13 @@ def card_uguali_sicura(im):
     m = maschera_immagini(a0)
     out = np.asarray(card_uguali(im).convert("RGB")).astype(np.float32)
     if float(np.median(a0[::8, ::8].mean(2))) > 150:
+        # testo azzurrino attenuato (righe non ancora lette di tabelle e glossari): blu pieno come le righe lette
+        lum_ = out.mean(2)
+        az = (out[..., 2] - out[..., 0] > 25) & (lum_ > 150) & (lum_ < 215) & ~m
+        az[:200] = False
+        tt_ = np.clip((255 - lum_) / (255 - 195), 0, 1)
+        for ch, v in enumerate((32, 96, 175)):
+            out[..., ch] = np.where(az, 255 - (255 - v) * tt_, out[..., ch])
         # fondo giallino della card accesa (slide chiare): come le altre card
         r_, g_, b_ = out[..., 0], out[..., 1], out[..., 2]
         gialline = (r_ > 238) & (g_ > 232) & (b_ > 185) & (r_ - b_ > 10) & ~m
@@ -1190,6 +1240,7 @@ def frame_alta(video, t, dest):
 
 
 def main():
+    global CROP_BASSO, SH, JPG_Q
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--timeline", required=True)
     ap.add_argument("--materia", required=True); ap.add_argument("--titolo", required=True)
@@ -1199,11 +1250,28 @@ def main():
     ap.add_argument("--togli-docente", default=None,
                     help="x0,y0,x1,y1 (px a 1920x1080); se manca lo trova da sola (tondo o 4:3 + fascia)")
     ap.add_argument("--solo-elenco", action="store_true", help="scrive solo l'elenco delle schermate")
+    ap.add_argument("--solo-mappe", action="store_true", help="fa solo il PDF MAPPE (copertina MAPPE + mappe)")
     a = ap.parse_args()
     a.togli_docente = tuple(int(v) for v in a.togli_docente.split(",")) if a.togli_docente else None
 
-    tl = json.load(open(a.timeline))
     fs = estrai_1fps(a.video, a.lavoro + "/f1")
+    if a.solo_mappe:
+        from rapidocr_onnxruntime import RapidOCR
+        ocr = RapidOCR()
+        CROP_BASSO = 0; SH = SW * 1080 / 1920
+        os.makedirs(a.lavoro + "/hi", exist_ok=True)
+        tit_arg = [x["titolo"] for x in json.load(open(a.scheda))["argomenti"]] if a.scheda else []
+        cim = copertina_disegnata(fs, a.materia, a.titolo, tit_arg)
+        cop = (cim, ocr_pagina(ocr, cim), "C", "COPERTINA", "", False)
+        mappe, voci = [], []
+        for tm, imm, rr in trova_mappe(fs, ocr, a.video, a.lavoro):
+            big = mappa_grande(imm)
+            mappe.append((big, ocr_pagina(ocr, big), "M", "MAPPA", "", False)); voci.append((titolo_mappa(rr, imm), len(mappe) - 1))
+        if not mappe:
+            print("nessuna mappa: PDF MAPPE non scritto"); return
+        scrivi(a.mappe_out, a, cop, mappe, "Mappe", voci, "MAPPE")
+        return
+    tl = json.load(open(a.timeline))
     cop = None
     if not any(e[0] == "COPERTINA" for e in tl):
         cop = trova_copertina(fs)
@@ -1216,7 +1284,6 @@ def main():
 
     from rapidocr_onnxruntime import RapidOCR
     ocr = RapidOCR()
-    global CROP_BASSO, SH
     CROP_BASSO = 0          # schermata intera (277x156 mm): il piè di pagina del video si cancella, non si taglia
     SH = SW * 1080 / 1920
     # argomenti: titolo di ogni sezione T -> pagina
@@ -1239,7 +1306,7 @@ def main():
         (riquadro 4:3 a x=1428, y=148 + fascia + ombra), quando la fascia gialla c'è. Card uguali solo nelle
         slide e nelle schede di testo, e mai sopra dipinti e foto. Animazioni, mappe, titoli: intatti."""
         im = raw.copy()
-        if normalizza and ty in ("D", "R", "A", "GLOSS", "RIPFIN", "COMPITI", "SP"):
+        if normalizza and ty in ("D", "R", "A", "GLOSS", "RIPFIN", "SP"):      # compiti: una card sola, intatta
             im = card_uguali_sicura(im)
         if ty == "D":
             rq = a.togli_docente or riquadro_docente(raw)
@@ -1257,10 +1324,10 @@ def main():
         if ty == "C":
             continue        # la copertina si disegna sempre (mai un fotogramma del video)
         raw = None; riserva = None
-        for dt in ((0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5, 4, 4.5, 5, -2, -2.5) if ty == "T" else (0, -1, -2, 1, -3, 2)):     # se sbiadita o vuota, un secondo vicino
+        for dt in ((0, 0.5, 1, -0.5, 1.5, -1, 2, 2.5, 3, 3.5, -1.5, 4, 4.5, 5, -2, -2.5) if ty == "T" else (0, -1, -2, 1, -3, 2, -4, 3)):     # se sbiadita o vuota, un secondo vicino
             tt = max(0.0, t + dt)
             r_ = frame_alta(a.video, tt + 0.5, "%s/hi/%07.2f.png" % (a.lavoro, tt))     # il fotogramma 1 fps i è a i+0,5 s
-            fermo = lambda fs_, t_: fermo_prima(fs_, t_)
+            fermo = lambda fs_, t_: fermo_prima(fs_, t_) and (ty not in ("COMPITI", "GLOSS", "RIPFIN", "R", "D") or fermo_prima(fs_, t_ + 1, 1.5))
             if not (ty == "C" or fermo(fs, tt)) and riserva is not None:
                 continue        # in movimento e c'è già una riserva: inutile preparare la pagina
             if difetto(prepara(r_, ty, False)) is not None:
@@ -1277,7 +1344,7 @@ def main():
                 raw = r_; t = tt; pronta = pr; break
             if riserva is None:
                 riserva = (r_, tt, pr)
-        if raw is None and riserva is not None and ty != "T":      # animazione che non si ferma mai: il primo fotogramma pulito
+        if raw is None and riserva is not None and ty == "A":      # animazione che non si ferma mai: il primo fotogramma pulito
             raw, t, pronta = riserva
         if raw is None:
             if ty == "T":
@@ -1322,7 +1389,7 @@ def main():
         if "concettocentrale" in tns or ("dateesequenze" in tns and "esempieopere" in tns):
             print("   mappa (legenda): va nel PDF MAPPE, non in dispensa:", k, t); continue
         norm = re.sub(r"[^a-z0-9]", "", testo)
-        if pagine and ty not in ("T", "C", "COMPITI") and norm and difflib.SequenceMatcher(None, norm, pagine[-1][4]).ratio() >= 0.93:
+        if pagine and ty not in ("T", "C", "COMPITI") and pagine[-1][2] != "M" and norm and difflib.SequenceMatcher(None, norm, pagine[-1][4]).ratio() >= 0.93:
             print("   doppione:", k, t); continue
         if ancora and ty not in ("T", "C"):
             ty_ancora, ancora = True, False
@@ -1367,7 +1434,7 @@ def main():
     # compiti: per ogni compito resta l'ultima pagina che lo mostra (nessuno si perde); le pagine senza numero
     # (apertura, «Svolgi i compiti…») una volta sola
     def _numeri(p_):
-        return set(int(x) for x in re.findall(r"compito\s*(\d+)", " ".join(y[1] for y in p_[1]).lower()))
+        return set(int(x) for x in re.findall(r"(?:compito|esercizio)\s*(\d+)", " ".join(y[1] for y in p_[1]).lower()))
     nc = [(_numeri(p_) if p_[2] == "COMPITI" else None) for p_ in pagine]
     ok_ = []
     visti_tx = set()
@@ -1546,13 +1613,15 @@ def main():
     dispensa = [p for p in pagine if p[2] != "M"]
     mappe, voci_mappe = [], []
     for tm, imm, rr in trova_mappe(fs, ocr, a.video, a.lavoro):
-        mappe.append((imm, rr, "M", "MAPPA", "", False))
-        voci_mappe.append((titolo_mappa(rr), len(mappe) - 1))
+        titolo_m = titolo_mappa(rr, imm)
+        big = mappa_grande(imm)
+        rb = ocr_pagina(ocr, big) if big is not imm else rr
+        mappe.append((big, rb, "M", "MAPPA", "", False))
+        voci_mappe.append((titolo_m, len(mappe) - 1))
     pos_disp = {id(p): max(n - 1, 0) for n, p in enumerate(dispensa)}   # posizione nel corpo (la copertina è la 0)
     voci_disp = [(titolo_di[i], pos_disp[id(pagine[i])]) for i, _ in arg if id(pagine[i]) in pos_disp]
 
     cop = pagine[0]
-    global JPG_Q
     while True:      # sotto i 30 MB: se serve si abbassa un poco la qualità JPEG (mai sotto 70)
         scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
         if os.path.getsize(a.out) < 28.5e6 or JPG_Q <= 70:
