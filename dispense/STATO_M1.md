@@ -8,7 +8,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
-| letteratura-V-lez03-p1 | OK · lez03_Parte1_Giosuè_Carducci_dispensa.pdf | 85p 3p |
 | letteratura-V-lez04-p1 | OK · lez04_Parte1_Naturalismo_e_Verismo_dispensa.pdf | 70p |
 | letteratura-V-lez06-p1 | OK · lez06_Parte1_Decadentismo_e_Simbolismo_dispensa.pdf | 87p 3p |
 | letteratura-V-lez07-p1 | OK · lez07_Parte1_Il_romanzo_nell_Europa_e_nell_Italia_del_Decadentismo_dispensa.pdf | 125p 3p |
@@ -79,3 +78,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez18-p1 | OK · lez18_Parte1_Psicologia_ambientale_e_società_dei_consumi_dispensa.pdf | 40p 3p |
 | letteratura-V-lez01-p1 | OK · lez01_Parte1_L_età_del_Naturalismo_e_del_Decadentismo_dispensa.pdf | 67p 3p |
 | letteratura-V-lez02-p1 | OK · lez02_Parte1_La_Scapigliatura_dispensa.pdf | 99p 4p |
+| letteratura-V-lez03-p1 | OK · lez03_Parte1_Giosuè_Carducci_dispensa.pdf | 71p 5p |
