@@ -15,7 +15,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | letteratura-V-lez08-p1 | OK · lez08_Parte1_Gabriele_d_Annunzio_dispensa.pdf | 32p |
 | letteratura-V-lez05-p1 | OK · lez05_Parte1_Giovanni_Verga_dispensa.pdf | 46p 3p |
 | letteratura-V-lez09-p1 | OK · lez09_Parte1_Giovanni_Pascoli_dispensa.pdf | 81p 5p |
-| letteratura-V-lez02-p1 | OK · lez02_Parte1_La_Scapigliatura_dispensa.pdf | 105p 4p |
 | letteratura-V-lez08-p2 | OK · lez08_Parte2_Gabriele_d_Annunzio_dispensa.pdf | 89p 5p |
 | letteratura-V-lez10-p1 | OK · lez10_Parte1_Il_primo_Novecento_e_la_lirica_italiana_dispensa.pdf | 62p 3p |
 | letteratura-V-lez11-p1 | OK · lez11_Parte1_Il_Futurismo_e_le_avanguardie_dispensa.pdf | 104p 3p |
@@ -79,3 +78,4 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 | psicologia-I-II-lez17-p1 | OK · lez17_Parte1_Adolescenza_disturbi_e_dipendenze_dispensa.pdf | 59p 3p |
 | psicologia-I-II-lez18-p1 | OK · lez18_Parte1_Psicologia_ambientale_e_società_dei_consumi_dispensa.pdf | 40p 3p |
 | letteratura-V-lez01-p1 | OK · lez01_Parte1_L_età_del_Naturalismo_e_del_Decadentismo_dispensa.pdf | 67p 3p |
+| letteratura-V-lez02-p1 | OK · lez02_Parte1_La_Scapigliatura_dispensa.pdf | 99p 4p |
