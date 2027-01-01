@@ -62,7 +62,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | moda-chimica-III-IV-lez07-p2 | da fare | | |
 | moda-chimica-III-IV-lez08-p1 | OK | OK · 61 pag., 3 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
 | moda-chimica-III-IV-lez08-p2 | OK | OK · 58 pag., 6 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 15.9 |
-| moda-chimica-III-IV-lez09-p1 | da fare | | |
+| moda-chimica-III-IV-lez09-p1 | DA_CORREGGERE | DA_CORREGGERE · timeline ricostruita (nessuna timeline del video pubblicato); DA_CORREGGERE  lez09_Parte1_Lavorazione_dispensa.pdf  pagine 81  bloccanti 3 ['RIQUADRO_DOCENTE']  volti da guardare []; OK             lez09_Parte1_Lavorazione_dispensa_MAPPE.pdf  pagine 6  bloccanti 0 []  volti da guardare [] | 18.7 |
 | moda-chimica-III-IV-lez09-p2 | da fare | | |
 | moda-chimica-III-IV-lez10-p1 | da fare | | |
 | moda-chimica-III-IV-lez10-p2 | da fare | | |
