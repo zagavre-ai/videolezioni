@@ -445,6 +445,52 @@ def riga_intestazione(im):
     return min(sep) if sep else 0
 
 
+TITOLO_LEZ = ""
+
+
+def concetto_e_ramo(righe, im, lim):
+    """Mappa senza domanda: concetto centrale (riquadro pesca più grande) + il ramo più vicino («Umberto Saba · Vita»)."""
+    from scipy import ndimage
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    pesca = (r > 220) & (r - g > 22) & (g - b < 32) & (b > 150) & (g > 170)      # pesca (non paglierino: g-b alto)
+    pesca[:lim + 5] = False
+    lab, n = ndimage.label(pesca)
+    if not n:
+        return ""
+    k = int(np.argmax(ndimage.sum(pesca, lab, range(1, n + 1)))) + 1
+    sl = ndimage.find_objects(lab)[k - 1]
+    y0, y1, x0, x1 = sl[0].start, sl[0].stop, sl[1].start, sl[1].stop
+    cy, cx = (y0 + y1) / 2, (x0 + x1) / 2
+    dentro, fuori = [], []
+    for x in righe:
+        try:
+            xs = [p[0] for p in x[0]]; ys = [p[1] for p in x[0]]
+        except Exception:
+            continue
+        mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
+        t = x[1].strip()
+        tn = re.sub(r"\W", "", t.lower())
+        if my < lim or len(tn) < 3 or any(l in tn for l in LEGENDA_M) or re.search(r"\d+\s*di\s*\d+", t.lower()):
+            continue
+        if x0 <= mx <= x1 and y0 <= my <= y1:
+            dentro.append((my, t))
+        else:
+            fuori.append(((mx - cx) ** 2 + (my - cy) ** 2, t))
+    if not dentro:
+        return ""
+    dentro.sort()
+    conc = dentro[0][1]
+    if TITOLO_LEZ and re.sub(r"\W", "", conc.lower()) == re.sub(r"\W", "", TITOLO_LEZ.lower()):
+        conc = TITOLO_LEZ            # l'OCR perde gli spazi delle maiuscole: si usa il titolo scritto bene
+    conc = conc if not conc.isupper() else conc.title()
+    if fuori:
+        ramo = min(fuori)[1]
+        ramo = ramo if not ramo.isupper() else ramo.capitalize()
+        return ("%s · %s" % (conc, ramo[:1].upper() + ramo[1:]))[:80]
+    return conc
+
+
 def titolo_mappa(righe, im=None):
     """Titolo della mappa: la domanda in alto (righe nella fascia alta, senza legenda e intestazione)."""
     alte = []
@@ -458,10 +504,14 @@ def titolo_mappa(righe, im=None):
         tn = re.sub(r"\W", "", t.lower())
         if tn == "mappa" or min(p[0] for p in x[0]) > 1350:      # la legenda sta a destra
             continue
+        if re.search(r"mappa\s*\d+\s*di\s*\d+|^\d+\s*di\s*\d+$", t.lower()):     # «Mappa 1 di 2»: non è il titolo
+            continue
         if y < lim and min(p[0] for p in x[0]) < 220 and len(tn) > 3 and not any(l in tn for l in LEGENDA_M + ("mappadel", "mappaconcettuale", "centrostudi", "telesio")):
             alte.append((y, min(p[0] for p in x[0]), t))
     alte.sort()
     tt = " ".join(t for _, _, t in alte)[:90]
+    if not tt.strip() and im is not None:
+        tt = concetto_e_ramo(righe, im, lim)
     tt = re.sub(r"\b([Cc])os'e\s*", r"\1os'è ", tt).replace("perche ", "perché ").replace("Perche ", "Perché ")
     return tt.strip() or "Mappa della lezione"
 
@@ -1242,7 +1292,7 @@ def frame_alta(video, t, dest):
 
 
 def main():
-    global CROP_BASSO, SH, JPG_Q
+    global CROP_BASSO, SH, JPG_Q, TITOLO_LEZ
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--timeline", required=True)
     ap.add_argument("--materia", required=True); ap.add_argument("--titolo", required=True)
@@ -1257,6 +1307,7 @@ def main():
     a.togli_docente = tuple(int(v) for v in a.togli_docente.split(",")) if a.togli_docente else None
 
     fs = estrai_1fps(a.video, a.lavoro + "/f1")
+    TITOLO_LEZ = a.titolo
     if a.solo_mappe:
         from rapidocr_onnxruntime import RapidOCR
         ocr = RapidOCR()
