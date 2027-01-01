@@ -83,6 +83,25 @@ def scheda_titolo(fs, i0, i1):
     return min(cand)[1]
 
 
+def piena_luce(fs, i0, i1):
+    """C1: la schermata completa a piena luminosità (non attenuata, non in dissolvenza): tra i0 e i1 il secondo
+    fermo con il testo più luminoso/contrastato."""
+    n = len(fs)
+    i0, i1 = max(0, min(i0, n - 1)), max(0, min(i1, n - 1))
+    if i1 <= i0:
+        return i1
+    def g(i):
+        return np.asarray(Image.open(fs[min(max(i, 0), n - 1)]).convert("L").crop((0, 150, COL_X, 1000)).resize((240, 128)), dtype=np.float32)
+    best, bs = i1, -1e9
+    for i in range(i0, i1 + 1):
+        x = g(i)
+        mov = float(np.abs(x - g(i - 1)).mean() + np.abs(x - g(i + 1)).mean())
+        sc = float(np.percentile(x, 99.5)) + x.std() - 8 * mov
+        if sc > bs:
+            best, bs = i, sc
+    return best
+
+
 def stabile(fs, i0, i1):
     """Il secondo più fermo tra i0 e i1 (fuori dalle dissolvenze)."""
     n = len(fs)
@@ -218,8 +237,9 @@ def scegli(tl, fs, copertina=None):
             for i in range(a + 3, z + 1, 3):    # poi i doppioni si tolgono col testo
                 scelte.append((i, "COMPITI", k))
             continue
-        if k in ("GLOSS", "RIPFIN") or t in ("R", "RIP", "RP", "PILL"):   # C1: una pagina, a schermata completa
-            scelte.append((max(a, z - 2), k if k in ("GLOSS", "RIPFIN") else "R", k)); continue
+        if t in ("R", "RIP", "RP", "PILL"):   # C1: ripasso di un argomento: una pagina, a schermata completa
+            scelte.append((piena_luce(fs, a + int(dur * 0.4), z - 1), "R", k)); continue
+        # glossario e ripasso finale possono avere più schermate: si scansionano (una pagina per schermata completa)
         if k in ("MAPFIN",) or (t == "M" and dur < 90):   # mappa: ultima immagine intera
             scelte.append((max(a, z - 2), t, k)); continue
         # una schermata per slide (l'ultima prima del cambio)
@@ -512,7 +532,16 @@ def card_uguali(im):
         w = np.clip((lum - 70) / 60.0, 0, 1) * 0.85          # schiarisce il testo attenuato
         for ch in range(3):
             out[..., ch] = reg[..., ch] + (255 - reg[..., ch]) * w
-        fill = (70, 86, 124)
+        fill = (255, 255, 255)     # C1: su scheda scura il giallo è testo in evidenza, diventa bianco come le altre righe
+        # C1: voci attenuate (glossario, ripassi: le voci già lette sono sbiadite) -> tutte a piena luce, come la voce
+        # attiva: ogni scritta più chiara del fondo vicino diventa bianca. Dentro le immagini (riquadri chiari) niente.
+        from scipy import ndimage as _nd
+        pic = lum[::8, ::8]
+        fondo = _nd.median_filter(pic, size=9)
+        fondo = np.kron(fondo, np.ones((8, 8)))[:lum.shape[0], :lum.shape[1]]
+        intorno = _nd.uniform_filter(lum, size=41)
+        alfa = np.clip((lum - fondo - 18) / 45.0, 0, 1) * (intorno < 110)
+        out = reg * (1 - alfa[..., None]) + 255 * alfa[..., None]
     if rq is not None:     # non toccare il riquadro del docente: sparisce comunque
         r0, r1 = max(rq[1] - 200, 0), max(rq[3] - 200, 0)
         out[r0:r1, rq[0]:] = reg[r0:r1, rq[0]:]
@@ -636,6 +665,7 @@ def main():
     ap.add_argument("--togli-docente", default=None,
                     help="x0,y0,x1,y1 (px a 1920x1080); se manca lo trova da sola (tondo o 4:3 + fascia)")
     ap.add_argument("--copertina", help="immagine della copertina (Parte 2 e seguenti: la copertina della Parte 1)")
+    ap.add_argument("--solo-mappe", action="store_true", help="scrive solo il PDF MAPPE (primo giro per Sara)")
     ap.add_argument("--solo-elenco", action="store_true", help="scrive solo l'elenco delle schermate")
     a = ap.parse_args()
     a.togli_docente = tuple(int(v) for v in a.togli_docente.split(",")) if a.togli_docente else None
@@ -692,8 +722,10 @@ def main():
             tt = max(0.0, t + dt)
             raw = frame_alta(a.video, tt, "%s/hi/%07.2f.png" % (a.lavoro, tt))
             raw2 = frame_alta(a.video, tt + 0.4, "%s/hi/%07.2f_b.png" % (a.lavoro, tt))
-            mov = float(np.abs(np.asarray(raw.convert("L").resize((192, 108)), np.float32) - np.asarray(raw2.convert("L").resize((192, 108)), np.float32))[:, :140].mean())
-            if mov > 4.0 and dt != (-2 if ty != "C" else 3):    # dissolvenza in corso: provo un altro istante (C1)
+            raw0 = frame_alta(a.video, max(0.0, tt - 0.4), "%s/hi/%07.2f_a.png" % (a.lavoro, tt))
+            _g = lambda r: np.asarray(r.convert("L").resize((192, 108)), np.float32)[:, :140]
+            mov = max(float(np.abs(_g(raw) - _g(raw2)).mean()), float(np.abs(_g(raw) - _g(raw0)).mean()))   # prima E dopo (C1)
+            if mov > 4.0 and (dt != (-2 if ty != "C" else 3) or ty == "COMPITI"):    # dissolvenza in corso: provo un altro istante (C1)
                 continue
             im = prepara(raw, ty, True)
             if not pagina_sbiadita(im):
@@ -736,11 +768,25 @@ def main():
             except Exception:
                 return True
         return [re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if _c(x) and len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 4]
-    def contenuta(ra, rb, soglia=0.9):
+    def contenuta(ra, rb, soglia=0.9, ia=None, ib=None):
         A, Bn = _righe_norm(ra), _righe_norm(rb)
         if not A or not Bn:
             return False
         dentro = sum(1 for x in A if any(x == y or difflib.SequenceMatcher(None, x, y).ratio() >= 0.88 for y in Bn))
+        if dentro < soglia * len(A) and ia is not None and ib is not None:
+            # l'OCR a volte perde una riga: se nel fotogramma dopo, nello stesso posto, c'è la stessa scritta, conta (C1)
+            ga = np.asarray(ia.convert("L"), np.float32); gb = np.asarray(ib.convert("L"), np.float32)
+            for x in ra:
+                nx = re.sub(r"[^a-z0-9]", "", x[1].lower())
+                if len(nx) < 4 or any(nx == y or difflib.SequenceMatcher(None, nx, y).ratio() >= 0.88 for y in Bn):
+                    continue
+                xs = [int(p[0]) for p in x[0]]; ys = [int(p[1]) for p in x[0]]
+                if ga.shape == gb.shape and max(ys) > min(ys) and max(xs) > min(xs):
+                    za = ga[min(ys):max(ys), min(xs):max(xs)]; zb = gb[min(ys):max(ys), min(xs):max(xs)]
+                    ma = za > (np.median(za) + 60) if np.median(za) < 128 else za < (np.median(za) - 60)
+                    mb = zb > (np.median(zb) + 60) if np.median(zb) < 128 else zb < (np.median(zb) - 60)
+                    if ma.sum() > 20 and (ma ^ mb).sum() < 0.35 * max(ma.sum(), 1):     # stesse lettere nello stesso posto
+                        dentro += 1
         return dentro >= soglia * len(A) and len(Bn) >= len(A)
     def unisci(pagine):
         unite = []
@@ -748,7 +794,7 @@ def main():
             j = len(unite) - 1
             while j >= 0 and unite[j][2] == "M":      # le mappe vanno nell'altro PDF: si guarda la pagina prima (C1)
                 j -= 1
-            if j >= 0 and p_[2] not in ("T", "C", "M") and unite[j][2] not in ("T", "C", "M") and contenuta(unite[j][1], p_[1], 0.75 if p_[2] in ("R", "GLOSS", "RIPFIN") else 0.8):
+            if j >= 0 and p_[2] not in ("T", "C", "M") and unite[j][2] not in ("T", "C", "M") and contenuta(unite[j][1], p_[1], 0.75 if p_[2] in ("R", "GLOSS", "RIPFIN") else 0.8, unite[j][0], p_[0]):
                 anc = unite[j][5] or p_[5]
                 del unite[j]
                 unite.append(p_[:5] + (anc,))
@@ -772,6 +818,31 @@ def main():
         if doppia:
             print("   già vista, tolta:", p_[3], flush=True); continue
         tenute.append(p_); impronte.append(imp)
+    # C1: compiti (anche quelli che scorrono): si tiene una pagina solo se porta righe nuove; poi si tolgono
+    # quelle le cui righe nuove sono tutte in pagine tenute dopo.
+    def _rn(r):
+        return [re.sub(r"[^a-z0-9]", "", x[1].lower()) for x in r if len(re.sub(r"[^a-z0-9]", "", x[1].lower())) >= 6]
+    def _e_compiti(p_):
+        testa = " ".join(x[1] for x in sorted(p_[1], key=lambda x: min(q[1] for q in x[0]))[:3]).lower()
+        return p_[3] == "COMPITI" or (p_[2] not in ("T", "C", "M") and re.search(r"\bcompit[io]\b", testa) is not None)
+    comp = [i for i, p_ in enumerate(tenute) if _e_compiti(p_)]
+    if comp:
+        def _cop(x, S):
+            return any(x == y or x in y or y in x or difflib.SequenceMatcher(None, x, y).ratio() >= 0.85 for y in S)
+        viste, tieni = [], []
+        for i in comp:
+            nuove = [x for x in _rn(tenute[i][1]) if not _cop(x, viste)]
+            if nuove:
+                tieni.append(i); viste += nuove
+        finale = []
+        for q, i in enumerate(tieni):
+            altre = [x for j in tieni[q + 1:] + finale for x in _rn(tenute[j][1])]
+            if [x for x in _rn(tenute[i][1]) if not _cop(x, altre)]:
+                finale.append(i)
+        via = set(comp) - set(finale)
+        for i in via:
+            print("   compiti già in altra pagina, tolta:", tenute[i][3], flush=True)
+        tenute = [p_ for i, p_ in enumerate(tenute) if i not in via]
     pagine = unisci(tenute)      # seconda passata: dopo aver tolto i doppioni le pagine vicine sono cambiate (C1)
 
     # C1 (01/01): la copertina si DISEGNA sempre (grafica delle copertine: solo materia esatta e titolo, niente
@@ -813,7 +884,8 @@ def main():
     if len(mappe) == 1:
         voci_mappe = [("Mappa della lezione", 0)]
     cop = pagine[0]
-    scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
+    if not a.solo_mappe:
+        scrivi(a.out, a, cop, dispensa[1:], "Argomenti", voci_disp, None)
     if a.mappe_out:
         scrivi(a.mappe_out, a, cop, mappe, "Mappe", [(t, n) for t, n in voci_mappe], "MAPPE")
 
