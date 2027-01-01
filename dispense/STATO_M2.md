@@ -41,3 +41,4 @@
 | storia-V-lez20-p1 | OK · pagine (dispensa, MAPPE): 49 4 · 12 min |
 | storia-V-lez20-p2 | OK · pagine (dispensa, MAPPE): 54 4 · 12 min |
 | storia-V-lez21-p1 | OK · pagine (dispensa, MAPPE): 49 4 · 12 min |
+| storia-V-lez21-p2 | PROBLEMA · controllo duro: DA_CORREGGERE  3 ['RIQUADRO_DOCENTE', 'VOLTO']  volti da guardare [3, 5, 27, 36] |
