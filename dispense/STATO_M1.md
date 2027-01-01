@@ -8,7 +8,6 @@ Tempo per Parte (misurato da fai_parte.py, «TEMPI» nel log; CPU divisa con M2)
 |---|---|
 | storia-arte-V-lez01-p1 | OK · lez01_Parte1_Il_Neoclassicismo_dispensa.pdf | 45p |
 | psicologia-I-II-lez01-p1 | OK · lez01_Parte1_Introduzione_alle_scienze_umane_dispensa.pdf | 56p 4p |
-| letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 61p 3p |
 | letteratura-V-lez21-p1 | OK · lez21_Parte1_Cesare_Pavese_dispensa.pdf | 71p 3p |
 | letteratura-V-lez19-p1 | OK · lez19_Parte1_Dal_secondo_dopoguerra_a_oggi_dispensa.pdf | 68p 3p |
 | letteratura-V-lez22-p1 | OK · lez22_Parte1_Elsa_Morante_dispensa.pdf | 93p |
@@ -86,3 +85,4 @@ letteratura-V-lez04-p1 letteratura-V-lez05-p1 letteratura-V-lez06-p1 letteratura
 | letteratura-V-lez16-p1 | OK · lez16_Parte1_Umberto_Saba_dispensa.pdf | 70p 3p |
 | letteratura-V-lez17-p1 | OK · lez17_Parte1_Giuseppe_Ungaretti_e_l_Ermetismo_dispensa.pdf | 94p 3p |
 | letteratura-V-lez18-p1 | OK · lez18_Parte1_Eugenio_Montale_dispensa.pdf | 80p 5p |
+| letteratura-V-lez20-p1 | OK · lez20_Parte1_Carlo_Emilio_Gadda_dispensa.pdf | 58p 3p |
