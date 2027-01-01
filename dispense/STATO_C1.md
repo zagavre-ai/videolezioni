@@ -1,6 +1,6 @@
 # STATO C1 · dispense Caputi (ramo dispense-caputi)
 
-Parti: 141 · OK: 20 · altre: 121
+Parti: 141 · OK: 21 · altre: 120
 
 Ogni PDF consegnato ha dato `OK` con `dispense/strumento/controllo_dispensa.py` (fogli di miniature controllati a campione).
 Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le correzioni C1: tondo grande cancellato tutto, una sola pagina per slide anche con le card che compaiono una alla volta).
@@ -46,7 +46,7 @@ Strumento: `dispense/strumento/dispensa.py` (dal ramo dispense-29-12, con le cor
 | alb-cucina-III-IV-lez08-p2 | OK | OK · 79 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez08 | 18.0 |
 | alb-cucina-III-IV-lez09-p1 | OK | OK · 53 pag., 4 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 11 RIQUADRO_DOCENTE = illustrazione di un edificio; pag. 36 FASCIA_GIALLA = etichetta gialla «Niente sbalzi termici» dell'approfondimento; nessuna docente | 21.8 |
 | alb-cucina-III-IV-lez09-p2 | OK | OK · 58 pag., 6 pag. · video git l/revisione-alb-cucina-III-IV-lez09; controllo: falso positivo guardato sul foglio — pag. 47 RIQUADRO_DOCENTE = illustrazione del buffet e caselle arancio dello schema, nessuna docente | 27.0 |
-| alb-cucina-III-IV-lez10-p1 | da fare | | |
+| alb-cucina-III-IV-lez10-p1 | OK | OK · 130 pag., 5 pag. · video vimeo; timeline ricostruita (nessuna timeline del video pubblicato) | 27.7 |
 | alb-cucina-III-IV-lez10-p2 | OK | OK · 72 pag., 7 pag. · video git v/revisione-alb-cucina-III-IV-lez10 | 14.6 |
 | moda-chimica-III-IV-lez01-p1 | OK | OK · 71 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez01; controllo: falso positivo guardato sul foglio — pag. 28 e 57 RIQUADRO_DOCENTE = caselle arancio/rosa degli schemi animati, nessuna docente | 20.0 |
 | moda-chimica-III-IV-lez02-p1 | OK | OK · 62 pag., 7 pag. · video git l/revisione-moda-chimica-III-IV-lez02 | 19.7 |
